@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# builds
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets
+.env*
+!.env.example
+
+# deployment
+.vercel/
+
+# logs and tests
+*.log
+coverage/
+
+# system
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
