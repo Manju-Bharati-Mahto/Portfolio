@@ -1,0 +1,78 @@
+The original 3D town screen. It uses public/games/town*.webp.
+To bring it back: put the first part in src/components/apps/games/palace/Town.tsx, the second in src/app/globals.css,
+and pass onLevel={setLevel} to <Town> in PurplePalace.tsx.
+
+===== Town.tsx =====
+"use client";
+
+import { useState } from "react";
+import { PALACE_LEVELS, type PalaceLevel } from "@/lib/games/palace";
+import { soundManager } from "@/lib/soundManager";
+import type { Mode } from "../PurplePalace";
+import { GameShell, type Command, type Setting } from "../GameShell";
+
+/** x, y, width and height of each building on the 860 x 540 picture. */
+const PLACES: { id: Mode; name: string; hint: string; box: [number, number, number, number] }[] = [
+  { id: "pairs", name: "Pairs", hint: "Match the pictures at the schoolhouse", box: [72, 162, 186, 242] },
+  { id: "dress", name: "Dress-Up", hint: "Guess the secret outfit at the palace", box: [334, 63, 201, 278] },
+  { id: "cakes", name: "Cake Shop", hint: "Fill the orders at the bakery", box: [542, 182, 249, 251] },
+];
+
+interface Props {
+  windowId: string;
+  level: PalaceLevel;
+  commands: Command[];
+  settings: Setting[];
+  onLevel: (l: PalaceLevel) => void;
+  onGo: (m: Mode) => void;
+  onExit: () => void;
+}
+
+/** The front door: a little town with a game in each building. */
+export function Town({ windowId, level, commands, settings, onLevel, onGo, onExit }: Props) {
+  const [hot, setHot] = useState<Mode | null>(null);
+  const pct = ([x, y, w, h]: number[]) => ({ left: `${x / 8.6}%`, top: `${y / 5.4}%`, width: `${w / 8.6}%`, height: `${h / 5.4}%` });
+  return (
+    <GameShell game="palace" windowId={windowId} table="linear-gradient(rgb(90 40 140 / 0.45), rgb(20 60 20 / 0.45)), url(/games/town.webp) center / cover" commands={commands} settings={settings} help={["Choose a building to play the game inside it.", "Pairs: find matching pictures. Cake Shop: bake what each customer ordered. Dress-Up: work out a secret outfit."]} readouts={[PLACES.find((p) => p.id === hot)?.hint ?? "Choose a building", PALACE_LEVELS[level]]}>
+      <div className="grid h-full place-items-center [container-type:size]">
+        <div className="town relative">
+          {/* eslint-disable-next-line @next/next/no-img-element -- one local picture, already the right size */}
+          <img src="/games/town.webp" alt="" draggable={false} className="absolute inset-0 h-full w-full shadow-[0_0_40px_rgba(40,10,70,0.5)]" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- as above */}
+          {PLACES.map((p) => <img key={p.id} src={`/games/town-${p.id}.webp`} alt="" draggable={false} className="town-place" data-hot={hot === p.id} style={{ transformOrigin: `${(p.box[0] + p.box[2] / 2) / 8.6}% ${(p.box[1] + p.box[3]) / 5.4}%` }} />)}
+          <p className="town-title pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap uppercase tracking-wider top-[2%] text-[clamp(18px,4.6cqw,40px)] font-extrabold leading-none">Purple Palace</p>
+          {PLACES.map((p) => (
+            <button key={p.id} data-place={p.id} aria-label={`${p.name}: ${p.hint}`} className="absolute rounded-xl" style={pct(p.box)} onPointerEnter={() => setHot(p.id)} onPointerLeave={() => setHot(null)} onFocus={() => setHot(p.id)} onBlur={() => setHot(null)} onClick={() => { soundManager.play("bubble"); onGo(p.id); }} />
+          ))}
+          <div className="absolute bottom-[2.500%] left-[2%] flex gap-1 max-md:bottom-auto max-md:top-[calc(100%+24px)] rounded-md border border-[#5a2f0c] bg-[linear-gradient(#ffe9b8,#e5b061)] p-1 text-[#4a2408]" role="radiogroup" aria-label="Level">
+            {PALACE_LEVELS.map((l, i) => <button key={l} role="radio" aria-checked={level === i} className="rounded px-2 py-1 aria-checked:bg-[#7a3fd0] aria-checked:text-white max-md:py-2" onClick={() => onLevel(i as PalaceLevel)}>{l}</button>)}
+          </div>
+          {/* On a desktop the signpost in the picture is the way out. */}
+          <button aria-label="Exit" className="absolute left-[84.5%] top-[81%] h-[17%] w-[12.5%] rounded-md font-bold text-[#4a2408] max-md:bottom-auto max-md:left-auto max-md:right-[2%] max-md:top-[calc(100%+24px)] max-md:h-auto max-md:w-auto max-md:border max-md:border-[#5a2f0c] max-md:bg-[linear-gradient(#ffe9b8,#e5b061)] max-md:px-4 max-md:py-2.5" onClick={onExit}><span className="md:hidden">Exit</span></button>
+        </div>
+      </div>
+    </GameShell>
+  );
+}
+
+===== globals.css =====
+.town-place {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), opacity 120ms ease-out;
+}
+.town-place[data-hot="true"] {
+  opacity: 1;
+  transform: scale(1.05);
+  filter: brightness(1.06) drop-shadow(0 0 10px #fff3a8);
+}
+.town-title {
+  color: #fff;
+  -webkit-text-stroke: 0.2em #6a2fc0;
+  paint-order: stroke fill;
+  text-shadow: 0 0.09em 0 #3f1a7a;
+}

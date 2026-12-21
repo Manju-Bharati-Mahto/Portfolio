@@ -23,3 +23,7 @@ coverage/
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+
+# Downloaded drawings used by scripts/art
+/scripts/art/court/
+/scripts/art/riichi/

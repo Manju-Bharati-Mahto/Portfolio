@@ -26,9 +26,9 @@ interface Props {
   actions?: { label: string; run: () => void; disabled?: boolean }[];
 }
 
-const PLACES: AppId[] = ["projects", "content", "hobbies", "journey", "resume", "recycle"];
+const PLACES: AppId[] = ["projects", "content", "hobbies", "journey", "resume", "games", "recycle"];
 
-/** Windows Explorer: shared by Projects, Hobbies and the Recycle Bin. */
+/** Windows Explorer: shared by Projects, Hobbies, Games and the Recycle Bin. */
 export function ExplorerLayout({ app, crumbs, items, startView = "content", openLabel, empty, actions = [] }: Props) {
   const [query, setQuery] = useState("");
   const [view, setView] = useState(startView);

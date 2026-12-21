@@ -1,5 +1,6 @@
 "use client";
 
+import { DesktopNoteContent } from "@/components/os/DesktopNote";
 import { motion } from "framer-motion";
 import { portfolio, type GoalNote } from "@/config/portfolio.data";
 
@@ -14,7 +15,7 @@ const PAPER: Record<GoalNote["color"], string> = {
 export default function StickyGoals() {
   return (
     <div className="scroll h-full p-4">
-      <div className="grid min-h-full grid-cols-[repeat(auto-fit,minmax(190px,1fr))] gap-4">
+      <div className="grid items-start grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
         {portfolio.goals.map((g, i) => (
           <motion.section
             key={g.heading}
@@ -30,6 +31,9 @@ export default function StickyGoals() {
             </ul>
           </motion.section>
         ))}
+        <section className="select-text text-[#3a3613] shadow-[2px_4px_10px_rgba(0,0,0,0.35)]" style={{ background: PAPER.yellow, rotate: "-0.7deg" }}>
+          <DesktopNoteContent />
+        </section>
       </div>
     </div>
   );

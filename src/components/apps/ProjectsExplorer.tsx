@@ -16,7 +16,7 @@ export default function ProjectsExplorer() {
       items={portfolio.projects.map((p) => ({
         id: p.id,
         name: p.name,
-        type: `Project, ${p.year}`,
+        type: p.year ? `Project, ${p.year}` : "Project",
         line: p.tagline,
         meta: p.stack.join(", "),
         thumb: (size) => <Picture src={p.image} size={size} fallback="project" />,

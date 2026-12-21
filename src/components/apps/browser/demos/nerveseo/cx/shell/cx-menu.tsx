@@ -1,0 +1,62 @@
+"use client";
+
+import { SlidersHorizontal, X } from "lucide-react";
+import { usePathname } from "../shim/nav";
+import { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/cn";
+import { cxTabFor } from "./cx-nav";
+import { CxLogo } from "./cx-logo";
+import { CX_TAB_LABELS } from "./cx-labels";
+import { CxSidebarNav } from "./cx-sidebar";
+import { CustomizeMenuDialog } from "./customize-menu";
+
+export function CxMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const pathname = usePathname();
+  const tab = cxTabFor(pathname);
+  const [customizing, setCustomizing] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const tabLabel = CX_TAB_LABELS[tab];
+
+  useEffect(() => onClose(), [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    panel.current?.querySelector<HTMLElement>("a,button")?.focus();
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  return (
+    <>
+      <div className={cn("no-print absolute inset-0 z-40 bg-black/40 transition-opacity clg:hidden", open ? "opacity-100" : "pointer-events-none opacity-0")} onClick={onClose} aria-hidden />
+      <div
+        ref={panel}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation"
+        inert={!open}
+        className={cn(
+          "cx-drawer no-print absolute inset-y-0 left-0 z-50 flex w-[300px] max-w-[85cqw] flex-col bg-surface text-text shadow-modal transition-transform duration-200 clg:hidden",
+          open ? "translate-x-0" : "-translate-x-full",
+        )}
+      >
+        <div className="flex h-12 shrink-0 items-center gap-2 border-b border-white/5 bg-[var(--cx-header)] px-4 text-white">
+          <CxLogo />
+          <button type="button" onClick={onClose} className="ml-auto rounded p-1.5 text-[var(--cx-header-muted)] hover:bg-white/10 hover:text-white" aria-label="Close navigation">
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+        <div className="nav-scroll min-h-0 flex-1 overflow-y-auto pb-3">
+          <div className="px-5 pt-3 text-[11.5px] font-semibold tracking-[0.1em] text-text-3 uppercase">{tabLabel}</div>
+          <CxSidebarNav onNavigate={onClose} />
+          <div className="border-t border-border py-2">
+            <button type="button" onClick={() => setCustomizing(true)} className="flex h-9 w-full items-center gap-3 px-5 text-[15px] text-text-2 hover:bg-surface-2 hover:text-text">
+              <SlidersHorizontal className="h-[18px] w-[18px] shrink-0 text-text-3" strokeWidth={1.75} /> Customize menu
+            </button>
+          </div>
+        </div>
+      </div>
+      <CustomizeMenuDialog open={customizing} onClose={() => setCustomizing(false)} />
+    </>
+  );
+}

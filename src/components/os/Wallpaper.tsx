@@ -1,55 +1,16 @@
 import { memo, type ReactNode } from "react";
-import type { WallpaperId } from "@/config/themes";
-import { Flag } from "./Icons";
+import type { DrawnId, WallpaperId } from "@/config/themes";
+
 
 /**
- * Wallpapers are drawn, not downloaded: sharp at any size and a few KB each.
- * `uid` keeps gradient ids unique, because Personalize shows all four at once.
+ * The remaining vector wallpapers share a canvas.
+ * `uid` keeps gradient ids unique, because Personalize shows them all at once.
  */
 
 const Canvas = ({ children }: { children: ReactNode }) => (
   <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true" focusable="false">
     {children}
   </svg>
-);
-
-const harmony = (u: string) => (
-  <Canvas>
-    <defs>
-      <radialGradient id={`${u}bg`} cx=".5" cy=".5" r=".75">
-        <stop offset="0" stopColor="#8fe0f7" />
-        <stop offset=".28" stopColor="#3fa9dd" />
-        <stop offset=".62" stopColor="#1763ab" />
-        <stop offset="1" stopColor="#07306b" />
-      </radialGradient>
-      <radialGradient id={`${u}halo`}>
-        <stop offset="0" stopColor="#f2fdff" stopOpacity=".95" />
-        <stop offset=".35" stopColor="#a5ecff" stopOpacity=".5" />
-        <stop offset="1" stopColor="#58c6f2" stopOpacity="0" />
-      </radialGradient>
-      <linearGradient id={`${u}ray`} x1="0" x2="1">
-        <stop offset="0" stopColor="#fff" stopOpacity="0" />
-        <stop offset=".5" stopColor="#d8f8ff" stopOpacity=".55" />
-        <stop offset="1" stopColor="#fff" stopOpacity="0" />
-      </linearGradient>
-      <filter id={`${u}soft`} x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="26" /></filter>
-      <filter id={`${u}fine`} x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="3" /></filter>
-    </defs>
-    <rect width="1600" height="900" fill={`url(#${u}bg)`} />
-    <g fill="none" stroke={`url(#${u}ray)`} filter={`url(#${u}soft)`}>
-      <path d="M-100 760C300 560 620 900 1000 560S1500 260 1750 330" strokeWidth="90" />
-      <path d="M-100 250C350 420 560 60 900 260s520 330 850 180" strokeWidth="70" />
-      <path d="M200 980C420 520 900 480 1180 -80" strokeWidth="60" />
-    </g>
-    <g fill="none" stroke={`url(#${u}ray)`} filter={`url(#${u}fine)`}>
-      <path d="M-100 700C300 520 640 840 1010 520S1480 220 1750 270" strokeWidth="3" />
-      <path d="M-100 730C300 545 640 865 1010 545S1480 245 1750 300" strokeWidth="5" />
-      <path d="M-100 300C350 470 560 110 900 300s520 300 850 150" strokeWidth="3" />
-      <path d="M-100 190C380 380 600 20 930 210s500 360 820 250" strokeWidth="2" />
-      <path d="M300 980C470 560 880 440 1130 -80" strokeWidth="3" />
-    </g>
-    <ellipse cx="800" cy="440" rx="430" ry="340" fill={`url(#${u}halo)`} />
-  </Canvas>
 );
 
 const aurora = (u: string) => (
@@ -144,16 +105,18 @@ const dusk = (u: string) => (
   </Canvas>
 );
 
-const art: Record<WallpaperId, (uid: string) => ReactNode> = { harmony, aurora, hills, dusk };
+const art: Record<Exclude<DrawnId, "harmony">, (uid: string) => ReactNode> = { aurora, hills, dusk };
 
-export const Wallpaper = memo(function Wallpaper({ id, uid = "wp", flag = false }: { id: WallpaperId; uid?: string; flag?: boolean }) {
+export const Wallpaper = memo(function Wallpaper({ id, uid = "wp", small = false }: { id: WallpaperId; uid?: string; small?: boolean }) {
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-      {art[id](`${uid}-${id}-`)}
-      {flag && id === "harmony" && (
-        <div className="absolute inset-0 grid place-items-center">
-          <Flag className="h-auto w-[clamp(120px,15vw,210px)] -translate-y-[8%] drop-shadow-[0_0_26px_rgba(235,252,255,0.95)]" />
-        </div>
+      {id === "harmony" ? (
+        <div className={small ? "absolute inset-0 bg-cover bg-center bg-[url(/wallpapers/thumbs/harmony.webp)]" : "harmony-wallpaper"} />
+      ) : id in art ? (
+        art[id as keyof typeof art](`${uid}-${id}-`)
+      ) : (
+        // The thumbnail sits underneath, so there is something to see while the photo loads.
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `${small ? "" : `url(/wallpapers/${id}.jpg), `}url(/wallpapers/thumbs/${id}.jpg)` }} />
       )}
     </div>
   );

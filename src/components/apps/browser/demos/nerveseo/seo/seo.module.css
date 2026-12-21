@@ -1,0 +1,409 @@
+/*
+ * The real app's own tokens and shell styles. Its page has a 14px base size, so the Tailwind steps are set
+ * to match here: the same utility classes then give the same sizes as in the product.
+ */
+.root {
+  color-scheme: light;
+  --spacing: 3.5px;
+  --text-xs: 11.5px;
+  --text-sm: 13.25px;
+  --text-base: 15px;
+  --text-lg: 16.75px;
+  --text-xl: 18.5px;
+  --text-2xl: 22px;
+  --text-3xl: 27.25px;
+  --text-4xl: 32.5px;
+  --text-5xl: 43px;
+  --radius-xs: 1.75px;
+  --radius-sm: 3.5px;
+  --radius-md: 5.25px;
+  --radius-lg: 7px;
+  --radius-xl: 10.5px;
+  --radius-2xl: 14px;
+  --radius-3xl: 21px;
+  --container-3xs: 224px;
+  --container-2xs: 252px;
+  --container-xs: 280px;
+  --container-sm: 336px;
+  --container-md: 392px;
+  --container-lg: 448px;
+  --container-xl: 504px;
+  --container-2xl: 588px;
+  --container-3xl: 672px;
+  --container-4xl: 784px;
+  --container-5xl: 896px;
+  --container-6xl: 1008px;
+  --container-7xl: 1120px;
+  --n-surface: #ffffff;
+  --n-surface-2: #f8f9fb;
+  --n-surface-3: #f0f2f5;
+  --n-border: #e4e7ec;
+  --n-border-strong: #cfd4dc;
+  --n-text: #101828;
+  --n-text-2: #475467;
+  --n-text-3: #7a8494;
+  --n-nav-tooltip: #1d2233;
+  --n-good: #0ca30c;
+  --n-good-ink: #067306;
+  --n-good-soft: #e8f6e8;
+  --n-warning: #fab219;
+  --n-warning-ink: #8a5a00;
+  --n-warning-soft: #fff5dc;
+  --n-serious: #ec835a;
+  --n-serious-ink: #a4461f;
+  --n-serious-soft: #fdeee7;
+  --n-critical: #d03b3b;
+  --n-critical-ink: #b42323;
+  --n-critical-soft: #fcebeb;
+  --n-info-soft: #eaf2fd;
+  --n-series-1: #2a78d6;
+  --n-series-2: #eb6834;
+  --n-series-3: #1baf7a;
+  --n-series-4: #eda100;
+  --n-series-5: #e87ba4;
+  --n-series-6: #008300;
+  --n-series-7: #4a3aa7;
+  --n-series-8: #e34948;
+  --n-seq-100: #cde2fb;
+  --n-seq-200: #9ec5f4;
+  --n-seq-300: #6da7ec;
+  --n-seq-400: #3987e5;
+  --n-seq-500: #256abf;
+  --n-seq-600: #184f95;
+  --n-seq-700: #0d366b;
+  --n-chart-grid: #eceef2;
+  --n-chart-axis: #d0d5dd;
+  --n-chart-text: #7a8494;
+  --n-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --n-shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --n-shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.14);
+  --n-bg: color-mix(in srgb, var(--user-accent) 3%, #ffffff);
+  --n-brand: var(--user-accent);
+  --n-brand-hover: color-mix(in srgb, var(--user-accent) 88%, #000);
+  --n-brand-soft: color-mix(in srgb, var(--user-accent) 10%, transparent);
+  --n-brand-ink: var(--user-accent-ink-light);
+  --n-link: var(--user-accent-ink-light);
+  --n-nav-active: color-mix(in srgb, var(--user-accent) 18%, transparent);
+  --n-nav-active-icon: var(--user-accent);
+  --n-nav-accent: var(--user-accent);
+  --n-nav-bg: #ffffff;
+  --n-nav-bg-2: #f7f8fa;
+  --n-nav-text: #60656e;
+  --n-nav-muted: #6b717b;
+  --n-nav-badge: var(--n-brand-soft);
+  --n-nav-badge-ink: var(--user-accent-ink-light);
+  --a: var(--user-accent);
+  background: var(--n-bg);
+  color: var(--n-text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+.root[data-theme="dark"] {
+  color-scheme: dark;
+  --n-surface: #121620;
+  --n-surface-2: #161b27;
+  --n-surface-3: #1d2331;
+  --n-border: #252c3b;
+  --n-border-strong: #353d51;
+  --n-text: #f2f4f7;
+  --n-text-2: #b3bbca;
+  --n-text-3: #818a9c;
+  --n-good-ink: #3fcf3f;
+  --n-good-soft: #0f2a12;
+  --n-warning-ink: #fcc451;
+  --n-warning-soft: #2e2410;
+  --n-serious-ink: #f3a07e;
+  --n-serious-soft: #321c14;
+  --n-critical-ink: #f07373;
+  --n-critical-soft: #331516;
+  --n-info-soft: #14243d;
+  --n-series-1: #3987e5;
+  --n-series-2: #d95926;
+  --n-series-3: #199e70;
+  --n-series-4: #c98500;
+  --n-series-5: #d55181;
+  --n-series-6: #008300;
+  --n-series-7: #9085e9;
+  --n-series-8: #e66767;
+  --n-seq-100: #104281;
+  --n-seq-200: #184f95;
+  --n-seq-300: #1c5cab;
+  --n-seq-400: #256abf;
+  --n-seq-500: #3987e5;
+  --n-seq-600: #6da7ec;
+  --n-seq-700: #9ec5f4;
+  --n-chart-grid: #222837;
+  --n-chart-axis: #353d51;
+  --n-chart-text: #818a9c;
+  --n-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --n-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --n-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --n-bg: color-mix(in srgb, var(--user-accent) 6%, #17181c);
+  --n-brand-ink: var(--user-accent-ink-dark);
+  --n-link: var(--user-accent-ink-dark);
+}
+.root ::selection {
+  background: var(--n-brand-soft);
+}
+.root :global(.seo-workspace) {
+  height: 100%;
+}
+.root :global(.seo-content) {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-padding-block: 24px;
+}
+.root :global(.seo-topbar) {
+  flex-shrink: 0;
+}
+.root :global(.seo-sidebar) {
+  height: 100%;
+  min-height: 0;
+}
+.root :global(.nav-scroll) {
+  overscroll-behavior-y: contain;
+}
+.root :global(.optimizer-tab-scroll) {
+  flex-shrink: 0;
+}
+.root :global(.optimizer-tab-scroll:disabled) {
+  opacity: .3;
+}
+.root :global(.opt-tabs) {
+  overscroll-behavior-x: contain;
+}
+.root :global(:is(.seo-sidebar, .seo-topbar)) {
+  --n-surface: #ffffff;
+  --n-surface-2: #f7f8fa;
+  --n-surface-3: #eff1f4;
+  --n-text: #25282d;
+  --n-text-2: #60656e;
+  --n-text-3: #737983;
+  --n-border: #e5e7eb;
+  --n-border-strong: #d1d5db;
+  --n-brand-ink: var(--user-accent-ink-light);
+  --n-link: var(--user-accent-ink-light);
+  background: #ffffff;
+  color: var(--n-text);
+  color-scheme: light;
+}
+.root :global(.seo-sidebar) {
+  border-right: 1px solid color-mix(in srgb, var(--user-accent) 20%, #e5e7eb);
+  box-shadow: 4px 0 12px -5px color-mix(in srgb, var(--user-accent) 28%, transparent);
+}
+.root :global(.seo-sidebar > div:first-child) {
+  height: 72px;
+  padding-inline: 24px;
+}
+.root :global(.seo-sidebar nav) {
+  padding: 15px 12px;
+}
+.root :global(.seo-sidebar nav li > a) {
+  min-height: 42px;
+  height: auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.root :global(.seo-sidebar nav li + li) {
+  margin-top: 4px;
+}
+.root :global(.seo-sidebar nav li > a[aria-current="page"]) {
+  font-weight: 750;
+}
+.root :global(.seo-sidebar nav button) {
+  border-radius: 10px;
+}
+.root :global(.seo-sidebar > div:last-child) {
+  padding: 12px;
+}
+.root :global(.seo-sidebar > div:last-child :is(a, button)) {
+  min-height: 38px;
+  border-radius: 10px;
+  padding-inline: 12px;
+}
+.root :global(.seo-sidebar .nav-scroll) {
+  scrollbar-color: var(--n-border-strong) transparent;
+}
+.root :global(.seo-topbar) {
+  border-bottom-color: color-mix(in srgb, var(--user-accent) 20%, #e5e7eb);
+  box-shadow: 0 4px 12px -5px color-mix(in srgb, var(--user-accent) 28%, transparent);
+}
+.root :global([data-ui="page"]) {
+  padding: 30px 32px 40px;
+  max-width: 1680px;
+}
+.root :global([data-ui="page-header"]) {
+  margin-bottom: 24px;
+}
+.root :global([data-ui="page-header"] h1) {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+.root :global([data-ui="card"]) {
+  border-radius: 16px;
+  box-shadow: 0 3px 14px rgb(24 28 36 / 2%);
+}
+.root :global([data-ui="card-header"]) {
+  padding: 20px 22px 14px;
+  gap: 16px;
+}
+.root :global([data-ui="card-header"] h2) {
+  font-size: 15px;
+  font-weight: 750;
+}
+.root :global([data-ui="card-body"]) {
+  padding: 0 22px 22px;
+}
+/* A body without a header above it needs its own space at the top */
+.root :global([data-ui="card-body"]:first-child) {
+  padding-top: 20px;
+}
+.root :global([data-ui="metric-strip"] > [data-ui="metric"]) {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tile-accent) 12%, var(--n-surface)), color-mix(in srgb, var(--tile-accent) 2%, var(--n-surface)));
+}
+.root :global(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"])),
+.root :global(:is(select, textarea)) {
+  border-radius: 9px;
+}
+.root :global(table thead) {
+  background: var(--n-surface-2);
+}
+.root :global(table th) {
+  color: var(--n-text-3);
+  font-weight: 650;
+}
+.root :global(table tbody tr:hover) {
+  background: var(--n-surface-2);
+}
+.root[data-density="compact"] :global([data-ui="page"]) {
+  padding: 20px;
+}
+.root[data-density="compact"] :global([data-ui="metric-strip"]) {
+  gap: 8px;
+}
+@container (max-width: 639px) {
+.root :global([data-ui="page"]) {
+  padding: 20px 14px 28px;
+}
+.root :global([data-ui="card-header"]) {
+  padding: 16px 16px 12px;
+}
+.root :global([data-ui="card-body"]) {
+  padding: 0 16px 16px;
+}
+.root :global([data-ui="card-body"]:first-child) {
+  padding-top: 16px;
+}
+.root :global([data-ui="metric-strip"]) {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.root :global([data-ui="metric-strip"] > [data-ui="metric"]) {
+  padding: 14px;
+}
+}
+/* White text on the accent turns dark when someone picks a light accent */
+.root :global([class~="bg-(--n-brand)"][class~="text-white"]),
+.root :global([data-ui="button"][data-variant="primary"]) {
+  color: var(--user-accent-on);
+}
+.root :global(:is(nav a[aria-current="page"], a[aria-current="true"], [role="option"][aria-selected="true"] > button, [role="tab"][aria-selected="true"], [role="radio"][aria-checked="true"], [role="menuitemradio"][aria-checked="true"], button[aria-pressed="true"]:not([data-ui="chart-legend-item"]), [data-selected="true"])) {
+  background: linear-gradient(135deg, rgb(255 255 255 / 17%), rgb(255 255 255 / 3%)), color-mix(in srgb, var(--user-accent) 12%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--user-accent), inset 0 1px 0 rgb(255 255 255 / 45%);
+  backdrop-filter: blur(12px) saturate(1.2);
+  color: var(--n-brand-ink);
+  border-radius: 10px;
+}
+.root :global(:is(button, a, input, select, textarea):focus-visible) {
+  outline-color: var(--user-accent);
+}
+.root :global([data-ui="segmented"]) {
+  border-radius: 10px;
+}
+.root :global(.color-spectrum) {
+  background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), hsl(var(--picker-hue) 100% 50%);
+}
+.root :global(.color-hue) {
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+.root :global(.color-theme-picker input[type="range"]) {
+  accent-color: var(--user-accent);
+}
+.root :global(.color-theme-picker input:not([type="range"]):focus-visible) {
+  outline: none;
+}
+.root :global(input:is([type="checkbox"], [type="radio"])) {
+  accent-color: var(--user-accent);
+}
+
+.root[data-focus="on"] :global([data-focus-hide]) {
+  display: none !important;
+}
+.root[data-density="compact"] main {
+  --spacing: 2.8px;
+}
+.root[data-density="compact"] main table {
+  font-size: 13.5px;
+}
+.root[data-density="compact"] main h1 {
+  font-size: 20px;
+}
+.root[data-density="compact"] main :global(section > header h2) {
+  font-size: 14.5px;
+}
+.root :global(.scroll-thin) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--n-border-strong) transparent;
+}
+.root :global(.nav-scroll) {
+  scrollbar-width: thin;
+}
+.root :global(.opt-tabs) {
+  scrollbar-width: none;
+}
+.root :global(.skeleton) {
+  background: linear-gradient(90deg, var(--n-surface-3) 0%, var(--n-surface-2) 50%, var(--n-surface-3) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root :global(.skeleton) {
+    animation: none;
+  }
+}
+/* Hidden labels inside a scrolling list would otherwise stretch the page below its content */
+.root :global(:is(.overflow-y-auto, .overflow-auto, .overflow-x-auto) .sr-only) {
+  top: 0;
+  left: 0;
+}
+/* iPhones zoom in on fields with smaller text */
+@container (max-width: 639px) {
+  .root :is(input, select, textarea) {
+    font-size: 16px;
+  }
+}
+
+/* Grid cells may shrink below their content, so a wide table scrolls inside its card and not the page */
+@layer base {
+  .root :where(:global(.grid)) > :where(*) {
+    min-width: 0;
+  }
+}
+
+/* A table ignores the 1px width of sr-only, so it becomes a block */
+.root :global(table.sr-only) {
+  display: block;
+}

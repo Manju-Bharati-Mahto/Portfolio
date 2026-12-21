@@ -58,7 +58,8 @@ function MenuList({ items, onClose, autoFocus, onBack }: { items: MenuItem[]; on
               className={`item flex h-[23px] w-full items-center pr-5 text-left outline-none disabled:text-[#8a8a8a] max-md:h-11 [&:focus]:border-[#aecff7] [&:focus]:bg-[#e8f1fc] ${item.bold ? "font-semibold" : ""}`}
               onClick={(e) => {
                 if (item.submenu) {
-                  setSub(sub?.index === i && e.detail > 0 ? null : { index: i, keyboard: e.detail === 0 });
+                  // Always opens: hovering has usually opened it already, and a click must not undo that.
+                  setSub({ index: i, keyboard: e.detail === 0 });
                   return;
                 }
                 onClose();

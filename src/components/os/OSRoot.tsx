@@ -2,8 +2,10 @@
 
 import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { gameFromLink } from "@/config/games";
 import { launchable, type AppId } from "@/config/apps.registry";
 import { soundManager } from "@/lib/soundManager";
+import { useGameStats } from "@/store/useGameStats";
 import { useSystemStore } from "@/store/useSystemStore";
 import { useWindowStore } from "@/store/useWindowStore";
 import { BootSequence } from "./BootSequence";
@@ -28,6 +30,7 @@ function Shell() {
   useEffect(() => {
     // First, always: any other store change would save the defaults over the visitor's settings.
     void useSystemStore.persist.rehydrate();
+    void useGameStats.persist.rehydrate();
     const system = useSystemStore.getState();
     const measure = () => system.setViewport({ w: window.innerWidth, h: window.innerHeight });
     measure();
@@ -35,12 +38,21 @@ function Shell() {
     soundManager.preload();
 
     // Deep links such as /#resume skip the boot and open that window.
-    const app = window.location.hash.slice(1) as AppId;
-    if (launchable.includes(app) && system.phase === "off") {
-      system.setPhase("desktop");
+    const launchLink = () => {
+      const hash = window.location.hash.slice(1);
+      const app = hash === "media" ? "hobbies" : gameFromLink(hash) ?? (hash as AppId);
+      if (!launchable.includes(app)) return;
+      const { phase } = useSystemStore.getState();
+      if (phase === "off") system.setPhase("desktop");
+      else if (phase !== "desktop") return;
       useWindowStore.getState().open(app);
-    }
-    return () => window.removeEventListener("resize", measure);
+    };
+    if (system.phase === "off") launchLink();
+    window.addEventListener("hashchange", launchLink);
+    return () => {
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("hashchange", launchLink);
+    };
   }, []);
 
   return (

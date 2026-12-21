@@ -86,12 +86,14 @@ check("overlaps: agrees with shared area, and is symmetric", fc.property(smallRe
   return g.overlaps(a, b) === (w > 0 && h > 0) && g.overlaps(a, b) === g.overlaps(b, a);
 }));
 
-check("orb: starts at the rim, lands on its pane, never moves back out", fc.property(
-  unit, unit, fc.double({ min: 0, max: 7, noNaN: true }), fc.double({ min: 0.2, max: 3, noNaN: true }),
-  (p, q, start, turns) => {
+check("firefly: starts at the rim, never moves back out, and all lights meet in the centre", fc.property(
+  unit, unit, fc.double({ min: 0, max: 7, noNaN: true }), fc.double({ min: 0.2, max: 4, noNaN: true }), unit,
+  (p, q, start, turns, tilt) => {
     const [a, b] = p < q ? [p, q] : [q, p];
-    const end = g.orb(1, start, turns);
-    return Math.abs(g.orb(0, start, turns).distance - 1) < 1e-12 && Math.hypot(end.x, end.y) < 1e-12 &&
-      g.orb(b, start, turns).distance <= g.orb(a, start, turns).distance + 1e-12;
+    const at = (t: number) => g.firefly(t, start, turns, tilt);
+    const end = at(1);
+    const now = at(a);
+    return Math.abs(at(0).distance - 1) < 1e-12 && Math.hypot(end.x, end.y) < 1e-12 &&
+      at(b).distance <= now.distance + 1e-12 && Math.hypot(now.x, now.y) <= now.distance + 1e-12 && Math.abs(now.depth) <= 1;
   },
 ));

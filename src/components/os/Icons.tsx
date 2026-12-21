@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
+import { gameIcons } from "./GameIcons";
 
 export type IconName =
+  | "paint" | "calculator" | "snipping"
   | "notepad"
   | "folder"
   | "project"
@@ -15,6 +17,9 @@ export type IconName =
   | "bin"
   | "binFull"
   | "personalize"
+  | "browser"
+  | "games"
+  | keyof typeof gameIcons
   | "error"
   | "question"
   | "info";
@@ -63,6 +68,19 @@ const bin = (full: boolean) => (
 );
 
 const art: Record<IconName, ReactNode> = {
+  ...gameIcons,
+  calculator: <g><defs><Stops id="calc-case" from="#f2fbff" to="#7b9fc8"/></defs>
+    <rect x="6" y="2" width="36" height="44" rx="4" fill="url(#calc-case)" stroke="#344e76"/>
+    <rect x="10" y="6" width="28" height="10" rx="1" fill="#cfebed" stroke="#536877"/>
+    <path d="M22 9v4m3-4h3v2h-3v2h3m2-4h3v4h-3m0-2h3" stroke="#153145" fill="none"/>
+    {Array.from({length:16},(_,i)=><rect key={i} x={10+i%4*7.4} y={20+Math.floor(i/4)*6} width="5.7" height="4.6" rx="1" fill={i===15?"#ff992d":i%4===3?"#468ad5":"white"} stroke="#557094" strokeWidth=".6"/>)}</g>,
+  snipping: <g><ellipse cx="20" cy="17" rx="17" ry="13" stroke="#d83232" strokeWidth="3" fill="#ebfaff" strokeDasharray="5 2"/>
+    <path d="M18 11L38 36M40 10L24 37" stroke="#526877" strokeWidth="4"/><path d="M18 10L38 35M40 9L24 36" stroke="white" strokeWidth="2"/>
+    {[23,39].map(x=><circle key={x} cx={x} cy="38" r="6" fill="none" stroke="#1689cc" strokeWidth="4"/>)}</g>,
+  paint: <g><defs><Stops id="paint-base" from="#fff6dd" to="#dab37f"/></defs>
+    <path d="M28 35Q35 47 17 43C-5 37 0 8 23 6S52 32 36 31Q25 29 28 35Z" fill="url(#paint-base)" stroke="#995d35"/>
+    {["#1344cd","#00ac75","#ffdc00","#ec4523"].map((c,i)=><circle key={c} cx={[10,10,18,29][i]} cy={[29,19,12,12][i]} r="4" fill={c}/>)}
+    <path d="M44 2L23 30" stroke="#904520" strokeWidth="5" strokeLinecap="round"/><path d="M19 38Q12 26 24 25L28 29Z" fill="#33486a"/></g>,
   folder: (
     <>
       <defs>
@@ -201,18 +219,40 @@ const art: Record<IconName, ReactNode> = {
   mail: (
     <>
       <defs>
-        <Stops id="ma-e" from="#fff" to="#c5d8ea" />
-        <Stops id="ma-s" from="#ffd76a" to="#e88e14" />
+        <linearGradient id="ma-e" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="0.55" stopColor="#eef4fa" /><stop offset="1" stopColor="#b9cde1" /></linearGradient>
+        <Stops id="ma-f" from="#ffffff" to="#d3e1ef" />
+        <Stops id="ma-s" from="#7cc4f5" to="#1a62b3" />
+        <radialGradient id="ma-g"><stop offset="0.2" stopColor="#0d2a4a" stopOpacity="0.42" /><stop offset="1" stopColor="#0d2a4a" stopOpacity="0" /></radialGradient>
       </defs>
-      <rect x="3" y="10" width="42" height="29" rx="2" fill="url(#ma-e)" stroke="#6a86a1" />
-      <path d="M3.500 38L19 23M44.500 38L29 23" stroke="#93abc2" />
-      <path d="M3.500 11L24 29l20.500-18z" fill="#f6fafd" stroke="#6a86a1" strokeLinejoin="round" />
-      <circle cx="37" cy="36" r="8.500" fill="url(#ma-s)" stroke="#a65f05" />
-      <path d="M33 36l3 3.500 5-7" fill="none" stroke="#fff" strokeWidth="2.400" strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx="25" cy="41.500" rx="21" ry="3.600" fill="url(#ma-g)" />
+      <g transform="rotate(-7 24 25)">
+        <path d="M4.500 11.500h39a1.500 1.500 0 0 1 1.500 1.500v24.500a1.500 1.500 0 0 1-1.500 1.500h-39A1.500 1.500 0 0 1 3 37.500V13a1.500 1.500 0 0 1 1.500-1.500z" fill="url(#ma-e)" stroke="#5f7f9f" />
+        <path d="M3.600 38.300L19.500 24.500h9L44.400 38.300" fill="url(#ma-f)" stroke="#9db4ca" strokeLinejoin="round" />
+        <path d="M3.500 12.200L21.700 28.400a3.500 3.500 0 0 0 4.600 0L44.500 12.200z" fill="#5f7f9f" opacity="0.28" transform="translate(0 1.500)" />
+        <path d="M3.500 12L21.700 27.200a3.500 3.500 0 0 0 4.600 0L44.500 12a1.500 1.500 0 0 0-1-.5h-39a1.500 1.500 0 0 0-1 .5z" fill="url(#ma-f)" stroke="#6f8eac" strokeLinejoin="round" />
+        <path d="M5.500 12.500h37" stroke="#fff" strokeWidth="1.200" strokeLinecap="round" />
+      </g>
+      <g transform="rotate(8 36 33)">
+        <path d="M28.500 25.500h15v15h-15z" fill="#fff" stroke="#54779a" strokeWidth="0.900" strokeDasharray="1.700 0.800" />
+        <rect x="30.200" y="27.200" width="11.600" height="11.600" fill="url(#ma-s)" />
+        <path d="M38.200 33a2.200 2.200 0 1 1-4.400 0 2.200 2.200 0 0 1 4.400 0v.9a1.200 1.200 0 0 0 2.300 0V33a4.500 4.500 0 1 0-2.100 3.800" fill="none" stroke="#fff" strokeWidth="1.300" strokeLinecap="round" />
+        <path d="M30.200 27.200h11.600v4.300c-4.600.2-8 .9-11.600 2.600z" fill="#fff" opacity="0.28" />
+      </g>
     </>
   ),
   bin: bin(false),
   binFull: bin(true),
+  browser: (
+    <>
+      <defs>
+        <Stops id="br-e" from="#9fe0ff" to="#1767b8" />
+        <Stops id="br-r" from="#ffe27a" to="#e79a16" flat />
+      </defs>
+      <path d="M39 28H16.500c.6 4.200 3.600 6.800 8 6.800 3.200 0 5.600-1.200 7-3.600h7C36.200 37.600 31.200 41 24.300 41 15 41 8.500 34.500 8.500 25S15 9 24.200 9C33.300 9 39.200 15.200 39.200 24.800zM31.800 22c-.7-4-3.400-6.400-7.500-6.400-4 0-6.800 2.400-7.600 6.400z" fill="url(#br-e)" stroke="#0e4a8a" strokeLinejoin="round" />
+      <path d="M11 21c1.500-6 6.500-10 13-10 5 0 9 2.200 11.500 6-7-2.500-15-1.500-24.500 4z" fill="#fff" fillOpacity=".45" />
+      <path d="M7.500 40.500C3 38 6.500 28 16 19 26 9.500 38.500 4.500 42 8c2 2 .8 6.500-2.500 11.500 2-4.500 2.300-7.300.8-8.500C37 8.500 27 13 18.500 21.500 10 30 6 38 8.800 40c1.500 1.200 5 .2 9.200-2.200-4.500 3-8.500 4-10.500 2.700z" fill="url(#br-r)" stroke="#a86a08" strokeWidth=".6" />
+    </>
+  ),
   personalize: (
     <>
       <defs>
@@ -225,6 +265,19 @@ const art: Record<IconName, ReactNode> = {
       <path d="M15 33h14l2 6H13z" fill="#b5c1cb" stroke="#5f6d7a" />
       <path d="M44 14L31 33l-4-3 14-18z" fill="#f2c14b" stroke="#95680d" strokeLinejoin="round" />
       <path d="M31 33c0 7-5 10-11 10 4-3 2-9 7-13z" fill="#d93b7c" stroke="#8f1d4c" strokeLinejoin="round" />
+    </>
+  ),
+  games: (
+    <>
+      <defs>
+        <Stops id="ga-k" from="#fff0b0" to="#e2a52c" />
+        <Stops id="ga-c" from="#fff" to="#dfe6ee" />
+      </defs>
+      <rect x="6" y="6" width="20" height="29" rx="2" fill="#2d7fd0" stroke="#174f8c" transform="rotate(-12 16 20)" />
+      <rect x="13" y="5" width="20" height="29" rx="2" fill="url(#ga-c)" stroke="#748290" transform="rotate(5 23 20)" />
+      <path d="M23 25c-5-4-7-6-7-9a3.600 3.600 0 0 1 7-1.500A3.600 3.600 0 0 1 30 16c0 3-2 5-7 9z" fill="#d8203a" transform="rotate(5 23 20)" />
+      <path d="M28 44c0-3 2-4 3.500-5 2-3 2-6 1.500-8h5c-.5 2-.5 5 1.500 8 1.500 1 3.500 2 3.500 5z" fill="url(#ga-k)" stroke="#8f6410" strokeLinejoin="round" />
+      <circle cx="35.500" cy="27" r="5" fill="url(#ga-k)" stroke="#8f6410" />
     </>
   ),
   error: (

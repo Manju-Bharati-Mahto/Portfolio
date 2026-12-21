@@ -1,0 +1,67 @@
+import { ChevronRight } from "lucide-react";
+import Link from "../shim/link";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/cn";
+
+export function Page({ children, className, wide }: { children: ReactNode; className?: string; wide?: boolean }) {
+  return <div data-ui="page" className={cn("mx-auto w-full px-4 py-5 csm:px-6", wide ? "max-w-[1600px]" : "max-w-[1400px]", "group-data-[focus=on]/shell:max-w-none", className)}>{children}</div>;
+}
+
+export function PageHeader({
+  title,
+  subject,
+  description,
+  breadcrumbs,
+  meta,
+  actions,
+  children,
+  className,
+}: {
+  title: ReactNode;
+  subject?: ReactNode;
+  description?: ReactNode;
+  breadcrumbs?: { label: string; href?: string }[];
+  meta?: ReactNode;
+  actions?: ReactNode;
+  children?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div data-ui="page-header" className={cn("mb-5", className)}>
+      {breadcrumbs && breadcrumbs.length > 0 && (
+        <nav className="mb-2 flex flex-wrap items-center gap-1 text-[13px] text-text-3" aria-label="Breadcrumb">
+          {breadcrumbs.map((b, i) => (
+            <span key={i} className="inline-flex items-center gap-1">
+              {i > 0 && <ChevronRight className="h-3 w-3" />}
+              {b.href ? (
+                <Link href={b.href} className="hover:text-text">
+                  {b.label}
+                </Link>
+              ) : (
+                <span>{b.label}</span>
+              )}
+            </span>
+          ))}
+        </nav>
+      )}
+      <div data-ui="page-header-row" className="flex flex-wrap items-start justify-between gap-3">
+        <div data-ui="page-heading" className="min-w-0">
+          <h1 className="flex flex-wrap items-baseline gap-x-2 text-[23px] font-semibold tracking-tight text-text">
+            <span>{title}</span>
+            {subject && <span data-ui="page-subject" className="font-normal text-text-2">{subject}</span>}
+          </h1>
+          {description && <p data-ui="page-description" className="mt-1 max-w-3xl text-[14px] text-text-2">{description}</p>}
+          {meta && <div data-ui="page-meta" className="mt-2 flex flex-wrap items-center gap-2">{meta}</div>}
+        </div>
+        {actions && <div className="no-print flex flex-wrap items-center gap-2">{actions}</div>}
+      </div>
+      {children && <div className="no-print mt-4">{children}</div>}
+    </div>
+  );
+}
+
+export function Grid({ children, cols = 3, className }: { children: ReactNode; cols?: 1 | 2 | 3 | 4; className?: string }) {
+  const c = { 1: "", 2: "clg:grid-cols-2", 3: "cmd:grid-cols-2 cxl:grid-cols-3", 4: "csm:grid-cols-2 cxl:grid-cols-4" }[cols];
+  return <div className={cn("grid grid-cols-1 gap-4", c, className)}>{children}</div>;
+}
+

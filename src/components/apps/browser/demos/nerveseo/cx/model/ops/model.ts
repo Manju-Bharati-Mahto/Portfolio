@@ -1,0 +1,222 @@
+export type MediaType = { id: string; label: string; network: string; konnect?: boolean };
+
+export const MEDIA_TYPES: MediaType[] = [
+  { id: "news", label: "News", network: "news", konnect: true },
+  { id: "blogs", label: "Blogs", network: "news", konnect: true },
+  { id: "web", label: "Other - Web", network: "news", konnect: true },
+  { id: "x_public", label: "Twitter Public Tweets", network: "x", konnect: true },
+  { id: "x", label: "Twitter Mentions", network: "x", konnect: true },
+  { id: "facebook_posts", label: "Facebook Public Posts", network: "facebook", konnect: true },
+  { id: "facebook_tags", label: "Facebook Tag Posts", network: "facebook", konnect: true },
+  { id: "facebook_messages", label: "Facebook Inbox", network: "facebook", konnect: true },
+  { id: "facebook_comments", label: "Facebook Comments", network: "facebook", konnect: true },
+  { id: "youtube", label: "YouTube", network: "youtube", konnect: true },
+  { id: "instagram", label: "Instagram", network: "instagram", konnect: true },
+  { id: "instagram_messages", label: "Instagram Messages", network: "instagram", konnect: true },
+  { id: "instagram_comments", label: "Instagram Comments", network: "instagram", konnect: true },
+  { id: "linkedin_comments", label: "LinkedIn Comments", network: "linkedin", konnect: true },
+  { id: "google_reviews", label: "Google Business Reviews", network: "google-reviews", konnect: true },
+  { id: "instagram_tags", label: "Instagram Tag Posts", network: "instagram", konnect: true },
+  { id: "instagram_mentions", label: "Instagram Mentions", network: "instagram", konnect: true },
+  { id: "linkedin_mentions", label: "LinkedIn Mentions", network: "linkedin", konnect: true },
+  { id: "email", label: "Email", network: "email" },
+  { id: "livechat", label: "Live Chat", network: "livechat" },
+  { id: "webform", label: "Web Form", network: "webform" },
+  { id: "phone", label: "Phone", network: "phone" },
+  { id: "whatsapp", label: "WhatsApp Messages", network: "whatsapp" },
+  { id: "facebook_reviews", label: "Facebook Reviews", network: "facebook" },
+  { id: "reddit", label: "Reddit Posts", network: "reddit" },
+  { id: "mastodon", label: "Mastodon Posts", network: "mastodon" },
+  { id: "bluesky", label: "Bluesky Posts", network: "bluesky" },
+  { id: "forums", label: "Forums", network: "hackernews" },
+  { id: "discourse", label: "Consumer Forums", network: "discourse" },
+  { id: "app_reviews", label: "App Reviews", network: "appstore" },
+  { id: "telegram", label: "Telegram Messages", network: "telegram" },
+  { id: "discord", label: "Discord Messages", network: "discord" },
+  { id: "other", label: "Other", network: "other" },
+];
+const MEDIA_BY_ID = new Map(MEDIA_TYPES.map((m) => [m.id, m]));
+
+const MEDIA_ALIASES: Record<string, string[]> = { linkedin: ["linkedin_comments", "linkedin_mentions"] };
+export const mediaLabel = (id: string | null | undefined) => MEDIA_BY_ID.get(id ?? "")?.label ?? (id ? id.replace(/_/g, " ") : "Other");
+
+export const mediaNetwork = (id: string | null | undefined) => MEDIA_BY_ID.get(id ?? "")?.network ?? "other";
+
+const PUBLIC_MEDIA = new Set(["news", "blogs", "web", "x_public", "x", "facebook_posts", "facebook_tags", "facebook_comments", "facebook_reviews", "youtube", "instagram", "instagram_comments", "instagram_tags", "instagram_mentions", "linkedin_comments", "linkedin_mentions", "google_reviews", "reddit", "mastodon", "bluesky", "forums", "discourse", "app_reviews"]);
+export const isPublicMedia = (id: string | null | undefined) => PUBLIC_MEDIA.has(id ?? "");
+
+const OWN_THREAD = /^(fbc|fbp|fbr|igc|igm|igt):|^(lic|lip)\|/;
+const LISTENING_KINDS = new Set(["news", "blogs", "web", "hackernews", "mastodon", "appstore", "playstore", "reddit", "youtube", "bluesky", "x", "facebook", "instagram", "linkedin", "google-reviews"]);
+
+export function mediaTypeOf(t: { channel_kind: string; external_thread_id?: string | null; channel_id?: string | null; subject?: string | null; from_listening?: boolean }): string {
+  const k = t.channel_kind;
+  const key = t.external_thread_id ?? "";
+  const thread = key.split(/[:|]/)[0];
+  const listening = t.from_listening ?? (t.channel_id === null && LISTENING_KINDS.has(k) && !OWN_THREAD.test(key));
+  if (listening) return mentionMediaType(k);
+  switch (k) {
+    case "email": case "livechat": case "webform": case "phone": case "whatsapp": case "x": case "youtube": case "news": case "reddit": case "mastodon": case "bluesky": case "telegram": case "discord": case "discourse":
+      return k;
+    case "facebook":
+      if (thread === "fbc") return "facebook_comments";
+      if (thread === "fbr") return "facebook_reviews";
+      if (thread === "fbp") return /^Mentioned your Page in a post/.test(t.subject ?? "") ? "facebook_tags" : "facebook_posts";
+      return "facebook_messages";
+    case "instagram": return thread === "igc" ? "instagram_comments" : thread === "igm" ? "instagram_mentions" : thread === "igt" ? "instagram_tags" : "instagram_messages";
+    case "linkedin": return thread === "lic" ? "linkedin_comments" : "linkedin_mentions";
+    case "hackernews": return "forums";
+    case "appstore": case "playstore": return "app_reviews";
+    case "google-reviews": return "google_reviews";
+    case "blogs": return "blogs";
+    case "web": return "web";
+    default: return "other";
+  }
+}
+
+export function mentionMediaType(source: string): string {
+  switch (source) {
+    case "news": return "news";
+    case "blogs": case "blog": case "rss": return "blogs";
+    case "x": case "twitter": return "x_public";
+    case "facebook": return "facebook_posts";
+    case "instagram": return "instagram";
+    case "linkedin": return "linkedin_mentions";
+    case "youtube": return "youtube";
+    case "reddit": return "reddit";
+    case "mastodon": return "mastodon";
+    case "bluesky": return "bluesky";
+    case "hackernews": return "forums";
+    case "appstore": case "playstore": return "app_reviews";
+    case "google-reviews": return "google_reviews";
+    default: return "web";
+  }
+}
+
+export function profileBadge(mediaType: string, profileName: string | null | undefined) {
+  const m = mediaLabel(mediaType).toUpperCase();
+  return profileName ? `${m} ( ${profileName} )` : m;
+}
+
+export function parseMediaParam(v: string | null | undefined): string[] {
+  const out = String(v ?? "").split(",").map((x) => x.trim()).flatMap((x) => MEDIA_ALIASES[x] ?? [x]).filter((x) => MEDIA_BY_ID.has(x));
+  return [...new Set(out)];
+}
+
+export const TASK_STATUSES = [
+  { id: "open", label: "Open" },
+  { id: "in_progress", label: "In progress" },
+  { id: "waiting", label: "Waiting" },
+  { id: "done", label: "Done" },
+  { id: "cancelled", label: "Cancelled" },
+] as const;
+export type TaskStatus = (typeof TASK_STATUSES)[number]["id"];
+export const TASK_PRIORITIES = ["low", "normal", "high", "urgent"] as const;
+export type TaskPriority = (typeof TASK_PRIORITIES)[number];
+export const taskStatusLabel = (s: string) => TASK_STATUSES.find((x) => x.id === s)?.label ?? s;
+export const TASK_DONE = new Set(["done", "cancelled"]);
+export const REMIND_OPTIONS: [number, string][] = [[0, "At due time"], [15, "15 minutes before"], [60, "1 hour before"], [240, "4 hours before"], [1440, "1 day before"]];
+
+export type DueState = "none" | "done" | "overdue" | "today" | "soon" | "later";
+
+export function taskDueState(t: { status: string; due_at: string | null }, now = Date.now()): DueState {
+  if (TASK_DONE.has(t.status)) return "done";
+  if (!t.due_at) return "none";
+  const due = Date.parse(t.due_at);
+  if (due < now) return "overdue";
+  const end = new Date(now); end.setHours(23, 59, 59, 999);
+  if (due <= end.getTime()) return "today";
+  return due - now <= 86_400_000 ? "soon" : "later";
+}
+
+export function abWinner(a: number, b: number, opts: { minClicks: number; confidence: number }) {
+  const total = a + b;
+  const leader: "a" | "b" | null = a === b ? null : a > b ? "a" : "b";
+  const lift = Math.min(a, b) > 0 ? (Math.max(a, b) / Math.min(a, b) - 1) * 100 : null;
+  const z = total > 0 ? Math.abs(a - b) / Math.sqrt(total) : 0;
+  const zNeeded = zFor(opts.confidence);
+  const enough = a >= opts.minClicks && b >= opts.minClicks;
+  const significant = enough && z >= zNeeded && leader != null;
+  const reason = total === 0 ? "No tracked clicks yet."
+    : !enough ? `Waiting for at least ${opts.minClicks} clicks per variant (A ${a}, B ${b}).`
+    : !leader ? "Both variants have the same number of clicks."
+    : significant ? `Variant ${leader.toUpperCase()} wins with ${Math.round(opts.confidence * 100)}% confidence (z = ${z.toFixed(2)}).`
+    : `Variant ${leader.toUpperCase()} leads, but the difference is not significant yet (z = ${z.toFixed(2)} < ${zNeeded.toFixed(2)}).`;
+  return { winner: significant ? leader : null, leader, z, zNeeded, lift, enough, significant, reason, share: total ? a / total : null };
+}
+
+export function zFor(confidence: number) {
+  const table: [number, number][] = [[0.8, 1.2816], [0.9, 1.6449], [0.95, 1.96], [0.98, 2.3263], [0.99, 2.5758]];
+  const hit = table.find(([c]) => Math.abs(c - confidence) < 1e-6);
+  if (hit) return hit[1];
+
+  const p = 1 - (1 - Math.min(0.999, Math.max(0.5, confidence))) / 2;
+  const t = Math.sqrt(-2 * Math.log(1 - p));
+  return t - (2.515517 + 0.802853 * t + 0.010328 * t * t) / (1 + 1.432788 * t + 0.189269 * t * t + 0.001308 * t * t * t);
+}
+
+export type Tracked = { id: string; kind: "handle" | "post"; platform: string; value: string; label: string };
+
+export function normHandle(v: string) {
+  const s = String(v ?? "").trim();
+  const fromUrl = /^https?:\/\/[^/]+\/@?([^/?#]+)/.exec(s);
+  return (fromUrl ? fromUrl[1] : s).replace(/^@+/, "").toLowerCase();
+}
+
+export type ComposeCap = { kind: string; canStart: boolean; how: string; needs?: string };
+
+export const COMPOSE_CAPS: ComposeCap[] = [
+  { kind: "email", canStart: true, how: "Sent from the connected mailbox over SMTP. Replies thread back into the ticket by its [#number] tag." },
+  { kind: "whatsapp", canStart: false, how: "WhatsApp Business only lets a business start a conversation with a pre-approved message template; free text is allowed only within 24 h of the customer's last message.", needs: "An approved template in WhatsApp Manager (template sending is not set up here yet)." },
+  { kind: "facebook", canStart: false, how: "Messenger only allows replies within 24 hours of the person's last message; a Page can't message people first.", needs: "The customer must message your Page first." },
+  { kind: "instagram", canStart: false, how: "Instagram messaging only allows replies within 24 hours of the person's last message.", needs: "The customer must message your account first." },
+  { kind: "x", canStart: false, how: "Direct messages need a paid X API tier and the recipient must accept DMs from you.", needs: "X API Basic tier or higher." },
+  { kind: "livechat", canStart: false, how: "Live chat sessions are started by the visitor from the website widget." },
+  { kind: "webform", canStart: false, how: "Web forms are inbound only; reply to form tickets by email." },
+  { kind: "telegram", canStart: false, how: "Telegram bots can only message users who have started a chat with the bot." },
+  { kind: "discord", canStart: false, how: "Bots reply in the channel or thread where the conversation started." },
+  { kind: "discourse", canStart: false, how: "Post a new topic on the forum itself; replies to existing topics work from tickets." },
+];
+export const composeCap = (kind: string): ComposeCap => COMPOSE_CAPS.find((c) => c.kind === kind) ?? { kind, canStart: false, how: "This channel has no API for starting conversations from here." };
+
+export function snippet(text: string, q: string, width = 140) {
+  const s = (text ?? "").replace(/\s+/g, " ").trim();
+  if (!q) return s.slice(0, width);
+  const i = s.toLowerCase().indexOf(q.toLowerCase());
+  if (i < 0) return s.slice(0, width);
+  const start = Math.max(0, i - Math.floor((width - q.length) / 2));
+  return `${start > 0 ? "…" : ""}${s.slice(start, start + width)}${start + width < s.length ? "…" : ""}`;
+}
+
+export type NotifyPrefs = { taskAssigned: boolean; taskDue: boolean; ticketAssigned: boolean; mentions: boolean; dailyDigest: boolean };
+export const DEFAULT_NOTIFY: NotifyPrefs = { taskAssigned: true, taskDue: true, ticketAssigned: true, mentions: true, dailyDigest: false };
+export function normNotify(v: Partial<NotifyPrefs> | null | undefined): NotifyPrefs {
+  const p = { ...DEFAULT_NOTIFY, ...(v ?? {}) };
+  return { taskAssigned: !!p.taskAssigned, taskDue: !!p.taskDue, ticketAssigned: !!p.ticketAssigned, mentions: !!p.mentions, dailyDigest: !!p.dailyDigest };
+}
+
+export function monthSeries(rows: { month: string; n: number }[], n = 6, now = new Date()) {
+  const out: { month: string; n: number }[] = [];
+  for (let i = n - 1; i >= 0; i--) {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
+    const key = d.toISOString().slice(0, 7);
+    out.push({ month: key, n: rows.find((r) => r.month === key)?.n ?? 0 });
+  }
+  return out;
+}
+export function fmtBytes(n: number | null | undefined) {
+  if (n == null || !Number.isFinite(n)) return "n/a";
+  if (n < 1024) return `${n} B`;
+  const u = ["KB", "MB", "GB", "TB"];
+  let v = n / 1024, i = 0;
+  while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
+  return `${v.toFixed(v < 10 ? 1 : 0)} ${u[i]}`;
+}
+
+export function waitLabel(ms: number) {
+  if (!Number.isFinite(ms) || ms < 0) return "n/a";
+  const m = Math.floor(ms / 60_000);
+  if (m < 60) return `${m}m`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `${h}h ${String(m % 60).padStart(2, "0")}m`;
+  return `${Math.floor(h / 24)}d ${h % 24}h`;
+}

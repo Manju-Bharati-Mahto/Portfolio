@@ -10,9 +10,9 @@ export default function HobbiesPictures() {
   return (
     <ExplorerLayout
       app="hobbies"
-      crumbs={["Libraries", "Pictures", "Hobbies"]}
+      crumbs={["Libraries", "Pictures", "Media"]}
       startView="icons"
-      openLabel="Tell me more"
+      openLabel="Open"
       empty="This folder is empty."
       items={portfolio.hobbies.map((h) => ({
         id: h.id,
@@ -20,7 +20,13 @@ export default function HobbiesPictures() {
         type: h.blurb,
         line: h.blurb,
         thumb: (size) => <Picture src={h.image} size={size} fallback="pictures" />,
-        onOpen: () => openDialog("Hobbies", { kind: "info", heading: h.name, message: h.blurb, buttons: [{ label: "Nice" }] }),
+        onOpen: () => {
+          if (h.id === "media-about") return useWindowStore.getState().open("about");
+          const message = h.id === "certifications"
+            ? portfolio.certifications.map(c => `${c.title} — ${c.detail}`).join("\n\n")
+            : h.blurb;
+          openDialog("Media", { kind: "info", heading: h.name, message, buttons: [{ label: "OK" }] });
+        },
       }))}
     />
   );

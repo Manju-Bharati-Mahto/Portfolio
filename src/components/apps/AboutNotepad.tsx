@@ -9,7 +9,7 @@ import { useWindowStore } from "@/store/useWindowStore";
 const MENUS = ["File", "Edit", "Format", "View"] as const;
 type MenuName = (typeof MENUS)[number];
 
-export default function AboutNotepad({ windowId }: AppProps) {
+export default function AboutNotepad({ windowId, text = portfolio.about, label = "About me" }: AppProps & { text?: string; label?: string }) {
   const area = useRef<HTMLTextAreaElement>(null);
   const [wrap, setWrap] = useState(true);
   const [size, setSize] = useState(14);
@@ -25,7 +25,7 @@ export default function AboutNotepad({ windowId }: AppProps) {
     Edit: [
       { label: "Select all", onSelect: () => area.current?.select() },
       { label: "Copy everything", onSelect: () => void navigator.clipboard?.writeText(area.current?.value ?? "") },
-      { label: "Undo my edits", onSelect: () => area.current && (area.current.value = portfolio.about) },
+      { label: "Undo my edits", onSelect: () => area.current && (area.current.value = text) },
     ],
     Format: [{ label: "Word wrap", chosen: wrap, onSelect: () => setWrap(!wrap) }],
     View: [
@@ -55,9 +55,9 @@ export default function AboutNotepad({ windowId }: AppProps) {
       </div>
       <textarea
         ref={area}
-        aria-label="About me"
+        aria-label={label}
         spellCheck={false}
-        defaultValue={portfolio.about}
+        defaultValue={text}
         wrap={wrap ? "soft" : "off"}
         style={{ fontSize: size }}
         className="scroll min-h-0 flex-1 resize-none select-text bg-white p-2 font-mono leading-[1.5] outline-none"

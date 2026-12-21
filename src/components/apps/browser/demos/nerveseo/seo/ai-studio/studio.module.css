@@ -1,0 +1,9 @@
+.editor { height: clamp(300px, 44cqh, 580px); min-height: 300px; padding: 20px; font-size: 15px; line-height: 1.8; resize: vertical; background: var(--n-surface); }
+.actions { display: flex; align-items: flex-end; gap: 20px; padding-top: 16px; border-top: 1px solid var(--n-border); }
+.actions > :first-child { flex: 1; min-width: 0; }
+.actions > button { min-height: 40px; padding-inline: 22px; flex-shrink: 0; }
+.actions input { min-height: 40px; }
+@container (max-width: 639px) {
+  .editor { min-height: 340px; padding: 14px; font-size: 16px; }
+  .actions { align-items: stretch; flex-direction: column; gap: 16px; }
+}

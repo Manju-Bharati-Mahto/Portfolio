@@ -1,11 +1,12 @@
 /**
  * ─────────────────────────────────────────────────────────────────────────────
  *  EVERYTHING PERSONAL LIVES IN THIS FILE.
- *  Replace anything in [square brackets]. Leave a url as "" until you have it:
- *  the site shows a Windows error dialog instead of a dead link.
+ *  Leave a url as "" until you have it. Empty lists show an empty folder.
  *  Images go in /public (e.g. public/me.jpg) and are referenced as "/me.jpg".
  * ─────────────────────────────────────────────────────────────────────────────
  */
+
+import type { DemoId } from "./demos";
 
 export interface Social {
   id: string;
@@ -25,10 +26,20 @@ export interface Project {
   stack: string[];
   year: string;
   role: string;
+  /** Leave a link as "" and its button is not shown. */
   liveUrl: string;
   codeUrl: string;
+  /** Extra links, such as app stores */
+  links?: { label: string; url: string }[];
+  /** A working demo in the desktop's browser. Logins are in demos.ts. */
+  demo?: DemoId;
   /** Optional screenshot in /public */
   image?: string;
+}
+
+export interface Credential {
+  title: string;
+  detail: string;
 }
 
 export interface SkillGroup {
@@ -89,75 +100,131 @@ export interface GoalNote {
 
 export const portfolio = {
   /* ── Who you are ─────────────────────────────────────────────────────── */
-  name: "[Your Name]",
-  role: "[Your role or tagline]",
-  location: "[City, Country]",
+  name: "Manju Bharati Mahto",
+  role: "Forward Deployed Engineer Intern",
+  location: "Vadodara, Gujarat, India",
   /** Optional photo in /public. Empty shows a classic user tile. */
   avatar: "",
-  email: "",
-  /** Used in the browser tab, search results and link previews */
+  email: "manjubharatimahto@gmail.com",
   /** Your live address, e.g. "https://yourname.com". Empty uses the Vercel URL. */
   siteUrl: "",
-  seoDescription: "Personal portfolio: projects, content, hobbies and what comes next.",
+  /** Used in search results and link previews */
+  seoDescription: "Manju Bharati Mahto is a Forward Deployed Engineer Intern at Parul University. Her projects include Nerve, Nerve Signal and the Curo carpooling app.",
 
   socials: [
-    { id: "github", label: "GitHub", handle: "[github username]", url: "" },
-    { id: "linkedin", label: "LinkedIn", handle: "[linkedin name]", url: "" },
-    { id: "instagram", label: "Instagram", handle: "[@handle]", url: "" },
-    { id: "youtube", label: "YouTube", handle: "[@channel]", url: "" },
+    { id: "github", label: "GitHub", handle: "Manju-Bharati-Mahto", url: "https://github.com/Manju-Bharati-Mahto" },
+    { id: "linkedin", label: "LinkedIn", handle: "manju-bharati-mahto", url: "https://www.linkedin.com/in/manju-bharati-mahto" },
   ] as Social[],
 
   /* ── About_Me.txt (Notepad) ──────────────────────────────────────────── */
-  about: `Hi, I'm [Your Name].
+  about: `Hi, I’m Manju Bharati Mahto. I’m 21, I’m from Jharkhand, and I grew up in Kolkata.
 
-[One or two sentences: what you do and what you care about.]
+My mom has called me “Thethar” since I was little. She still does.
 
-HOW I GOT HERE
---------------
-[Where you started, what pulled you in, the turn that mattered most.]
+In my part of Jharkhand, Thethar is the local name for Ipomoea carnea. Mom used to say that no matter how many times you cut it down or burn it, it grows back. Even a broken stem tossed onto dry ground can take root again with a little moisture.
 
-WHAT I'M LIKE
--------------
-[How friends or teammates would describe you. A habit, a strong opinion, something you always do.]
+That’s what she sees in me. I’m quick to make up my mind, and once I do, I’ll keep trying, even if it takes me a while to figure out how.
 
-RIGHT NOW
----------
-[What you are working on this month.]
+Like a lot of Indian kids, I chose science after my Class 10 boards. I prepared for the JEE, didn’t clear it, and went on to study Computer Science and Engineering at Parul University, a private university. I picked AI and machine learning as my specialization for a pretty simple reason. I was fascinated by the idea that a computer could learn from examples.
 
-Come say hi: open Contact on the desktop.`,
+When I heard that our college internship cell gave students a chance to work on campus alongside their studies, I signed up. I wanted to find out what it felt like to build something people would actually use.
+
+I’m currently a Forward Deployed Engineer Intern at Parul University, where I build tools for students and staff alongside my studies. One of them is Nerve, an AI assistant that helps staff find answers in university documents. Another is Curo, a carpooling app for our campus.
+
+You can try my projects in Internet Explorer right here on this desktop, or open my résumé for the longer version.
+
+Outside of work, I love sci-fi, survival movies, and the occasional suspense thriller from Tollywood or Hollywood. I’m also a big reader. A Thousand Splendid Suns by Khaled Hosseini is one of my favorites. When I’m in the mood for a thriller, two of my picks are The Silent Patient by Alex Michaelides and Verity by Colleen Hoover.
+
+One of my favorite things about exploring a new place is getting to know the plants that grow there. I like finding out what people call them and what those names mean to them.
+
+There’s something peaceful about the way things grow in nature. A plant doesn’t look at the one beside it and wonder if it’s falling behind or if it should be growing into something else. I like to think I can give myself that same freedom.
+
+And if you ask me what I’d call myself, I’d say “Thethar.” With pride.`,
 
   /* ── My Projects (Explorer) ──────────────────────────────────────────── */
   projects: [
     {
-      id: "project-1",
-      name: "[Project 1 Name]",
-      tagline: "[One line on what it does and who it is for]",
-      description: "[The problem, what you built, and what happened after it shipped.]",
-      stack: ["[Tech]", "[Tech]", "[Tech]"],
-      year: "[Year]",
-      role: "[Your part in it]",
+      id: "nerve",
+      demo: "nerve",
+      name: "Nerve",
+      tagline: "The operations platform and AI assistant for Parul University's departments",
+      description:
+        "One place for many departments to run their work, with an assistant that answers from the university's own documents.\n\nThe assistant is a Python RAG pipeline built on sentence-transformers. It runs on an in-house hybrid server and signs people in through the university's mail system. Answers take 1.5 to 3 seconds, with 80 to 95% keyword-matching accuracy.\n\nIt serves more than 150 active users and builds peer-rated KRA reports every month. Manual reporting time fell to 20% of what it was, and productivity rose by 50%.",
+      stack: ["Python", "RAG", "sentence-transformers", "SMTP sign-in"],
+      year: "",
+      role: "Built the platform and the assistant, and led the rollout",
+      liveUrl: "https://nerve.paruluniversity.ac.in",
+      codeUrl: "",
+    },
+    {
+      id: "nerveseo",
+      demo: "nerveseo",
+      name: "Nerve Signal",
+      tagline: "SEO management and optimization, with CXM automation",
+      description:
+        "SEO management and optimization in one half: keywords, audits, links and rankings. Customer experience management (CXM) in the other: an inbox, automations, publishing and reports.\n\nIt tracks what people say about the brand, and how they feel about it, across 23 channels in one place. Several language models check each claim against one another before it is trusted.\n\nThe first reply on social media now takes under 3 hours. The team handles 200 to 250 relevant responses a month, including admission enquiries.",
+      stack: ["SEO", "CXM automation", "Multi-LLM verification", "Sentiment tracking"],
+      year: "",
+      role: "Developer",
       liveUrl: "",
       codeUrl: "",
     },
     {
-      id: "project-2",
-      name: "[Project 2 Name]",
-      tagline: "[One line on what it does and who it is for]",
-      description: "[The problem, what you built, and what happened after it shipped.]",
-      stack: ["[Tech]", "[Tech]"],
-      year: "[Year]",
-      role: "[Your part in it]",
+      id: "curo",
+      demo: "curo",
+      name: "Curo",
+      tagline: "Carpooling for Parul University's students and staff",
+      description:
+        "A mobile app for the 10,000 to 12,000 students and staff who travel to campus every day. It is on Google Play and the App Store.\n\nMaps use flutter_map with tiles cached on the phone, so the app stays light where the campus signal is weak.",
+      stack: ["Flutter", "flutter_map", "Google Cloud Firestore", "Firebase"],
+      year: "",
+      role: "Developer",
       liveUrl: "",
+      codeUrl: "",
+      links: [{ label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.parul.commute.pu_commute" }],
+    },
+    {
+      id: "nextgoa",
+      name: "NextGoa",
+      tagline: "The official website of Parul University's Goa campus",
+      description: "The official frontend, shipped in a two-week sprint with automatic preview deployments on Vercel.\n\nOn mobile it scores 100 for SEO and 93 for accessibility in Lighthouse.",
+      stack: ["Next.js App Router", "TypeScript", "Tailwind CSS", "Vercel"],
+      year: "",
+      role: "Frontend developer",
+      liveUrl: "https://goa.paruluniversity.ac.in",
       codeUrl: "",
     },
     {
-      id: "project-3",
-      name: "[Project 3 Name]",
-      tagline: "[One line on what it does and who it is for]",
-      description: "[The problem, what you built, and what happened after it shipped.]",
-      stack: ["[Tech]", "[Tech]"],
-      year: "[Year]",
-      role: "[Your part in it]",
+      id: "thrivex",
+      name: "ThriveX",
+      tagline: "Turns startup documents into profiles investors can read",
+      description: "Document pipelines that take in a startup's files through Azure Blob Storage, then use Azure OpenAI to pull out its traction numbers and arrange them into a structured investor profile.",
+      stack: ["Azure Blob Storage", "Azure OpenAI"],
+      year: "",
+      role: "Technical Developer",
+      liveUrl: "https://thrivex.live",
+      codeUrl: "",
+    },
+    {
+      id: "finclusion",
+      demo: "finclusion",
+      name: "Finclusion",
+      tagline: "A financial inclusion web app",
+      description: "A financial inclusion web application backed by a Supabase database and deployed on GitHub Pages. The code is open.",
+      stack: ["Supabase", "GitHub Pages"],
+      year: "",
+      role: "Developer",
+      liveUrl: "https://manju-bharati-mahto.github.io/FINCLUSION/",
+      codeUrl: "https://github.com/Manju-Bharati-Mahto/FINCLUSION",
+    },
+    {
+      id: "pid",
+      name: "Parul Institute of Design",
+      tagline: "A 30-page website that installs as one WordPress plugin",
+      description: "The institute's whole site, 30 pages, built as a single custom WordPress plugin with Secure Custom Fields. It comes with its site architecture and installation guide written up.",
+      stack: ["WordPress", "Secure Custom Fields"],
+      year: "",
+      role: "Developer",
       liveUrl: "",
       codeUrl: "",
     },
@@ -165,63 +232,84 @@ Come say hi: open Contact on the desktop.`,
 
   /* ── System (Control Panel) ──────────────────────────────────────────── */
   skills: [
-    { label: "Languages", items: ["[Language]", "[Language]"] },
-    { label: "Frameworks", items: ["[Framework]", "[Framework]"] },
-    { label: "Design and video", items: ["[Tool]", "[Tool]"] },
-    { label: "Tools", items: ["[Tool]", "[Tool]"] },
+    { label: "Languages", items: ["Python", "C", "TypeScript", "JavaScript", "Java", "HTML", "CSS"] },
+    { label: "Web and mobile", items: ["Next.js (App Router)", "Tailwind CSS", "Flutter", "WordPress"] },
+    { label: "AI and ML", items: ["RAG pipelines", "sentence-transformers", "Azure OpenAI", "Multi-LLM verification", "Vertex AI", "Gemini API"] },
+    { label: "Cloud and data", items: ["Cloud Firestore", "Firebase", "Supabase", "Azure Blob Storage", "GitHub Actions", "Vercel"] },
   ] as SkillGroup[],
 
-  /* ── Experience Index (your personality, rated like a PC) ────────────── */
+  /* ── Experience Index (your personality, rated like a PC) ──────────────
+   *  Each line is backed by something in the resume. The scores are for fun. */
   traits: [
-    { name: "[Trait 1]", detail: "[How it shows up in real life]", score: 7.9 },
-    { name: "[Trait 2]", detail: "[How it shows up in real life]", score: 7.4 },
-    { name: "[Trait 3]", detail: "[How it shows up in real life]", score: 6.8 },
-    { name: "[Trait 4]", detail: "[How it shows up in real life]", score: 5.9 },
-    { name: "[Your honest weak spot]", detail: "[Own it, it makes the rest believable]", score: 3.2 },
+    { name: "Shipping", detail: "Took the Goa campus website from start to launch in two weeks", score: 7.9 },
+    { name: "Teamwork", detail: "Led Nerve's rollout across departments: calls, onboarding and feedback", score: 7.8 },
+    { name: "Curiosity", detail: "Seven hackathons and developer communities, and counting", score: 7.7 },
+    { name: "Range", detail: "AI pipelines, websites, a mobile app and a WordPress plugin", score: 7.6 },
+    { name: "Mentoring", detail: "Guided a journalism intern through priorities and deadlines", score: 7.4 },
   ] as Trait[],
 
-  /* ── My Journey (Windows Update history), newest first ───────────────── */
+  /* ── My Journey (Windows Update history), newest first ─────────────────
+   *  Add dates when you have them. */
   journey: [
-    { date: "[Year]", title: "[What you do now]", place: "[Where]", kind: "Work", detail: "[What you are responsible for and what changed because of you.]" },
-    { date: "[Year]", title: "[An earlier step]", place: "[Where]", kind: "Work", detail: "[What you learned or shipped.]" },
-    { date: "[Year]", title: "[Something you are proud of]", place: "[Where]", kind: "Award", detail: "[Why it mattered.]" },
-    { date: "[Year]", title: "[Degree or course]", place: "[Where]", kind: "Education", detail: "[Focus, clubs, anything worth a line.]" },
+    { date: "Present", title: "Forward Deployed Engineer Intern", place: "Parul University", kind: "Work", detail: "Designs, builds and deploys AI, web and mobile platforms for university departments. Led the rollout of Nerve Signal and mentored a journalism intern. Coordinates work with Locobuzz across 16 main social media accounts and department pages." },
+    { date: "", title: "Technical Developer", place: "ThriveX", kind: "Work", detail: "Built document pipelines with Azure Blob Storage and Azure OpenAI that turn a startup's traction numbers into structured investor profiles." },
+    { date: "2025", title: "Google India Girl Hackathon", place: "Software engineering track", kind: "Award", detail: "Took part in the SWE track of the 2025 edition." },
+    { date: "2025", title: "1Pixel National Designathon", place: "IIIT Delhi", kind: "Award", detail: "Took part in the national design competition at IIIT Delhi." },
+    { date: "", title: "Launchpad SaaS Hackathon", place: "Upstox x Unstop, Mumbai", kind: "Award", detail: "Took part in the SaaS hackathon run by Upstox and Unstop in Mumbai." },
+    { date: "", title: "GDG Solution Challenge and Odoo x Parul University Hackathon", place: "Vadodara", kind: "Award", detail: "Took part in both, and in the GDG Baroda and GDG Cloud Kolkata communities." },
+    { date: "", title: "B.Tech in Computer Science & Engineering", place: "Parul University", kind: "Education", detail: "Now in the 6th semester. Coursework includes Data Structures, Operating Systems, Design & Analysis of Algorithms, Artificial Intelligence, Probability, Statistics & Numerical Methods, and Enterprise Programming with Java." },
   ] as Milestone[],
 
-  /* ── Hobbies (Pictures library) ──────────────────────────────────────── */
+  certifications: [
+    { title: "IT Specialist (HTML & CSS)", detail: "Certiport" },
+    { title: "Google Cloud Gen AI Exchange Program", detail: "Badges in Vertex AI, the Gemini API and Multimodal RAG" },
+  ] as Credential[],
+
+  /* ── Media (Pictures library) ──────────────────────────────────────── */
   hobbies: [
-    { id: "hobby-1", name: "[Hobby 1]", blurb: "[Why you love it, or how it started]" },
-    { id: "hobby-2", name: "[Hobby 2]", blurb: "[Why you love it, or how it started]" },
-    { id: "hobby-3", name: "[Hobby 3]", blurb: "[Why you love it, or how it started]" },
-    { id: "hobby-4", name: "[Hobby 4]", blurb: "[Why you love it, or how it started]" },
+    { id: "hackathons", name: "Hackathons", blurb: "Google India Girl Hackathon 2025, GDG Solution Challenge, Launchpad SaaS Hackathon in Mumbai, 1Pixel National Designathon at IIIT Delhi, and Odoo x Parul University." },
+    { id: "communities", name: "Developer Communities", blurb: "GDG Baroda and GDG Cloud Kolkata." },
+    { id: "media-about", name: "About Me", blurb: "My story, from Jharkhand and Kolkata to studying computer science." },
+    { id: "university-team", name: "Parul University Team", blurb: "As a Forward Deployed Engineer Intern at Parul University, I work with the team on tools for students and staff, including Nerve and Curo." },
+    { id: "certifications", name: "Certifications", blurb: "My certifications and Google Cloud badges." },
+    { id: "books", name: "Books", blurb: "Three of my favorites are A Thousand Splendid Suns by Khaled Hosseini, The Silent Patient by Alex Michaelides, and Verity by Colleen Hoover." },
   ] as Hobby[],
 
   /* ── My Content (Media Player) ───────────────────────────────────────── */
-  contentIntro: "[What you make, who it is for, and how often you post.]",
+  contentIntro: "Videos and posts will play here.",
   channels: [
-    { id: "youtube", platform: "YouTube", handle: "[@channel]", url: "" },
-    { id: "instagram", platform: "Instagram", handle: "[@handle]", url: "" },
+    // { id: "youtube", platform: "YouTube", handle: "@channel", url: "https://www.youtube.com/@channel" },
   ] as Channel[],
   content: [
-    { id: "c1", title: "[Title of your best video]", channel: "youtube", format: "Video", date: "[Date]", url: "" },
-    { id: "c2", title: "[Another video]", channel: "youtube", format: "Video", date: "[Date]", url: "" },
-    { id: "c3", title: "[A reel people shared]", channel: "instagram", format: "Reel", date: "[Date]", url: "" },
-    { id: "c4", title: "[A post you are proud of]", channel: "instagram", format: "Post", date: "[Date]", url: "" },
+    // { id: "v1", title: "Title", channel: "youtube", format: "Video", date: "Jan 2026", url: "", youtubeId: "" },
   ] as ContentPiece[],
+
+  /** Plays in Media Player's Music tab. Paste a Spotify or YouTube playlist link here. */
+  playlistUrl: "",
+
+  /* ── Sticky note on the desktop ──────────────────────────────────────
+   *  The words "music app" become a link to Media Player's Music tab. */
+  desktopNote: {
+    title: "Hey, one more thing",
+    lines: [
+      "There's more to me than just my job title and the work I do for a living.",
+      "I read books, watch sci-fi movies, and listen to all genres of music and judge them with my brain cell.",
+      "You can find my playlist in the music app on this desktop.",
+      "I also call myself resilient and a pragmatic questioner.",
+    ],
+  },
 
   /* ── What's Next (Sticky Notes) ──────────────────────────────────────── */
   goals: [
-    { heading: "This year", color: "yellow", lines: ["[A goal you are actively on]", "[Another one]"] },
-    { heading: "Next few years", color: "blue", lines: ["[Where you want to be]", "[What you want to have built]"] },
-    { heading: "Someday", color: "pink", lines: ["[The big one]"] },
+    { heading: "Right now", color: "yellow", lines: ["Building platforms at Parul University", "6th semester of my B.Tech in CSE"] },
+    { heading: "Coming to this desktop", color: "blue", lines: ["Photos in Media", "Videos in My Content"] },
   ] as GoalNote[],
 
   /* ── Resume.pdf ──────────────────────────────────────────────────────── */
   resume: {
-    /** Put your file at public/resume.pdf and set this to "/resume.pdf".
-     *  While empty, the viewer builds a resume page from the data above. */
-    pdfUrl: "",
-    summary: "[Two or three lines a recruiter should remember.]",
+    /** The file behind the Download button. */
+    pdfUrl: "/resume.pdf",
+    summary: "Computer Science student and Forward Deployed Engineer Intern at Parul University. I build AI, web and mobile tools and help teams adopt them.",
   },
 
   /* ── Recycle Bin (just for fun, edit freely) ─────────────────────────── */

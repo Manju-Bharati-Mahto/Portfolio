@@ -4,12 +4,33 @@ import { useState } from "react";
 import { portfolio } from "@/config/portfolio.data";
 import { Icon, SpeakerGlyph } from "@/components/os/Icons";
 import { visit } from "@/lib/actions";
+import { playlistFrame } from "@/lib/playlist";
 import { selectIsMobile, useSystemStore } from "@/store/useSystemStore";
 
 const channelOf = (id: string) => portfolio.channels.find((c) => c.id === id);
 
-export default function MediaPlayer() {
-  const [channel, setChannel] = useState("all");
+const MUSIC = "music";
+const tabs = [{ id: "all", platform: "Everything" }, ...portfolio.channels, { id: MUSIC, platform: "Music" }];
+
+/** My playlist, playing right here when its site allows it. */
+function Music() {
+  const url = portfolio.playlistUrl;
+  const frame = playlistFrame(url);
+  if (frame) return <iframe className="min-h-0 w-full flex-1 bg-[#0a1d33]" src={frame} title="My playlist" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" />;
+  return (
+    <div className="grid min-h-0 flex-1 place-items-center bg-[radial-gradient(circle_at_50%_40%,#2f6ea5,#0a1d33_75%)] p-6 text-center text-white">
+      <div>
+        <Icon name="media" size={72} className="mx-auto drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]" />
+        <p className="mt-4 text-[17px]">My playlist</p>
+        <p className="mt-1 text-white/85">{url ? "All genres, judged personally." : "All genres, judged personally. It is being added soon."}</p>
+        {url && <button className="btn mt-4" onClick={() => visit("My playlist", url)}>Open the playlist</button>}
+      </div>
+    </div>
+  );
+}
+
+export default function MediaPlayer({ param }: { param?: string }) {
+  const [channel, setChannel] = useState(param ?? "all");
   const [at, setAt] = useState(0);
   const [playing, setPlaying] = useState(false);
   const mobile = useSystemStore(selectIsMobile);
@@ -35,11 +56,12 @@ export default function MediaPlayer() {
   return (
     <div className="flex h-full flex-col">
       <div className="toolbar flex shrink-0 items-center gap-1 overflow-x-auto px-2 py-[3px]">
-        {[{ id: "all", platform: "Everything" }, ...portfolio.channels].map((c) => (
+        {tabs.map((c) => (
           <button key={c.id} aria-pressed={channel === c.id} className={`shrink-0 ${channel === c.id ? "!border-[#a9bfd8] bg-white font-semibold" : ""}`} onClick={() => { setChannel(c.id); setAt(0); setPlaying(false); }}>{c.platform}</button>
         ))}
       </div>
 
+      {channel === MUSIC ? <Music /> : <>
       <div className={`flex min-h-0 flex-1 ${mobile ? "scroll flex-col" : ""}`}>
         <div className={`min-w-0 flex-1 ${mobile ? "order-2" : "scroll"}`}>
           <div className="grid grid-cols-[1fr_80px_90px] border-b border-[#d5d5d5] bg-[linear-gradient(#fff,#f1f3f5)] px-3 py-1 text-[#4c607a] max-md:hidden"><span>Title</span><span>Type</span><span>Date</span></div>
@@ -71,7 +93,7 @@ export default function MediaPlayer() {
           <div className="select-text p-3">
             {current && <p className="text-[14px] leading-snug text-heading">{current.title}</p>}
             <p className="mt-2 leading-relaxed">{portfolio.contentIntro}</p>
-            <p className="mt-4 text-[#4c607a]">Follow along</p>
+            {portfolio.channels.length > 0 && <p className="mt-4 text-[#4c607a]">Follow along</p>}
             <ul>
               {portfolio.channels.map((c) => (
                 <li key={c.id}>
@@ -93,6 +115,7 @@ export default function MediaPlayer() {
         <button aria-label="Next" disabled={!current} className="btn !min-w-0 !rounded-full" onClick={() => pick(at + 1)}><svg width="14" height="12" fill="currentColor" aria-hidden="true"><path d="M12 0h2v12h-2zM0 0l11 6-11 6z" /></svg></button>
         <button aria-label={muted ? "Turn system sounds on" : "Mute system sounds"} aria-pressed={muted} className="ml-2 grid size-9 place-items-center" onClick={toggleMute}><SpeakerGlyph muted={muted} volume={volume} /></button>
       </div>
+      </>}
     </div>
   );
 }

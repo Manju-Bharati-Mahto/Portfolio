@@ -18,6 +18,7 @@ interface Preferences {
   wallpaper: WallpaperId;
   tint: string;
   intensity: number;
+  transparency: boolean;
   iconSize: IconSize;
   sortBy: SortBy;
   volume: number;
@@ -48,8 +49,9 @@ interface SystemState extends Preferences {
 
 const defaults: Preferences = {
   wallpaper: "harmony",
-  tint: "#6fb2e8",
-  intensity: 45,
+  tint: "#74b8fc",
+  intensity: 42,
+  transparency: true,
   iconSize: "medium",
   sortBy: "default",
   volume: 0.6,
@@ -65,6 +67,7 @@ function sanitize(saved: unknown): Preferences {
     wallpaper: oneOf(s.wallpaper, wallpapers.map((w) => w.id), defaults.wallpaper),
     tint: oneOf(s.tint, tints.map((t) => t.color), defaults.tint),
     intensity: between(s.intensity, 10, 85, defaults.intensity),
+    transparency: s.transparency !== false,
     iconSize: oneOf(s.iconSize, iconSizes, defaults.iconSize),
     sortBy: oneOf(s.sortBy, sortOrders, defaults.sortBy),
     volume: between(s.volume, 0, 1, defaults.volume),
@@ -127,7 +130,7 @@ export const useSystemStore = create<SystemState>()(
       storage: createJSONStorage(() => localStorage),
       // OSRoot rehydrates after mount, so the server and first client render always match.
       skipHydration: true,
-      partialize: ({ wallpaper, tint, intensity, iconSize, sortBy, volume, muted }): Preferences => ({ wallpaper, tint, intensity, iconSize, sortBy, volume, muted }),
+      partialize: ({ wallpaper, tint, intensity, transparency, iconSize, sortBy, volume, muted }): Preferences => ({ wallpaper, tint, intensity, transparency, iconSize, sortBy, volume, muted }),
       merge: (saved, current) => ({ ...current, ...sanitize(saved) }),
       onRehydrateStorage: () => (s) => {
         if (s) soundManager.setOutput(s.volume, s.muted);

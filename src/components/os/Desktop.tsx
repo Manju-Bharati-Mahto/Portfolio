@@ -28,7 +28,6 @@ function Icons({ onMenu }: { onMenu: (e: MouseEvent, id: AppId) => void }) {
   const binEmpty = useSystemStore((s) => s.binEmpty);
   const refreshKey = useSystemStore((s) => s.refreshKey);
   const mobile = useSystemStore(selectIsMobile);
-  const area = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<AppId[]>([]);
 
@@ -74,7 +73,6 @@ function Icons({ onMenu }: { onMenu: (e: MouseEvent, id: AppId) => void }) {
   return (
     <>
       <div
-        ref={area}
         data-desktop
         className={cn("absolute inset-x-0 top-0 p-1.5", mobile ? "scroll grid auto-rows-min grid-cols-[repeat(auto-fill,minmax(82px,1fr))] justify-items-center gap-y-3 pt-4" : "flex flex-col flex-wrap content-start gap-1")}
         style={{ bottom: TASKBAR }}
@@ -155,6 +153,7 @@ export function Desktop() {
   const wallpaper = useSystemStore((s) => s.wallpaper);
   const tint = useSystemStore((s) => s.tint);
   const intensity = useSystemStore((s) => s.intensity);
+  const transparency = useSystemStore((s) => s.transparency);
   const busy = useSystemStore((s) => s.busy);
   const iconSize = useSystemStore((s) => s.iconSize);
   const sortBy = useSystemStore((s) => s.sortBy);
@@ -211,11 +210,11 @@ export function Desktop() {
 
   return (
     <div
-      className={cn("fixed inset-0 select-none overflow-clip", busy && "busy")}
+      className={cn("fixed inset-0 select-none overflow-clip", busy && "busy", !transparency && "opaque")}
       style={{ "--tint": tint, "--tint-alpha": `${intensity}%` } as CSSProperties}
       onContextMenu={onDesktopMenu}
     >
-      <Wallpaper id={wallpaper} flag />
+      <Wallpaper id={wallpaper} />
       <Icons
         onMenu={(e, icon) => {
           e.preventDefault();

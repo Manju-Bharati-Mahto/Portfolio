@@ -1,0 +1,97 @@
+/* The look of the real app: its colour tokens, the few shared classes its pages use, and its motion.
+   Everything hangs off .root, so nothing here reaches the rest of the website. */
+.root {
+  color-scheme: light;
+  --c-background: hsl(210 40% 98%); --c-foreground: hsl(222 47% 11%); --c-card: #fff; --c-primary: hsl(221 83% 53%); --c-primary-foreground: #fff;
+  --c-ring: hsl(217 91% 60%); --c-brand: hsl(217 91% 60%); --c-brand-light: hsl(214 100% 97%); --c-brand-dark: hsl(224 76% 48%);
+  --c-accent: hsl(214 100% 97%); --c-accent-foreground: hsl(224 76% 48%); --c-muted: hsl(210 40% 96%); --c-muted-foreground: hsl(215 16% 42%);
+  --c-destructive: hsl(0 72% 45%); --c-border: hsl(214 32% 91%);
+  --bp-50: #f0f9fe; --bp-100: #d9f0fd; --bp-200: #b5e2f9; --bp-300: #80ccf5; --bp-400: #3ab3f2; --bp-500: #0694e0; --bp-600: #0077b6; --bp-700: #006194; --bp-800: #004e78; --bp-900: #003c5c;
+  --nv-surface: #fff; --nv-canvas: #f9fafb; --nv-raised: #f3f4f6; --nv-line: #e5e7eb; --nv-line-strong: #d1d5db; --nv-border: #c5cad1;
+  --nv-ink: #111827; --nv-body: #374151; --nv-sub: #6b7280; --nv-faint: #9ca3af; --nv-wordmark: #1b1f54; --nv-white: #fff; --nv-white-hover: #eef2f7;
+  --nv-047857: #047857; --nv-06b6d4: #06b6d4; --nv-0e7490: #0e7490; --nv-10b981: #10b981; --nv-15803d: #15803d;
+  --nv-16a34a: #16a34a; --nv-1f2937: #1f2937; --nv-22c55e: #22c55e; --nv-6d28d9: #6d28d9; --nv-7c3aed: #7c3aed;
+  --nv-8b5cf6: #8b5cf6; --nv-b45309: #b45309; --nv-b91c1c: #b91c1c; --nv-cffafe: #cffafe; --nv-d1fae5: #d1fae5;
+  --nv-dc2626: #dc2626; --nv-ecfdf5: #ecfdf5; --nv-ecfeff: #ecfeff; --nv-ede9fe: #ede9fe; --nv-ef4444: #ef4444;
+  --nv-f59e0b: #f59e0b; --nv-f5f3ff: #f5f3ff; --nv-fecaca: #fecaca; --nv-fee2e2: #fee2e2; --nv-fef2f2: #fef2f2;
+  --nv-fef3c7: #fef3c7; --nv-fffbeb: #fffbeb;
+  --nerve-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The thin scrollbar the real app has, not the one from the desktop around it */
+  scrollbar-width: thin; scrollbar-color: var(--nv-line-strong) transparent;
+  color: var(--c-foreground);
+  font-family: "Inter Variable", Inter, system-ui, sans-serif;
+  font-size: 14px; line-height: 1.5;
+}
+.root[data-mode="dark"] {
+  color-scheme: dark;
+  --c-background: hsl(215 40% 6%); --c-foreground: hsl(213 40% 94%); --c-card: hsl(216 33% 11%); --c-ring: hsl(213 94% 68%); --c-brand: hsl(213 94% 68%); --c-brand-light: hsl(220 46% 12%);
+  --c-accent: hsl(220 46% 12%); --c-accent-foreground: hsl(212 96% 78%); --c-muted: hsl(215 28% 15%); --c-muted-foreground: hsl(215 18% 65%); --c-destructive: hsl(0 72% 60%); --c-border: hsl(216 28% 18%);
+  --nv-surface: #171b24; --nv-canvas: #0f1218; --nv-raised: #1c212b; --nv-line: #262d39; --nv-line-strong: #323a48; --nv-border: #2b3340;
+  --nv-ink: #e8ecf3; --nv-body: #cbd3df; --nv-sub: #a2acbd; --nv-faint: #7f899b; --nv-wordmark: #dde3ee;
+  --nv-047857: rgb(53 146 120); --nv-0e7490: rgb(62 143 166); --nv-1f2937: rgb(131 135 143); --nv-6d28d9: rgb(154 105 228);
+  --nv-7c3aed: rgb(157 108 241); --nv-8b5cf6: rgb(147 103 247); --nv-b45309: rgb(195 116 57); --nv-b91c1c: rgb(207 98 98);
+  --nv-cffafe: rgb(44 103 109); --nv-d1fae5: rgb(44 109 76); --nv-dc2626: rgb(226 80 80); --nv-ecfdf5: rgb(30 67 50);
+  --nv-ecfeff: rgb(30 65 67); --nv-ede9fe: rgb(47 37 91); --nv-f5f3ff: rgb(36 30 67); --nv-fecaca: rgb(109 44 44);
+  --nv-fee2e2: rgb(91 37 37); --nv-fef2f2: rgb(67 30 30); --nv-fef3c7: rgb(109 96 44); --nv-fffbeb: rgb(67 59 30);
+  --color-amber-50: rgb(67 59 30); --color-amber-100: rgb(84 75 38); --color-amber-700: rgb(195 116 57); --color-amber-800: rgb(180 122 89);
+  --color-amber-900: rgb(168 124 101); --color-blue-50: rgb(30 46 67); --color-blue-100: rgb(38 58 84); --color-blue-200: rgb(44 73 109);
+  --color-blue-300: rgb(55 92 134); --color-blue-600: rgb(79 129 238); --color-blue-700: rgb(99 132 228); --color-blue-900: rgb(121 137 185);
+  --color-cyan-50: rgb(30 65 67); --color-cyan-100: rgb(38 80 84); --color-emerald-50: rgb(30 67 50); --color-emerald-100: rgb(38 84 61);
+  --color-emerald-200: rgb(55 134 97); --color-emerald-700: rgb(53 146 120); --color-emerald-900: rgb(93 141 129); --color-green-50: rgb(30 67 41);
+  --color-green-100: rgb(38 84 54); --color-green-700: rgb(66 153 100); --color-indigo-50: rgb(30 39 67); --color-indigo-100: rgb(30 38 67);
+  --color-indigo-600: rgb(123 116 236); --color-indigo-700: rgb(133 126 221); --color-orange-50: rgb(67 50 30); --color-orange-100: rgb(84 65 38);
+  --color-orange-200: rgb(134 97 55); --color-orange-700: rgb(206 102 60); --color-orange-900: rgb(170 120 101); --color-pink-50: rgb(67 30 50);
+  --color-pink-100: rgb(67 30 51); --color-pink-600: rgb(226 81 146); --color-pink-700: rgb(210 94 142); --color-purple-50: rgb(48 30 67);
+  --color-purple-100: rgb(48 30 67); --color-purple-600: rgb(175 102 238); --color-purple-700: rgb(165 101 221); --color-red-50: rgb(67 30 30);
+  --color-red-300: rgb(134 55 55); --color-red-600: rgb(226 80 80); --color-red-700: rgb(207 98 98); --color-red-800: rgb(189 108 108);
+  --color-red-900: rgb(178 120 120); --color-rose-50: rgb(67 30 33); --color-rose-100: rgb(67 30 33); --color-rose-200: rgb(109 44 52);
+  --color-rose-300: rgb(134 55 65); --color-rose-700: rgb(213 101 129); --color-rose-800: rgb(197 112 136); --color-rose-900: rgb(183 113 135);
+  --color-sky-100: rgb(30 52 67); --color-sky-700: rgb(66 143 185); --color-slate-100: rgb(28 33 43); --color-slate-400: rgb(127 137 155);
+  --color-slate-500: rgb(162 172 189); --color-slate-600: rgb(127 137 151); --color-slate-700: rgb(123 132 145); --color-teal-50: rgb(30 67 58);
+  --color-teal-100: rgb(38 84 75); --color-teal-700: rgb(62 145 138); --color-violet-50: rgb(36 30 67); --color-violet-100: rgb(37 30 67);
+  --color-violet-700: rgb(154 105 228); --color-yellow-950: rgb(149 131 115);
+}
+
+@layer base {
+  .root *, .root *::before, .root *::after { border-color: var(--c-border); }
+  .root button, .root a, .root select { transition: background-color 220ms var(--nerve-ease), border-color 220ms var(--nerve-ease), color 220ms var(--nerve-ease), opacity 220ms var(--nerve-ease), transform 220ms var(--nerve-ease); }
+  .root button:not(:disabled):active { transform: scale(0.985); }
+  .root select { text-overflow: ellipsis; }
+}
+@layer components {
+  .root :global(.hub-card) { border: 1px solid var(--c-border); border-radius: 6px; background: var(--c-card); padding: 1rem; }
+  .root :global(.hub-badge) { display: inline-block; border-radius: 999px; padding: 0.125rem 0.625rem; font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+  .root :global(.hub-input) { width: 100%; border: 1px solid var(--c-border); border-radius: 6px; background-color: var(--c-card); padding: 0.5rem 0.75rem; font-size: 0.875rem; line-height: 1.25rem; }
+  .root :global(.hub-input:focus) { outline: none; border-color: var(--c-primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c-ring) 20%, transparent); }
+  .root :global(.hub-label) { display: block; margin-bottom: 0.25rem; color: var(--c-muted-foreground); font-size: 0.75rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+  .root :global(.select-chevron) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.75rem center; background-size: 14px; }
+  .root :global(.scrollbar-none) { scrollbar-width: none; }
+  .root :global(.animate-fade-in) { animation: rise 0.3s var(--nerve-ease) backwards; }
+  .root :global(.animate-scale-in) { animation: pop 240ms var(--nerve-ease) backwards; }
+  .root :global(.nerve-overlay-in) { animation: fade 200ms ease-out backwards; }
+  .root :global(.nerve-page-in) { animation: rise 280ms var(--nerve-ease) backwards; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes pop { from { opacity: 0; transform: translateY(-4px) scale(0.97); } }
+@keyframes fade { from { opacity: 0; } }
+
+/* Eight columns fit the usual browser window with slightly narrower gaps */
+@container (max-width: 80rem) {
+  .root :global(.tight) :is(th, td) { padding-inline: 0.5rem; }
+}
+/* Phones: 16px stops iOS zooming into a field as it gets focus */
+@container (max-width: 47.99rem) {
+  .root :is(input:not([type="checkbox"], [type="radio"], [type="color"]), select, textarea) { font-size: 16px; }
+}
+/* Phones and tablets */
+@container (max-width: 63.99rem) {
+  /* Small icon buttons and ticks grow to a size a finger can hit */
+  .root :is(button, a):is([class~="p-1"], [class~="touch"]) { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 28px; }
+  .root td input[type="checkbox"], .root th input[type="checkbox"] { width: 24px; height: 24px; }
+  /* Wide tables scroll sideways, so the name column stays in view */
+  .root :global(.pinned), .root :global(.pin-first) tr > :first-child:not([colspan]) { position: sticky; left: 0; z-index: 1; background: var(--c-card); }
+  .root :global(.pin-first) tr > :first-child:not([colspan]), .root :global(.pinned) { min-width: 9.5rem; max-width: 12.5rem; overflow-wrap: break-word; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root *, .root *::before, .root *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}

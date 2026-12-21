@@ -45,7 +45,7 @@ export default function JourneyUpdates() {
                 <span className="min-w-0 truncate pr-3">{m.title}, {m.place}</span>
                 <span className="max-md:hidden">Successful</span>
                 <span className="max-md:hidden">{m.kind}</span>
-                <span className="tabular-nums">{m.date}</span>
+                <span className="tabular-nums">{m.date || <span aria-hidden="true" className="max-md:hidden">–</span>}</span>
               </button>
               {isOpen && <p className="blink-in max-w-[68ch] select-text px-3 pb-3 pt-2 leading-relaxed text-[#333]">{m.detail}</p>}
             </div>

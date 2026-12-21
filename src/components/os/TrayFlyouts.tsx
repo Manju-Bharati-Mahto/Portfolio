@@ -55,7 +55,7 @@ function Volume() {
 function Network() {
   return (
     <Panel label="Network" className="right-20 w-72">
-      <p className="px-4 pb-1 pt-3">Currently connected to:</p>
+      <p className="px-4 pb-1 pt-3">Currently connecting to:</p>
       <p className="px-4 pb-3 font-semibold">{portfolio.name} <span className="block font-normal text-[#555]">Internet access</span></p>
       <p className="border-t border-hair px-4 pb-1 pt-2.5 text-heading">Find me online</p>
       <ul className="px-2 pb-2">

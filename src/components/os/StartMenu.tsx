@@ -3,6 +3,7 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { apps, launchable, type AppId } from "@/config/apps.registry";
+import { gameNames, type GameId } from "@/config/games";
 import { portfolio } from "@/config/portfolio.data";
 import { shutDown, visit } from "@/lib/actions";
 import { selectIsMobile, useSystemStore } from "@/store/useSystemStore";
@@ -11,6 +12,7 @@ import { Avatar } from "./Avatar";
 import { Icon, type IconName } from "./Icons";
 
 interface Result {
+  alias?: string;
   key: string;
   group: string;
   label: string;
@@ -23,15 +25,25 @@ interface Result {
 function buildIndex(): Result[] {
   const { open } = useWindowStore.getState();
   return [
-    ...launchable.map((id) => ({ key: id, group: "Programs", label: apps[id].label, detail: apps[id].hint, icon: apps[id].icon, run: () => open(id) })),
+    ...launchable.map((id) => ({ key: id, alias: gameNames[id as GameId], group: apps[id].type === "Game" ? "Games" : "Programs", label: apps[id].label, detail: apps[id].hint, icon: apps[id].icon, run: () => open(id) })),
     ...portfolio.projects.map((p) => ({ key: p.id, group: "Projects", label: p.name, detail: `${p.tagline} ${p.stack.join(" ")}`, icon: "project" as const, run: () => open("project", { param: p.id, title: p.name }) })),
     ...portfolio.skills.flatMap((g) => g.items.map((s, i) => ({ key: `${g.label}-${i}`, group: "Skills", label: s, detail: g.label, icon: "computer" as const, run: () => open("skills") }))),
-    ...portfolio.hobbies.map((h) => ({ key: h.id, group: "Hobbies", label: h.name, detail: h.blurb, icon: "pictures" as const, run: () => open("hobbies") })),
+    ...portfolio.hobbies.map((h) => ({ key: h.id, group: "Media", label: h.name, detail: h.blurb, icon: "pictures" as const, run: () => open("hobbies") })),
     ...portfolio.content.map((c) => ({ key: c.id, group: "Content", label: c.title, detail: c.format, icon: "media" as const, run: () => open("content") })),
   ];
 }
 
-const LEFT: AppId[] = ["about", "projects", "content", "journey", "goals", "hobbies", "personality"];
+/** Names that start with the query come first, then names containing it, then descriptions. Groups stay together. */
+function search(index: Result[], q: string): Result[] {
+  const score = (r: Result) => (r.label.toLowerCase().startsWith(q) ? 0 : r.label.toLowerCase().includes(q) ? 1 : 2);
+  const found = index.filter((r) => `${r.label} ${r.detail} ${r.group} ${r.alias ?? ""}`.toLowerCase().includes(q));
+  const best = new Map<string, number>();
+  for (const r of found) best.set(r.group, Math.min(best.get(r.group) ?? 2, score(r)));
+  const groups = [...best.keys()];
+  return found.sort((a, b) => best.get(a.group)! - best.get(b.group)! || groups.indexOf(a.group) - groups.indexOf(b.group) || score(a) - score(b)).slice(0, 14);
+}
+
+const LEFT: AppId[] = ["about", "projects", "calculator", "notes", "snipping", "paint", "content", "journey", "goals", "hobbies", "personality"];
 
 function Menu() {
   const [query, setQuery] = useState("");
@@ -44,7 +56,7 @@ function Menu() {
   const [index] = useState(buildIndex);
 
   const q = query.trim().toLowerCase();
-  const results = q ? index.filter((r) => `${r.label} ${r.detail} ${r.group}`.toLowerCase().includes(q)).slice(0, 14) : [];
+  const results = q ? search(index, q) : [];
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (!results.length) return;
@@ -62,6 +74,7 @@ function Menu() {
     { label: "Projects", run: () => open("projects") },
     { label: "Resume", run: () => open("resume") },
     { label: "My Skills", run: () => open("skills") },
+    { label: "Games", run: () => open("games") },
     null,
     ...portfolio.socials.filter((s) => s.id === "github" || s.id === "linkedin").map((s) => ({ label: s.label, run: () => visit(s.label, s.url) })),
     { label: "Contact", run: () => open("contact") },
@@ -100,10 +113,10 @@ function Menu() {
               {(all ? [...launchable].sort((a, b) => apps[a].label.localeCompare(apps[b].label)) : LEFT).map((id) => (
                 <li key={id}>
                   <button className={`item flex w-full items-center gap-2.5 px-1.5 text-left ${all ? "py-1" : "py-[5px]"}`} onClick={() => open(id)}>
-                    <Icon name={apps[id].icon} size={all ? 20 : 32} className="shrink-0" />
+                    <Icon name={apps[id].icon} size={all ? 20 : 26} className="shrink-0" />
                     <span className="min-w-0">
                       <span className="block truncate">{apps[id].label}</span>
-                      {!all && <span className="block truncate text-[11px] text-[#666]">{apps[id].hint}</span>}
+                      {!all && apps[id].type !== "Accessory" && <span className="block truncate text-[11px] text-[#666]">{apps[id].hint}</span>}
                     </span>
                   </button>
                 </li>
@@ -143,7 +156,7 @@ function Menu() {
         {/* Darkens the glass so white text stays readable on any tint. */}
         <div className="absolute inset-0 rounded-[5px] bg-[#0d1f33]/60" aria-hidden="true" />
         <div className="relative -mt-9 mb-2 flex justify-center"><Avatar size={58} /></div>
-        <ul className="relative flex-1 px-1">
+        <ul className="relative scroll min-h-0 flex-1 px-1">
           <li>
             <button className="w-full truncate rounded-[3px] border border-transparent px-2 py-[6px] text-left text-[13px] hover:border-white/40 hover:bg-white/20" onClick={() => open("about")}>{portfolio.name}</button>
           </li>

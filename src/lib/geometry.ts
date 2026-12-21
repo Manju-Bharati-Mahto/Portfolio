@@ -152,15 +152,18 @@ export const overlaps = (a: Rect, b: Rect) =>
 /* ── Boot animation ──────────────────────────────────────────────────────── */
 
 /**
- * An orb's offset from its pane of the flag at progress t in [0, 1], as a fraction
- * of the start radius. A spiral: distance d(t) = (1 - t)^2 (1 + 2t), angle = start + turns * t.
- * GUARANTEE: starts at distance 1, lands exactly on its pane, and never moves back out.
+ * A light's offset from the centre at progress t in [0, 1], as a fraction of the start
+ * radius. It rides a tilted orbit that tightens and speeds up:
+ * distance d(t) = (1 - t)^2 (1 + 2t), angle = start + turns * t^2.
+ * GUARANTEE: starts at distance 1, never moves back out, and lands exactly on the centre,
+ * so lights that started at different times still meet in one point.
  * WHY: d(0) = 1, d(1) = 0 and d'(t) = -6t(1 - t) <= 0 on [0, 1]. Because
  *      d'(0) = d'(1) = 0, it also leaves and arrives without a jerk.
+ * `depth` runs from -1 (far side of the orbit) to 1 (near side).
  */
-export function orb(t: number, start: number, turns: number) {
+export function firefly(t: number, start: number, turns: number, tilt: number) {
   const u = clamp(t, 0, 1);
-  const d = (1 - u) ** 2 * (1 + 2 * u);
-  const a = start + turns * 2 * Math.PI * u;
-  return { x: d * Math.cos(a), y: d * Math.sin(a), distance: d };
+  const distance = (1 - u) ** 2 * (1 + 2 * u);
+  const a = start + turns * 2 * Math.PI * u * u;
+  return { x: distance * Math.cos(a), y: distance * Math.sin(a) * tilt, depth: distance * Math.sin(a), distance };
 }

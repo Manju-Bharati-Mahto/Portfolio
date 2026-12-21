@@ -1,0 +1,168 @@
+.authShell {
+  --n-bg: color-mix(in srgb, var(--user-accent) 2%, white);
+  --n-link: var(--n-brand-ink);
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding-inline: 32px;
+  font-size: 15px;
+}
+.authHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-block: 32px;
+}
+.authMain {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  max-width: 1080px;
+  flex: 1;
+  margin-inline: auto;
+  padding-block: 32px;
+}
+.authPanel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border: 1px solid var(--n-border);
+  border-radius: 24px;
+  background: var(--n-surface);
+  box-shadow: 0 20px 70px color-mix(in srgb, var(--user-accent) 6%, transparent);
+}
+.authFormCard {
+  min-width: 0;
+  padding: 52px;
+}
+.authStory {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 52px 44px;
+  border-left: 1px solid color-mix(in srgb, var(--user-accent) 9%, white);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--user-accent) 7%, white), color-mix(in srgb, var(--user-accent) 3%, white));
+}
+.authStory h2 {
+  font-size: 32px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.045em;
+}
+.authIntro {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--n-text-2);
+}
+.authFeature {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-block: 22px;
+}
+.authFeature + .authFeature {
+  border-top: 1px solid color-mix(in srgb, var(--user-accent) 10%, transparent);
+}
+.authFeature:last-child {
+  padding-bottom: 0;
+}
+.authFeatureIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 65%);
+  color: var(--n-brand-ink);
+}
+.authFeature h3 {
+  margin-top: 1px;
+  font-size: 14px;
+  font-weight: 750;
+}
+.authFeature p {
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--n-text-2);
+}
+.authFooter {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-block: 28px;
+}
+.authShell input:not([type="hidden"]) {
+  min-height: 46px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.authShell button[type="submit"] {
+  min-height: 46px;
+  border-radius: 10px;
+}
+.authShell input:focus-visible {
+  outline-color: var(--n-brand);
+}
+.authShell h1 {
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  line-height: 1.4;
+}
+@container (max-width: 959px) {
+.authHeader, .authMain, .authFooter {
+  max-width: 480px;
+}
+.authPanel {
+  grid-template-columns: 1fr;
+}
+.authStory {
+  display: none;
+}
+.authFormCard {
+  padding: 40px;
+}
+}
+@container (max-width: 479px) {
+.authShell {
+  padding-inline: 20px;
+}
+.authHeader {
+  padding-block: 28px;
+}
+.authHeader > span:last-child {
+  max-width: 110px;
+  text-align: right;
+}
+.authMain {
+  padding-block: 20px;
+}
+.authFormCard {
+  padding: 32px 24px;
+}
+}
+/* The demo logins sit beside the form when there is room, and under it when there is not */
+.narrow {
+  display: none;
+}
+@container (max-width: 959px) {
+  .narrow {
+    display: block;
+  }
+}
+/* The pressed state has its own look in the app. The eye on the password field stays plain. */
+.authShell .eye {
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}

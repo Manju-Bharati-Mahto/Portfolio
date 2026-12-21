@@ -1,0 +1,64 @@
+WALLPAPER PHOTOS
+
+All twelve are public domain or CC0, so they can be used and shared freely.
+Each was cropped and compressed for the web. None come from Microsoft.
+
+waterfall.jpg
+  Photographer: Mustang Joe
+  Licence: CC0
+  Source: https://commons.wikimedia.org/wiki/File:Unnamed_Waterfall,_Sey%C3%B0isfj%C3%B6r%C3%B0ur,_Iceland_-_Flickr_-_Mustang_Joe.jpg
+
+forest.jpg
+  Photographer: W.carter
+  Licence: CC0
+  Source: https://commons.wikimedia.org/wiki/File:Beech_and_ferns_in_Gullmarsskogen.jpg
+
+pines.jpg
+  Photographer: W.carter
+  Licence: CC0
+  Source: https://commons.wikimedia.org/wiki/File:Spruce_forest_at_Holma.jpg
+
+desert.jpg
+  Photographer: Bureau of Land Management Utah, Bob Wick
+  Licence: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:Utah_Dunes_Landscape_-_West_Desert_District.jpg
+
+lake.jpg
+  Photographer: Ales Krivec
+  Licence: CC0
+  Source: https://commons.wikimedia.org/wiki/File:Clouds_mirrored_in_a_mountain_lake_(Unsplash).jpg
+
+coast.jpg
+  Photographer: Jebulon
+  Licence: CC0
+  Source: https://commons.wikimedia.org/wiki/File:Komos_site_baie_Cr%C3%A8te.jpg
+
+tulips.jpg
+  Photographer: Alex Kujawa
+  Licence: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:Pink_tulips_field.jpg
+
+lavender.jpg
+  Photographer: icetsarina
+  Licence: CC0
+  Source: https://commons.wikimedia.org/wiki/File:Lavender_Valley,_Mt._Hood,_Oregon_(35632412491).jpg
+
+autumn.jpg
+  Photographer: Joe deSousa
+  Licence: CC0
+  Source: https://commons.wikimedia.org/wiki/File:Autumn_leaves_(10110609464).jpg
+
+canyon.jpg
+  Photographer: Alan Schmierer
+  Licence: CC0
+  Source: https://commons.wikimedia.org/wiki/File:ANTELOPE_CANYON,_AZ_-045_(2968044408).jpg
+
+redrocks.jpg
+  Photographer: Arches National Park
+  Licence: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:Sandstone_fins_near_Sand_Dune_Arch_(9017545728).jpg
+
+northern.jpg
+  Photographer: U.S. Air Force, Senior Airman Joshua Strang
+  Licence: Public domain
+  Source: https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Eielson_Air_Force_Base,_Alaska.jpg

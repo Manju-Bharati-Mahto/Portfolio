@@ -3,79 +3,106 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { portfolio } from "@/config/portfolio.data";
-import { orb } from "@/lib/geometry";
+import { firefly } from "@/lib/geometry";
 import { preloadApps } from "@/config/apps.registry";
 import { soundManager } from "@/lib/soundManager";
 import { useSystemStore, type Phase } from "@/store/useSystemStore";
 import { Avatar } from "./Avatar";
 import { Flag, Ring } from "./Icons";
 
-const SWIRL_MS = 2300;
+/** The lights meet here, the flash peaks, and the flag grows out of it. */
+const MEET_MS = 3100;
+const BOOT_MS = 6900;
+const FLAG = 124;
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
-/** Where each orb lands: the middle of its pane, in units of the flag's size. */
-const ORBS = [
-  { rgb: "255,84,36", pane: [-0.2, -0.21], start: Math.PI * 1.25 },
-  { rgb: "140,214,40", pane: [0.23, -0.17], start: Math.PI * 1.75 },
-  { rgb: "52,164,255", pane: [-0.26, 0.17], start: Math.PI * 0.75 },
-  { rgb: "255,204,40", pane: [0.18, 0.21], start: Math.PI * 0.25 },
+/** Four lights, in flag order. Each drifts in after its own delay, yet all arrive together. */
+const LIGHTS = [
+  { rgb: "255,78,30", start: Math.PI * 1.15, delay: 0, tilt: 0.74 },
+  { rgb: "128,220,40", start: Math.PI * 1.72, delay: 260, tilt: 0.6 },
+  { rgb: "48,150,255", start: Math.PI * 0.7, delay: 480, tilt: 0.66 },
+  { rgb: "255,200,36", start: Math.PI * 0.22, delay: 700, tilt: 0.8 },
 ] as const;
 
-const TRAIL = 22;
+const TRAIL = 64;
+const TRAIL_STEP_MS = 7;
 
-/** Draws the four orbs. Every frame is a pure function of time, so nothing can drift. */
-function Orbs({ size }: { size: number }) {
+/** A soft round glow, drawn once and stamped many times: far cheaper than a live gradient. */
+function glow(stops: [number, string][]) {
+  const s = document.createElement("canvas");
+  s.width = s.height = 128;
+  const g = s.getContext("2d");
+  if (g) {
+    const fill = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    for (const [at, color] of stops) fill.addColorStop(at, color);
+    g.fillStyle = fill;
+    g.fillRect(0, 0, 128, 128);
+  }
+  return s;
+}
+
+/** The lights and the flash. Every frame is a pure function of time, so nothing can drift. */
+function Lights() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvas = ref.current!;
-    const c = canvas.getContext("2d")!;
+    const canvas = ref.current;
+    const c = canvas?.getContext("2d");
+    if (!canvas || !c) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const { innerWidth: W, innerHeight: H } = window;
     canvas.width = W * dpr;
     canvas.height = H * dpr;
     c.scale(dpr, dpr);
-    const radius = Math.min(W, H) * 0.52;
+    const [cx, cy] = [W / 2, H * 0.42];
+    const radius = Math.min(400, Math.min(W, H) * 0.44);
 
-    // One glow sprite per colour: drawing an image is far cheaper than a gradient.
-    const sprites = ORBS.map(({ rgb }) => {
-      const s = document.createElement("canvas");
-      s.width = s.height = 128;
-      const g = s.getContext("2d")!;
-      const fill = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-      fill.addColorStop(0, "rgba(255,255,255,1)");
-      fill.addColorStop(0.12, `rgba(${rgb},0.95)`);
-      fill.addColorStop(0.4, `rgba(${rgb},0.28)`);
-      fill.addColorStop(1, `rgba(${rgb},0)`);
-      g.fillStyle = fill;
-      g.fillRect(0, 0, 128, 128);
-      return s;
-    });
+    const sprites = LIGHTS.map(({ rgb }) => ({
+      core: glow([[0, "rgba(255,255,255,1)"], [0.16, "rgba(255,255,255,0.85)"], [0.3, `rgba(${rgb},0.75)`], [0.6, `rgba(${rgb},0.16)`], [1, `rgba(${rgb},0)`]]),
+      halo: glow([[0, `rgba(${rgb},0.6)`], [0.35, `rgba(${rgb},0.2)`], [1, `rgba(${rgb},0)`]]),
+    }));
+    const white = glow([[0, "rgba(255,255,255,1)"], [0.22, "rgba(225,245,255,0.8)"], [0.55, "rgba(120,195,255,0.22)"], [1, "rgba(80,160,255,0)"]]);
+    const stamp = (img: HTMLCanvasElement, x: number, y: number, r: number, alpha: number) => {
+      if (alpha <= 0.003) return;
+      c.globalAlpha = Math.min(1, alpha);
+      c.drawImage(img, x - r, y - r, r * 2, r * 2);
+    };
 
     let frame = 0;
     const began = performance.now();
     const draw = (now: number) => {
-      const t = (now - began) / SWIRL_MS;
+      const ms = now - began;
       c.clearRect(0, 0, W, H);
       c.globalCompositeOperation = "lighter";
-      const fadeOut = Math.max(0, 1 - Math.max(0, t - 1) * 2.6);
-      ORBS.forEach((o, i) => {
+      const after = Math.max(0, (ms - MEET_MS) / 420);
+
+      LIGHTS.forEach((light, i) => {
+        const { core, halo } = sprites[i];
         for (let k = TRAIL; k >= 0; k--) {
-          const at = t - k * 0.011;
-          if (at < 0) continue;
-          const p = orb(at, o.start, 1.35);
-          const cx = W / 2 + o.pane[0] * size + p.x * radius;
-          const cy = H * 0.42 + o.pane[1] * size + p.y * radius;
+          const t = (ms - light.delay - k * TRAIL_STEP_MS) / (MEET_MS - light.delay);
+          if (t <= 0) continue;
+          const p = firefly(t, light.start, 1.9, light.tilt);
           const head = 1 - k / (TRAIL + 1);
-          const r = (26 + 44 * Math.min(1, Math.max(0, at))) * (0.35 + 0.65 * head);
-          c.globalAlpha = Math.min(1, at * 6) * head ** 2 * fadeOut * (k ? 0.5 : 1);
-          c.drawImage(sprites[i], cx - r, cy - r, r * 2, r * 2);
+          const near = 1 + 0.35 * p.depth;
+          // Fades in from nothing, flickers a little like a real firefly, fades out into the flash.
+          const alive = Math.min(1, t * 5) * Math.max(0, 1 - after) * (0.9 + 0.1 * Math.sin(ms / 70 + i * 2));
+          const [x, y] = [cx + p.x * radius, cy + p.y * radius];
+          if (k === 0) stamp(halo, x, y, (46 + 40 * Math.min(1, t)) * near, 0.95 * alive);
+          stamp(k === 0 ? core : halo, x, y, (k === 0 ? 17 : 15 * head + 2) * near, (k === 0 ? 1 : 0.34 * head ** 1.6) * alive);
         }
       });
-      if (fadeOut > 0) frame = requestAnimationFrame(draw);
+
+      // Builds as the lights close in, peaks when they meet, then lets go slowly.
+      const f = (ms - MEET_MS) / 1000;
+      const flash = f < 0 ? Math.max(0, 1 + f / 0.4) ** 3 : Math.max(0, 1 - f / 1.1) ** 2;
+      stamp(white, cx, cy, 70 + 190 * Math.max(0, Math.min(1, (f + 0.4) / 0.9)), flash);
+
+      if (f < 1.1) frame = requestAnimationFrame(draw);
+      else c.clearRect(0, 0, W, H);
     };
     frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);
-  }, [size]);
+  }, []);
 
   return <canvas ref={ref} className="absolute inset-0 h-full w-full" aria-hidden="true" />;
 }
@@ -93,9 +120,10 @@ const Skip = ({ label = "Skip", onSkip }: { label?: string; onSkip: () => void }
 );
 
 function PowerOn() {
-  // The chime must start inside this click: browsers only allow sound from a real gesture.
   const powerOn = (phase: Phase) => {
-    soundManager.play("startup");
+    // Sound has to start inside this click. A full boot only cues it, for the Welcome screen.
+    if (phase === "desktop") soundManager.play("startup");
+    else soundManager.cue("startup");
     preloadApps();
     useSystemStore.getState().setPhase(phase);
   };
@@ -121,36 +149,47 @@ function PowerOn() {
   );
 }
 
+/** Release is a no-op if the logo already played the chime. Handle early skips too. */
+function finishBoot(next: Phase) {
+  soundManager.release();
+  useSystemStore.getState().setPhase(next);
+}
+
 function Starting() {
   const reduced = useReducedMotion();
-  const flagAt = reduced ? 0.1 : SWIRL_MS / 1000 - 0.25;
+  const flagAt = reduced ? 0.1 : MEET_MS / 1000 - 0.05;
   useEffect(() => {
-    const id = setTimeout(() => useSystemStore.getState().setPhase("welcome"), reduced ? 1200 : 4600);
-    return () => clearTimeout(id);
+    const chime = setTimeout(() => soundManager.release(), reduced ? 100 : MEET_MS);
+    const id = setTimeout(() => finishBoot("welcome"), reduced ? 1200 : BOOT_MS);
+    return () => { clearTimeout(chime); clearTimeout(id); };
   }, [reduced]);
 
   return (
-    <div className="on-dark absolute inset-0 bg-black text-white">
-      {!reduced && <Orbs size={110} />}
+    <div className="on-dark absolute inset-0 overflow-hidden bg-black text-white">
       <motion.div
-        className="absolute left-1/2 top-[42%] -ml-[55px] -mt-[55px]"
-        initial={{ opacity: 0, scale: 0.8 }}
+        className="absolute left-1/2 top-[42%]"
+        style={{ width: FLAG, height: FLAG, marginLeft: -FLAG / 2, marginTop: -FLAG / 2 }}
+        initial={{ opacity: 0, scale: reduced ? 1 : 0.3 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: flagAt, duration: 0.55, ease: [0.23, 1, 0.32, 1] }}
+        transition={{ delay: flagAt, duration: 0.9, ease: EASE_OUT, opacity: { delay: flagAt, duration: 0.3 } }}
       >
-        <div className="flag-pulse absolute -inset-16 rounded-full bg-[radial-gradient(circle,rgba(150,220,255,0.55),rgba(80,160,255,0.16)_45%,transparent_70%)]" />
-        <Flag size={110} className="relative" />
+        <div className="flag-aura absolute -inset-24" />
+        <Flag size={FLAG} className="relative" />
+        {/* A brighter copy fades in and out on top, so the panes seem lit from inside. */}
+        <Flag size={FLAG} className="flag-lit absolute inset-0" />
       </motion.div>
+      {!reduced && <Lights />}
       <motion.p
-        className="absolute inset-x-0 top-[66%] text-center text-[21px] font-light"
+        className="absolute inset-x-0 top-[68%] text-center text-[22px] font-light text-[#f0f0f0]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.15 }}
+        transition={{ duration: 0.5 }}
         role="status"
       >
         Starting Windows
       </motion.p>
-      <Skip onSkip={() => useSystemStore.getState().setPhase("desktop")} />
+      <p className="absolute inset-x-0 bottom-7 text-center text-[12px] text-[#9a9a9a]">© {portfolio.name}</p>
+      <Skip onSkip={() => finishBoot("desktop")} />
     </div>
   );
 }
@@ -203,14 +242,18 @@ export function BootSequence({ phase }: { phase: Phase }) {
 
   useEffect(() => {
     if (phase !== "starting" && phase !== "welcome") return;
-    const skip = (e: KeyboardEvent) => e.key === "Escape" && setPhase("desktop");
+    const skip = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (phase === "starting") finishBoot("desktop");
+      else setPhase("desktop");
+    };
     window.addEventListener("keydown", skip);
     return () => window.removeEventListener("keydown", skip);
   }, [phase, setPhase]);
 
   if (phase === "off") return <PowerOn />;
   if (phase === "starting") return <Starting />;
-  if (phase === "welcome") return <BlueScreen key="welcome" user message="Welcome" ms={1900} onDone={() => setPhase("desktop")} />;
+  if (phase === "welcome") return <BlueScreen key="welcome" user message="Welcome" ms={2600} onDone={() => setPhase("desktop")} />;
   if (phase === "shutdown")
     return <BlueScreen key="bye" message={restarting ? "Restarting..." : "Shutting down..."} ms={2000} onDone={() => setPhase(restarting ? "starting" : "off")} />;
   return null;
