@@ -3,7 +3,7 @@ import * as fc from "fast-check";
 import * as g from "../src/lib/geometry.ts";
 
 const RUNS = { numRuns: 5000 };
-const check = (name: string, property: Parameters<typeof fc.assert>[0]) => test(name, () => fc.assert(property, RUNS));
+const check = (name: string, property: Parameters<typeof fc.assert>[0]) => test(name, async () => { await fc.assert(property, RUNS); });
 
 const viewport = fc.record({ w: fc.integer({ min: 320, max: 5120 }), h: fc.integer({ min: 320, max: 2880 }) });
 const coord = fc.integer({ min: -6000, max: 6000 });

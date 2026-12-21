@@ -35,8 +35,8 @@ for (const [name, rules, option, cards] of [
   ["Spider, one suit", spider, 1, 104],
   ["Spider, four suits", spider, 4, 104],
 ] as const) {
-  test(`${name}: no card is ever lost, copied or left face down on top`, () => {
-    fc.assert(
+  test(`${name}: no card is ever lost, copied or left face down on top`, async () => {
+    await fc.assert(
       fc.property(seed, (n) => {
         const random = seeded(n);
         let s = rules.deal(n, option);
@@ -59,8 +59,8 @@ for (const [name, rules, option, cards] of [
     );
   });
 
-  test(`${name}: the suggested target is always a legal move`, () => {
-    fc.assert(
+  test(`${name}: the suggested target is always a legal move`, async () => {
+    await fc.assert(
       fc.property(seed, (n) => {
         const s = rules.deal(n, option);
         for (const from of Object.keys(s.piles))
@@ -74,7 +74,7 @@ for (const [name, rules, option, cards] of [
   });
 }
 
-test("Solitaire: turning the stock over brings back the same order", () => {
+test("Solitaire: turning the stock over brings back the same order", async () => {
   for (const option of [1, 3]) {
     const start = klondike.deal(7, option);
     let s = klondike.draw!(start);
@@ -84,7 +84,7 @@ test("Solitaire: turning the stock over brings back the same order", () => {
   }
 });
 
-test("FreeCell: run limits match the published table", () => {
+test("FreeCell: run limits match the published table", async () => {
   const s = freecell.deal(1, 0);
   assert.equal(runLimit(s, "t0"), 5);
   assert.equal(runLimit({ ...s, piles: { ...s.piles, t7: [] } }, "t0"), 10);
@@ -92,7 +92,7 @@ test("FreeCell: run limits match the published table", () => {
   assert.equal(runLimit({ ...s, piles: { ...s.piles, t6: [], t7: [], c0: [s.piles.t0[0]] } }, "t0"), 16);
 });
 
-test("Spider: finishing King to Ace clears it and scores", () => {
+test("Spider: finishing King to Ace clears it and scores", async () => {
   const deal = spider.deal(3, 1);
   const run = (from: number, to: number, id: number) => Array.from({ length: from - to + 1 }, (_, i) => ({ id: id + i, rank: from - i, suit: 0 as const, up: true }));
   const s = { ...deal, piles: { ...deal.piles, t0: [{ id: 900, rank: 4, suit: 0 as const, up: false }, ...run(13, 6, 500)], t1: run(5, 1, 600) } };
@@ -102,8 +102,8 @@ test("Spider: finishing King to Ace clears it and scores", () => {
   assert.equal(next.score, s.score + 99);
 });
 
-test("Solitaire and FreeCell: once the rest can play itself, it always reaches a win", () => {
-  fc.assert(
+test("Solitaire and FreeCell: once the rest can play itself, it always reaches a win", async () => {
+  await fc.assert(
     fc.property(seed, fc.constantFrom(klondike, freecell), fc.array(fc.integer({ min: 0, max: 12 }), { minLength: 4, maxLength: 4 }), (n, rules, done) => {
       // Any tidy table: part-built foundations, the rest in columns that run downwards.
       const random = seeded(n);
@@ -126,7 +126,7 @@ test("Solitaire and FreeCell: once the rest can play itself, it always reaches a
   );
 });
 
-test("Spider: never claims the rest can play itself", () => {
+test("Spider: never claims the rest can play itself", async () => {
   const deal = spider.deal(3, 1);
   const empty = Object.fromEntries(Object.keys(deal.piles).map((id) => [id, []]));
   const card = { id: 1, rank: 5, suit: 0 as const, up: true };
@@ -136,8 +136,8 @@ test("Spider: never claims the rest can play itself", () => {
 
 /* ── Minesweeper ────────────────────────────────────────────────────────── */
 
-test("Minesweeper: the first click is always safe and opens a space", () => {
-  fc.assert(
+test("Minesweeper: the first click is always safe and opens a space", async () => {
+  await fc.assert(
     fc.property(seed, fc.constantFrom(...Object.values(mines.LEVELS)), fc.nat(), (n, level, at) => {
       const i = at % (level.w * level.h);
       const f = mines.dig(mines.newField(level), i, n);
@@ -149,8 +149,8 @@ test("Minesweeper: the first click is always safe and opens a space", () => {
   );
 });
 
-test("Minesweeper: opening never uncovers a mine you didn't click, and clearing the rest wins", () => {
-  fc.assert(
+test("Minesweeper: opening never uncovers a mine you didn't click, and clearing the rest wins", async () => {
+  await fc.assert(
     fc.property(seed, (n) => {
       let f = mines.dig(mines.newField(mines.LEVELS.intermediate), n % 256, n);
       for (const i of shuffle(Array.from({ length: 256 }, (_, k) => k), seeded(n))) {
@@ -165,7 +165,7 @@ test("Minesweeper: opening never uncovers a mine you didn't click, and clearing 
   );
 });
 
-test("Minesweeper: chording with a wrong flag loses, with right flags is safe", () => {
+test("Minesweeper: chording with a wrong flag loses, with right flags is safe", async () => {
   const f = mines.dig(mines.newField(mines.LEVELS.beginner), 40, 5);
   const i = f.open.findIndex((o, k) => o && mines.count(f, k) === 1 && mines.neighbours(f, k).filter((x) => !f.open[x]).length > 1);
   const hidden = mines.neighbours(f, i).filter((x) => !f.open[x]);
@@ -178,10 +178,10 @@ test("Minesweeper: chording with a wrong flag loses, with right flags is safe", 
 
 /* ── Mahjong ────────────────────────────────────────────────────────────── */
 
-test("Mahjong: every deal can be cleared", () => {
+test("Mahjong: every deal can be cleared", async () => {
   assert.equal(mahjong.TURTLE.length, 144);
   assert.equal(new Set(mahjong.TURTLE.map((t) => `${t.x},${t.y},${t.z}`)).size, 144);
-  fc.assert(
+  await fc.assert(
     fc.property(seed, (n) => {
       const { tiles, solution } = mahjong.build(n);
       let left = tiles;
@@ -202,7 +202,7 @@ test("Mahjong: every deal can be cleared", () => {
 
 /* ── Chess ──────────────────────────────────────────────────────────────── */
 
-test("Chess: move counts equal the published totals", () => {
+test("Chess: move counts equal the published totals", async () => {
   const counts: [string, number[]][] = [
     [chess.START, [20, 400, 8902]],
     ["r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1", [48, 2039, 97862]],
@@ -213,7 +213,7 @@ test("Chess: move counts equal the published totals", () => {
   for (const [fen, totals] of counts) totals.forEach((n, d) => assert.equal(chess.perft(chess.fromFen(fen), d + 1), n, `${fen} depth ${d + 1}`));
 });
 
-test("Chess: knows how games end", () => {
+test("Chess: knows how games end", async () => {
   assert.equal(chess.result(chess.fromFen("rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3")), "checkmate");
   assert.equal(chess.result(chess.fromFen("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1")), "stalemate");
   assert.equal(chess.result(chess.fromFen("7k/8/6K1/8/8/8/8/5N2 b - - 0 1")), "draw");
@@ -222,7 +222,7 @@ test("Chess: knows how games end", () => {
   assert.equal(chess.result(p, Array(3).fill(chess.signature(p))), "draw");
 });
 
-test("Chess: the computer plays legal moves, takes mate, and saves its queen", () => {
+test("Chess: the computer plays legal moves, takes mate, and saves its queen", async () => {
   const mate = chess.think(chess.fromFen("6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1"), 3, 2000)!;
   assert.equal(chess.squareName(mate.to), "a8");
   const p = chess.fromFen("k7/8/8/3q4/8/4N3/8/K7 b - - 0 1");
@@ -237,7 +237,7 @@ test("Chess: the computer plays legal moves, takes mate, and saves its queen", (
   }
 });
 
-test("Chess: the computer finishes off a won ending", () => {
+test("Chess: the computer finishes off a won ending", async () => {
   for (const fen of ["8/8/8/4k3/8/8/8/K6Q w - - 0 1", "8/8/8/4k3/8/8/8/K6R w - - 0 1"]) {
     const random = seeded(2);
     let g = chess.fromFen(fen);
@@ -252,8 +252,8 @@ test("Chess: the computer finishes off a won ending", () => {
 
 /* ── Hearts ─────────────────────────────────────────────────────────────── */
 
-test("Hearts: whole games obey the rules and every hand is worth 26", () => {
-  fc.assert(
+test("Hearts: whole games obey the rules and every hand is worth 26", async () => {
+  await fc.assert(
     fc.property(seed, (n) => {
       let s = hearts.dealHearts(n);
       for (let guard = 0; s.phase !== "over"; guard++) {
@@ -285,8 +285,8 @@ test("Hearts: whole games obey the rules and every hand is worth 26", () => {
 
 const level = fc.constantFrom<palace.PalaceLevel>(0, 1, 2);
 
-test("Pairs: every board can be cleared, in any order, whatever the special tiles do", () => {
-  fc.assert(
+test("Pairs: every board can be cleared, in any order, whatever the special tiles do", async () => {
+  await fc.assert(
     fc.property(seed, level, (n, l) => {
       const random = seeded(n);
       let b = palace.pairBoard(l, n);
@@ -309,7 +309,7 @@ test("Pairs: every board can be cleared, in any order, whatever the special tile
   );
 });
 
-test("Pairs: the chef collects every cake, and batter moves tiles without changing them", () => {
+test("Pairs: the chef collects every cake, and batter moves tiles without changing them", async () => {
   const random = seeded(1);
   for (let n = 1; n <= 40; n++) {
     const b = palace.pairBoard(2, n);
@@ -326,8 +326,8 @@ test("Pairs: the chef collects every cake, and batter moves tiles without changi
   }
 });
 
-test("Cakes: every order can be baked with the belt, and wins the game", () => {
-  fc.assert(
+test("Cakes: every order can be baked with the belt, and wins the game", async () => {
+  await fc.assert(
     fc.property(seed, level, (n, l) => {
       let b = palace.openBakery(l, n);
       const reach = (k: number, station: number) => {
@@ -363,7 +363,7 @@ test("Cakes: every order can be baked with the belt, and wins the game", () => {
   );
 });
 
-test("Cakes: no pan, no batter; no icing, no flame; and wrong cakes lose", () => {
+test("Cakes: no pan, no batter; no icing, no flame; and wrong cakes lose", async () => {
   const e = palace.emptyCake();
   assert.equal(palace.bake(e, "batter", 0), null);
   const sponge = palace.bake(palace.bake(e, "pan", 0)!, "batter", 1)!;
@@ -376,8 +376,8 @@ test("Cakes: no pan, no batter; no icing, no flame; and wrong cakes lose", () =>
   assert.equal(b.bad, palace.BAKES[2].mistakes);
 });
 
-test("Dress-up: clues are honest at every level", () => {
-  fc.assert(
+test("Dress-up: clues are honest at every level", async () => {
+  await fc.assert(
     fc.property(seed, level, fc.array(fc.integer({ min: 0, max: 4 }), { minLength: 5, maxLength: 5 }), (n, l, raw) => {
       const secret = palace.newLook(l, n);
       const guess = raw.slice(0, secret.length);
@@ -394,9 +394,9 @@ test("Dress-up: clues are honest at every level", () => {
 
 /* ── Backgammon, Checkers, Spades ───────────────────────────────────────── */
 
-test("Backgammon: no man is ever lost and every game ends", () => {
+test("Backgammon: no man is ever lost and every game ends", async () => {
   let wins = 0;
-  fc.assert(
+  await fc.assert(
     fc.property(seed, (n) => {
       const random = seeded(n);
       const roll = () => bg.diceOf(1 + Math.floor(random() * 6), 1 + Math.floor(random() * 6));
@@ -423,7 +423,7 @@ test("Backgammon: no man is ever lost and every game ends", () => {
   assert.ok(wins > 30, `the stronger player only won ${wins} of 60`);
 });
 
-test("Backgammon: start, bar, bearing off and the larger-die rule", () => {
+test("Backgammon: start, bar, bearing off and the larger-die rule", async () => {
   const t = bg.opening();
   assert.deepEqual([bg.pips(t, 0), bg.pips(t, 1)], [167, 167]);
   const empty = () => ({ points: Array<number>(24).fill(0), bar: [0, 0] as [number, number], off: [0, 0] as [number, number] });
@@ -442,11 +442,11 @@ test("Backgammon: start, bar, bearing off and the larger-die rule", () => {
   assert.deepEqual(bg.turns(tight, 0, [5, 6]).map((x) => x.steps.map((s) => s.die)), [[6]]);
 });
 
-test("Checkers: move counts equal the published totals", () => {
+test("Checkers: move counts equal the published totals", async () => {
   [7, 49, 302, 1469, 7361, 36768].forEach((n, d) => assert.equal(ck.countLines(ck.setUp(), d + 1), n));
 });
 
-test("Checkers: games end, pieces never multiply, and looking further ahead wins", () => {
+test("Checkers: games end, pieces never multiply, and looking further ahead wins", async () => {
   let score = 0;
   for (let n = 1; n <= 6; n++) {
     const random = seeded(n);
@@ -465,8 +465,8 @@ test("Checkers: games end, pieces never multiply, and looking further ahead wins
   assert.ok(score >= 3, `only ${score}`);
 });
 
-test("Spades: whole games obey the rules and always finish", () => {
-  fc.assert(
+test("Spades: whole games obey the rules and always finish", async () => {
+  await fc.assert(
     fc.property(seed, (n) => {
       let s = sd.dealSpades(n);
       for (let guard = 0; s.phase !== "over"; guard++) {
@@ -488,7 +488,7 @@ test("Spades: whole games obey the rules and always finish", () => {
   );
 });
 
-test("Spades: scoring follows the book", () => {
+test("Spades: scoring follows the book", async () => {
   const s = sd.dealSpades(1);
   const score = (bids: number[], won: number[], bags: [number, number] = [0, 0]) => sd.scoreHand({ ...s, bids, won, bags });
   assert.deepEqual(score([4, 3, 2, 3], [4, 3, 3, 3]).last, [61, 60]);
@@ -501,8 +501,8 @@ test("Spades: scoring follows the book", () => {
 
 /* ── Ping Pong ──────────────────────────────────────────────────────────── */
 
-test("Ping Pong: every match ends properly, whatever the frame rate", () => {
-  fc.assert(
+test("Ping Pong: every match ends properly, whatever the frame rate", async () => {
+  await fc.assert(
     fc.property(seed, fc.double({ min: 0, max: 1, noNaN: true }), fc.double({ min: 0.004, max: 0.05, noNaN: true }), fc.double({ min: 0, max: 1, noNaN: true }), (n, level, dt, skill) => {
       const random = seeded(n);
       let s = pong.newMatch();

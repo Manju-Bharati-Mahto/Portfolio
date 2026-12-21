@@ -4,15 +4,15 @@ import * as fc from "fast-check";
 import { demoIds, demos, demoUrl, findAccount } from "../src/config/demos.ts";
 import { HOME, goTo, pageFor, pretty, step, swap, toAddress, type Trail } from "../src/lib/browser.ts";
 
-test("address: only the home page or https can come out, whatever is typed", () => {
+test("address: only the home page or https can come out, whatever is typed", async () => {
   const nasty = fc.constantFrom("javascript:alert(1)", " JavaScript:alert(1)", "java\nscript:alert(1)", "data:text/html,x", "file:///etc/passwd", "blob:https://a.com/1", "vbscript:x", "ftp://a.com", "https://user:pass@a.com");
-  fc.assert(fc.property(fc.oneof(fc.string(), fc.webUrl(), nasty), (typed) => {
+  await fc.assert(fc.property(fc.oneof(fc.string(), fc.webUrl(), nasty), (typed) => {
     const a = toAddress(typed);
     assert.ok(a === null || a === HOME || new URL(a).protocol === "https:");
   }), { numRuns: 3000 });
-  fc.assert(fc.property(nasty, (typed) => assert.equal(toAddress(typed), null)));
+  await fc.assert(fc.property(nasty, (typed) => assert.equal(toAddress(typed), null)));
 });
-test("address: everyday typing works", () => {
+test("address: everyday typing works", async () => {
   assert.equal(toAddress(""), HOME);
   assert.equal(toAddress("goa.paruluniversity.ac.in"), "https://goa.paruluniversity.ac.in/");
   assert.equal(toAddress("http://thrivex.live/about"), "https://thrivex.live/about");
@@ -21,7 +21,7 @@ test("address: everyday typing works", () => {
   assert.equal(toAddress("what is rag"), null);
   assert.equal(pretty("https://thrivex.live/"), "thrivex.live");
 });
-test("pages: demos, live sites, refusing sites and this site itself are told apart", () => {
+test("pages: demos, live sites, refusing sites and this site itself are told apart", async () => {
   for (const id of demoIds) assert.deepEqual(pageFor(demoUrl(id, "/x")), { kind: "demo", demo: id, path: "/x" });
   assert.equal(pageFor("https://thrivex.live").kind, "site");
   assert.equal(pageFor("https://nerve.paruluniversity.ac.in").kind, "outside");
@@ -30,9 +30,9 @@ test("pages: demos, live sites, refusing sites and this site itself are told apa
   assert.equal(pageFor("https://me.dev/a", "me.dev").kind, "error");
   assert.equal(pageFor("https://nope.demo").kind, "error");
 });
-test("history: the pointer is always on a real stop, and back undoes a visit", () => {
+test("history: the pointer is always on a real stop, and back undoes a visit", async () => {
   const act = fc.oneof(fc.constant("back"), fc.constant("forward"), fc.webUrl(), fc.webUrl().map((u) => `swap ${u}`));
-  fc.assert(fc.property(fc.array(act, { maxLength: 120 }), (acts) => {
+  await fc.assert(fc.property(fc.array(act, { maxLength: 120 }), (acts) => {
     let t: Trail = { stops: [HOME], at: 0 };
     for (const a of acts) {
       const before = t;
@@ -42,7 +42,7 @@ test("history: the pointer is always on a real stop, and back undoes a visit", (
     }
   }));
 });
-test("demo logins: each works in its own demo only, and no demo address is a real domain", () => {
+test("demo logins: each works in its own demo only, and no demo address is a real domain", async () => {
   for (const id of demoIds) {
     assert.ok(demos[id].host.endsWith(".demo"));
     for (const a of demos[id].accounts) {
@@ -53,7 +53,7 @@ test("demo logins: each works in its own demo only, and no demo address is a rea
   }
 });
 
-test("Nerve offers the requested workspaces", () => {
+test("Nerve offers the requested workspaces", async () => {
   assert.deepEqual(demos.nerve.accounts.map(a => [a.role,a.start]), [
     ["Super Admin","/super-admin/overview"],
     ["Brand User","/branding/dashboard"],
