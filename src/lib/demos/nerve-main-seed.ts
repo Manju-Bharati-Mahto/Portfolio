@@ -52,7 +52,7 @@ function dice(seed: number) {
 
 const PEOPLE: [name: string, role: AppRole, team: string | null, department: string][] = [
   ["Nandini Bose", "super_admin", null, "Marketing"],
-  ["Rohan Iyer", "admin", "branding", "Brand Office"],
+  ["Rohan Mathur", "admin", "branding", "Brand Office"],
   ["Tanvi Kulkarni", "sub_admin", "branding", "Brand Office"],
   ["Arnav Sethi", "user", "branding", "Brand Office"],
   ["Pooja Nambiar", "user", "branding", "Brand Office"],
