@@ -1,0 +1,19 @@
+/* Colours this department adds to the shared ones: the five score levels and a few status borders. */
+.tones {
+  --nv-4d7c0f: #4d7c0f; --nv-65a30d: #65a30d; --nv-bef264: #bef264; --nv-d9f99d: #d9f99d; --nv-f7fee7: #f7fee7;
+  --nv-c2410c: #c2410c; --nv-ea580c: #ea580c; --nv-f97316: #f97316; --nv-fdba74: #fdba74; --nv-fed7aa: #fed7aa; --nv-fff7ed: #fff7ed;
+  --nv-92400e: #92400e; --nv-d97706: #d97706; --nv-fcd34d: #fcd34d; --nv-fde68a: #fde68a;
+  --nv-991b1b: #991b1b; --nv-fca5a5: #fca5a5; --nv-065f46: #065f46; --nv-6ee7b7: #6ee7b7; --nv-86efac: #86efac; --nv-a7f3d0: #a7f3d0; --nv-d9dde3: #d9dde3;
+}
+.tones[data-mode="dark"] {
+  --nv-4d7c0f: rgb(132 178 74); --nv-65a30d: rgb(126 176 56); --nv-bef264: rgb(88 122 40); --nv-d9f99d: rgb(72 98 38); --nv-f7fee7: rgb(40 54 24);
+  --nv-c2410c: rgb(230 130 84); --nv-ea580c: rgb(236 126 70); --nv-fdba74: rgb(134 82 42); --nv-fed7aa: rgb(112 66 36); --nv-fff7ed: rgb(62 40 24);
+  --nv-92400e: rgb(224 178 110); --nv-d97706: rgb(220 144 62); --nv-fcd34d: rgb(134 108 40); --nv-fde68a: rgb(109 90 38);
+  --nv-991b1b: rgb(232 140 140); --nv-fca5a5: rgb(134 62 62); --nv-065f46: rgb(110 196 162); --nv-6ee7b7: rgb(52 124 92); --nv-86efac: rgb(52 124 78); --nv-a7f3d0: rgb(40 94 70); --nv-d9dde3: rgb(58 62 70);
+}
+/* Text boxes on a phone are 16px, so the page does not zoom in when one is tapped. Buttons are easy to hit. */
+@container (max-width: 47.99rem) {
+  .tones :is(input, select, textarea) { font-size: 16px !important; }
+  .tones :is(button, a, label, select)[class*="h-8"], .tones :is(button, a)[class*="h-7"], .tones :is(button, a)[class*="h-9"], .tones :is(input, select)[class*="h-9"] { min-height: 40px; }
+  .tones button[class*="w-8"], .tones button[class*="w-9"] { min-width: 40px; }
+}

@@ -37,6 +37,13 @@ export const demos: Record<DemoId, Demo> = {
       { email: "admin@nerve.demo", password, name: "Meera Kapoor", role: "Media Admin", start: "/media/home", shows: "Manage media projects, equipment, leave and reviews." },
       { email: "outreach@nerve.demo", password, name: "Aditi Bhatt", role: "Outreach Manager", start: "/outreach/dashboard", shows: "Manage campaigns, pages, analytics and video workflows." },
       { email: "content@nerve.demo", password, name: "Leena D'Souza", role: "Content Lead", start: "/content/dashboard", shows: "Review department updates and select key highlights." },
+      { email: "branding@nerve.demo", password, name: "Tara Wadhwa", role: "Branding Admin", start: "/branding/dashboard", shows: "The branding department: team reports, projects, KRA, leave and members." },
+      { email: "brander@nerve.demo", password, name: "Rohan Mathur", role: "Branding Member", start: "/branding/user", shows: "One person's day in branding: daily report, tasks, leave and calendar." },
+      { email: "brandops@nerve.demo", password, name: "Naina Fernandes", role: "Brand Operations", start: "/branding/ops/dashboard", shows: "Frames, requests, quotations, approvals, work orders, deliveries and vendors." },
+      { email: "design@nerve.demo", password, name: "Arjun Pillai", role: "Design Admin", start: "/design/dashboard", shows: "The design department: briefs, team reports, KRA, leave and members." },
+      { email: "designer@nerve.demo", password, name: "Zoya Khan", role: "Designer", start: "/design/user", shows: "One designer's day: daily report, tasks, leave and calendar." },
+      { email: "contenthead@nerve.demo", password, name: "Vikram Talwar", role: "Content Head", start: "/content/desk", shows: "The content desk: leads, review, tracker, board, archive, blogs and QR codes." },
+      { email: "writer@nerve.demo", password, name: "Anika Roy", role: "Content Writer", start: "/content/desk/my-work", shows: "A writer's work: assigned pieces, submissions and daily entries." },
     ],
   },
   nerveseo: {

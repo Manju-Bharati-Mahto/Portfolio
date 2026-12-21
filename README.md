@@ -70,7 +70,7 @@ The demos copy the real apps' screens, menus, tabs and wording, but have no link
 
 | Demo | Logins (password `demo1234`) |
 |---|---|
-| Nerve | Super Admin `superadmin@nerve.demo`, Brand User `brand@nerve.demo`, Media Admin `admin@nerve.demo`, Content Lead `content@nerve.demo`, Outreach Manager `outreach@nerve.demo` |
+| Nerve | Super Admin `superadmin@nerve.demo`, Brand User `brand@nerve.demo`, Media Admin `admin@nerve.demo`, Content Lead `content@nerve.demo`, Outreach Manager `outreach@nerve.demo`, Branding Admin `branding@nerve.demo`, Branding Member `brander@nerve.demo`, Brand Operations `brandops@nerve.demo`, Design Admin `design@nerve.demo`, Designer `designer@nerve.demo`, Content Head `contenthead@nerve.demo`, Content Writer `writer@nerve.demo` |
 | Nerve Signal | `seo@nervesignal.demo` opens the SEO workspace, `cx@nervesignal.demo` opens CX as manager, `superadmin@nervesignal.demo` opens CX as Super Admin |
 | Curo | `rider@curo.demo`, `driver@curo.demo`, `admin@curo.demo` |
 | Finclusion | `user@finclusion.demo` |

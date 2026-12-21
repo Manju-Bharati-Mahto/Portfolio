@@ -60,5 +60,12 @@ test("Nerve offers the requested workspaces", async () => {
     ["Media Admin","/media/home"],
     ["Outreach Manager","/outreach/dashboard"],
     ["Content Lead","/content/dashboard"],
+    ["Branding Admin","/branding/dashboard"],
+    ["Branding Member","/branding/user"],
+    ["Brand Operations","/branding/ops/dashboard"],
+    ["Design Admin","/design/dashboard"],
+    ["Designer","/design/user"],
+    ["Content Head","/content/desk"],
+    ["Content Writer","/content/desk/my-work"],
   ]);
 });
