@@ -577,12 +577,20 @@
   ],
   "certifications": [
     {
-      "title": "IT Specialist (HTML & CSS)",
-      "detail": "Certiport"
+      "title": "AWS Academy Graduate – Data Engineering",
+      "detail": "AWS Academy, 40 hours, Mar 2026"
     },
     {
-      "title": "Google Cloud Gen AI Exchange Program",
-      "detail": "Badges in Vertex AI, the Gemini API and Multimodal RAG"
+      "title": "Google Cloud skill badges",
+      "detail": "Gemini API in Vertex AI, Multimodal RAG with Gemini, Prompt Design in Vertex AI"
+    },
+    {
+      "title": "Python (IBM CEPYT1IN)",
+      "detail": "IBM Developer Skills Network, Jul 2025"
+    },
+    {
+      "title": "IT Specialist – HTML and CSS",
+      "detail": "Certiport (Pearson), Feb 2025"
     }
   ],
   "media": {
@@ -667,20 +675,44 @@
       {
         "id": "certifications",
         "name": "Certifications",
-        "blurb": "My certifications and badges, and what each one taught me.",
+        "blurb": "My certifications and skill badges, and what each one taught me. Select one to read about it.",
         "folders": [],
         "photos": [
           {
-            "id": "certificate-1",
-            "src": "",
-            "title": "IT Specialist (HTML & CSS)",
-            "story": "Certiport"
+            "id": "aws-academy-data-engineering",
+            "src": "/certifications/aws-academy-data-engineering.jpg",
+            "title": "AWS Academy Graduate – Data Engineering",
+            "story": "A 40-hour AWS Academy course on building data pipelines in the cloud, issued on 14 March 2026.\n\nWhat I learned: how data moves from source to insight. Ingesting it in batches or as a stream, storing and organising it in Amazon S3 data lakes and warehouses, processing large datasets with AWS Glue and Amazon EMR, analysing it with Amazon Athena, and securing and automating the whole pipeline.\n\nVerify: https://www.credly.com/go/W8Luwy99"
           },
           {
-            "id": "certificate-2",
-            "src": "",
-            "title": "Google Cloud Gen AI Exchange Program",
-            "story": "Badges in Vertex AI, the Gemini API and Multimodal RAG"
+            "id": "google-vertex-ai-gemini-api",
+            "src": "/certifications/google-vertex-ai-gemini-api.jpg",
+            "title": "Explore Generative AI with the Vertex AI Gemini API",
+            "story": "An intermediate Google Cloud skill badge, earned through hands-on labs and a final challenge lab, as part of the Gen AI Exchange Program.\n\nWhat I learned: using the Gemini API on Vertex AI for text generation, image and video analysis, and function calling, where the model decides when to call a real tool. Tool calling is the same pattern behind Nerve's AI assistant."
+          },
+          {
+            "id": "google-multimodal-rag",
+            "src": "/certifications/google-multimodal-rag.jpg",
+            "title": "Inspect Rich Documents with Gemini Multimodality and Multimodal RAG",
+            "story": "An intermediate Google Cloud skill badge from the Gen AI Exchange Program.\n\nWhat I learned: prompting Gemini with text, images and video together to pull information out of rich documents, and building multimodal retrieval-augmented generation (RAG): extracting metadata from documents that mix text and images, retrieving the relevant chunks, and answering with citations to the source."
+          },
+          {
+            "id": "google-prompt-design-vertex-ai",
+            "src": "/certifications/google-prompt-design-vertex-ai.jpg",
+            "title": "Prompt Design in Vertex AI",
+            "story": "An introductory Google Cloud skill badge from the Gen AI Exchange Program.\n\nWhat I learned: prompt engineering in Vertex AI. Structuring prompts, guiding and constraining a model's output, and using Gemini for image analysis and other multimodal tasks, applied to realistic business scenarios in the challenge lab."
+          },
+          {
+            "id": "ibm-python",
+            "src": "/certifications/ibm-python.jpg",
+            "title": "Python (IBM CEPYT1IN)",
+            "story": "A Python course from IBM's Developer Skills Network, issued by Etrain Education on 21 July 2025 after a graded assessment.\n\nWhat I learned: the Python fundamentals I now use every day in AI work. Data types, lists, tuples, dictionaries and sets, conditions and loops, functions, classes and objects, and working with files and data.\n\nVerify: https://courses.etrain.skillsnetwork.site/certificates/f2e209be4c5b4817925718237b5cf004"
+          },
+          {
+            "id": "it-specialist-html-css",
+            "src": "/certifications/it-specialist-html-css.jpg",
+            "title": "IT Specialist – HTML and CSS",
+            "story": "Certiport's Information Technology Specialist certification in HTML and CSS (Pearson), awarded on 10 February 2025 and valid for five years.\n\nWhat I learned: building web pages properly from the ground up. Semantic HTML structure, tables, forms and media, then styling with CSS: selectors, the box model, page layout and responsive design."
           }
         ],
         "notes": []
@@ -820,8 +852,8 @@
         "context": "Hackathon · Odoo x Parul University · GitHub: Eco-Pulse",
         "date": "Jan 2026",
         "points": [
-          "Steered cloud workloads toward cleaner, cheaper power with team DEbuggers, by building a Kubernetes scheduler extender in Go that places each pod in the region with the best Net Benefit score (price and carbon savings minus latency penalty and data-egress cost), in a two-day hackathon.",
-          "Kept scheduling fast and safe, by caching Electricity Maps grid data in memory from a background worker with rate-limit back-off and 15-minute staleness checks, deciding within a 190 ms budget, failing open to the default scheduler when data is missing, and serving over mutual TLS.",
+          "Steered cloud workloads toward cleaner, cheaper power with team DEbuggers, by building a Kubernetes scheduler extender in Go that scores regions by Net Benefit (price and carbon savings minus latency and egress cost) in two days.",
+          "Kept scheduling fast and safe, by caching Electricity Maps grid data from a background worker with rate-limit back-off, deciding within 190 ms, failing open to the default scheduler and serving over mutual TLS.",
           "Made the savings measurable, by exporting Prometheus metrics (CO2 avoided, cost saved, decision latency, fail-opens) to a Grafana Green Ledger dashboard with custom React panels, and a one-command demo that starts a 4-node KinD cluster simulating 3 regions from Kustomize manifests."
         ]
       },
@@ -846,7 +878,7 @@
         "context": "Early personal project · open source",
         "date": "2024",
         "points": [
-          "Built a personal finance web app with income and expense tracking, budgets, bill reminders and spending charts, on Supabase Postgres with row-level security, deployed to GitHub Pages automatically by GitHub Actions."
+          "Built a personal finance web app with income and expense tracking, budgets, bill reminders and spending charts on Supabase Postgres with row-level security, deployed to GitHub Pages by GitHub Actions."
         ]
       }
     ],

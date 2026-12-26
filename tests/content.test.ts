@@ -20,8 +20,10 @@ test("the Media library starts with the folders the site promises", () => {
   assert.deepEqual(c.media.folders.map((f) => f.id), ["hackathons", "communities", "me", "university-team", "certifications"]);
   assert.ok(folderAt(c.media, ["hackathons"])!.folders.length >= 3);
   assert.equal(folderAt(c.media, ["nowhere"]), undefined);
-  // Every certification has a card saying what it taught.
-  assert.equal(folderAt(c.media, ["certifications"])!.photos.length, c.certifications.length);
+  // Every certification has a card (a group of badges may have one each), and every card says what it taught.
+  const cards = folderAt(c.media, ["certifications"])!.photos;
+  assert.ok(cards.length >= c.certifications.length);
+  assert.ok(cards.every((x) => x.src && x.story.includes("What I learned")));
 });
 
 test("links only ever point at the web, an email or this site", () => {
