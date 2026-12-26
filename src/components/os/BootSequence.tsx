@@ -230,7 +230,7 @@ function BlueScreen({ message, ms, onDone, user }: { message: string; ms: number
         </p>
       </div>
       <p className="absolute bottom-8 flex items-center gap-2 text-[20px] font-light">
-        <Flag size={30} /> Portfolio<span className="-ml-0.5 font-semibold">7</span>
+        <Flag size={30} /> My <span className="-ml-1 font-semibold">Portfolio</span>
       </p>
     </motion.div>
   );
