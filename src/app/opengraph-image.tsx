@@ -11,7 +11,7 @@ export const contentType = "image/png";
 const font = (weight: number) => readFile(join(process.cwd(), `node_modules/@fontsource/selawik/files/selawik-latin-${weight}-normal.woff`));
 
 export default async function Image() {
-  const [light, regular, flag] = await Promise.all([font(300), font(400), readFile(join(process.cwd(), "src/app/icon.svg"), "base64")]);
+  const [light, regular, flag] = await Promise.all([font(300), font(400), readFile(join(process.cwd(), "src/assets/flag.svg"), "base64")]);
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 96px", color: "#fff", fontFamily: "Selawik", backgroundImage: "linear-gradient(120deg, #07306b, #1763ab 45%, #4fb4e2)" }}>
