@@ -91,7 +91,7 @@ const library = (): (Mine & { words: string[]; first: string[] })[] => [
   { title: `About ${portfolio.name}`, line: `${portfolio.role}, ${portfolio.location}`, app: "about" as const, more: [portfolio.about] },
   { title: "Resume", line: portfolio.resume.summary, app: "resume" as const, more: ["cv hire experience"] },
   { title: "Contact", line: "Send a message", app: "contact" as const, more: ["email mail hire", ...portfolio.socials.map((s) => s.label)] },
-  ...portfolio.skills.map((g) => ({ title: `Skills: ${g.label}`, line: g.items.join(", "), app: "skills" as const, more: [] })),
+  ...portfolio.skills.map((g) => ({ title: `Skills: ${g.label}`, line: g.items.map((s) => s.name).join(", "), app: "skills" as const, more: [] })),
   ...portfolio.certifications.map((c) => ({ title: c.title, line: c.detail, app: "skills" as const, more: ["certification certificate"] })),
   ...portfolio.journey.map((m) => ({ title: m.title, line: m.place, app: "journey" as const, more: [m.detail] })),
   ...portfolio.media.folders.map((f) => ({ title: f.name, line: f.blurb, app: "hobbies" as const, more: ["media photos pictures", ...f.photos.map((p) => `${p.title} ${p.story}`)] })),

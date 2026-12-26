@@ -6,16 +6,19 @@ import { demoUrl } from "@/config/demos";
 import { browse, visit } from "@/lib/actions";
 import { useBrief } from "@/store/useBrief";
 import { useWindowStore } from "@/store/useWindowStore";
-import { mediaUrl } from "@/store/useContent";
+import { mediaUrl, useContent } from "@/store/useContent";
 
 export default function ProjectDetails({ windowId, param }: AppProps) {
+  // Draws again with new content, without rebuilding the window, so the brief below isn't shown twice.
+  useContent((s) => s.rev);
   const p = portfolio.projects.find((x) => x.id === param);
   // However the window was opened (folder, Start menu search, a link), the brief comes with it.
   useEffect(() => {
     if (param) useBrief.getState().show(param);
   }, [param]);
   if (!p) return <p className="p-6">This project was moved or deleted.</p>;
-  const rows = [["Year", p.year], ["My role", p.role], ["Built with", p.stack.join(", ")]].filter(([, v]) => v);
+  const skills = portfolio.skills.flatMap((g) => g.items.filter((s) => s.projects.includes(p.id)).map((s) => s.name));
+  const rows = [["Year", p.year], ["My role", p.role], ["Built with", p.stack.join(", ")], ["Skills used", skills.join(", ")]].filter(([, v]) => v);
   const links = [p.demo ? { label: "Try the demo", url: demoUrl(p.demo) } : { label: "Open live site", url: p.liveUrl }, ...(p.links ?? []), { label: "View code", url: p.codeUrl }].filter((l) => l.url);
   return (
     <div className="flex h-full flex-col bg-[#f0f0f0] p-3">

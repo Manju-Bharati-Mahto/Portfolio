@@ -49,9 +49,15 @@ export interface Credential {
   detail: string;
 }
 
+export interface Skill {
+  name: string;
+  /** Ids of the projects it was used in */
+  projects: string[];
+}
+
 export interface SkillGroup {
   label: string;
-  items: string[];
+  items: Skill[];
 }
 
 export interface Trait {
@@ -254,7 +260,10 @@ export const schema = obj({
     }),
     40,
   ),
-  skills: list(obj({ label: str(60), items: list(str(60), 60) }), 20),
+  skills: list(
+    obj({ label: str(60), items: list(obj({ name: str(80), projects: list(str(48), 20, "The ids of the projects that use it, e.g. nerve, curo") }), 60) }),
+    20,
+  ),
   traits: list(obj({ name: str(60), detail: text(400), score: { t: "num", min: 1, max: 7.9, step: 0.1 } }), 20),
   journey: list(obj({ date: str(40), title: str(160), place: str(120), kind: { t: "enum", of: milestoneKinds }, detail: text(1500) }), 80),
   certifications: list(obj({ title: str(160), detail: text(400) }), 60),

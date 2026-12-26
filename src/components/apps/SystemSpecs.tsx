@@ -7,8 +7,11 @@ import { useWindowStore } from "@/store/useWindowStore";
 import { ControlPanelLayout, Section } from "./shared/ControlPanelLayout";
 import { overallScore } from "./shared/score";
 
-const Row = ({ label, children }: { label: string; children: ReactNode }) => (
-  <div className="grid grid-cols-[140px_1fr] gap-x-3 py-1 pl-3 max-md:grid-cols-[112px_1fr] max-md:pl-0"><dt>{label}:</dt><dd>{children}</dd></div>
+const Row = ({ label, children, stack = false }: { label: string; children: ReactNode; stack?: boolean }) => (
+  <div className={`grid grid-cols-[140px_1fr] gap-x-3 py-1 pl-3 max-md:pl-0 ${stack ? "max-md:grid-cols-1 max-md:gap-y-1 max-md:pt-2" : "max-md:grid-cols-[112px_1fr]"}`}>
+    <dt className={stack ? "max-md:font-semibold max-md:text-[#1e395b]" : ""}>{label}:</dt>
+    <dd>{children}</dd>
+  </div>
 );
 
 export default function SystemSpecs() {
@@ -35,8 +38,24 @@ export default function SystemSpecs() {
             </button>
           </Row>
           {portfolio.skills.map((g) => (
-            <Row key={g.label} label={g.label}>
-              <span className="flex flex-wrap gap-1">{g.items.map((s, i) => <span key={i} className="rounded-[3px] border border-[#c3d3e5] bg-[linear-gradient(#fff,#e9f1fa)] px-1.5 py-px">{s}</span>)}</span>
+            <Row key={g.label} label={g.label} stack>
+              <ul className="space-y-1">
+                {g.items.map((s, i) => (
+                  <li key={i} className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                    <span className="rounded-[3px] border border-[#c3d3e5] bg-[linear-gradient(#fff,#e9f1fa)] px-1.5 py-px">{s.name}</span>
+                    {s.projects.length > 0 && <span className="text-[#6d7f95]">used in</span>}
+                    {s.projects.map((id, j) => {
+                      const project = portfolio.projects.find((x) => x.id === id);
+                      return project ? (
+                        <span key={id}>
+                          <button className="link" onClick={() => open("project", { param: id, title: project.name })}>{project.name}</button>
+                          {j < s.projects.length - 1 && <span className="text-[#6d7f95]">,</span>}
+                        </span>
+                      ) : null;
+                    })}
+                  </li>
+                ))}
+              </ul>
             </Row>
           ))}
         </dl>

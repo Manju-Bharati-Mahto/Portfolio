@@ -45,23 +45,26 @@
           "150+ active users; manual reporting time cut to 20% and productivity up 50%"
         ],
         "tech": [
+          "Python",
+          "FastAPI",
+          "RAG",
+          "sentence-transformers",
+          "Embeddings",
+          "Semantic search",
+          "pgvector",
+          "ChromaDB",
+          "LLM tool calling",
+          "MCP + OAuth",
           "React",
           "TypeScript",
-          "Vite",
           "Node.js",
           "Express",
           "PostgreSQL",
-          "RBAC",
-          "OTP sign-in over SMTP",
-          "Python",
-          "RAG",
-          "sentence-transformers",
-          "LLM tool calling",
-          "MCP + OAuth",
+          "Google Drive API",
           "Docker Compose",
           "Nginx",
-          "Playwright",
-          "Vitest"
+          "Ubuntu",
+          "Playwright"
         ]
       },
       "liveUrl": "https://nerve.paruluniversity.ac.in",
@@ -95,8 +98,10 @@
           "TypeScript",
           "PostgreSQL",
           "Multi-agent LLMs",
+          "LLM evaluation & guardrails",
           "Claude, GPT and Gemini APIs",
           "Sarvam AI",
+          "Meta & LinkedIn APIs",
           "Web crawling",
           "Sentiment analysis",
           "IMAP mail ingest",
@@ -138,8 +143,10 @@
           "Riverpod",
           "go_router",
           "Firebase Auth",
+          "Google Workspace sign-in",
           "Cloud Firestore",
           "Cloud Functions",
+          "Google Sheets (Apps Script)",
           "Firebase Cloud Messaging",
           "flutter_map",
           "OpenStreetMap",
@@ -213,7 +220,8 @@
           "Azure OpenAI",
           "LLM data extraction",
           "Document pipelines",
-          "Structured data"
+          "Structured data",
+          "Prompt engineering"
         ]
       },
       "liveUrl": "https://thrivex.live",
@@ -276,6 +284,7 @@
         "tech": [
           "WordPress",
           "PHP",
+          "MySQL",
           "Custom plugin development",
           "Secure Custom Fields",
           "Site architecture"
@@ -287,46 +296,204 @@
   ],
   "skills": [
     {
-      "label": "Languages",
+      "label": "AI, Agents & Conversational Tech",
       "items": [
-        "Python",
-        "C",
-        "TypeScript",
-        "JavaScript",
-        "Java",
-        "HTML",
-        "CSS"
+        {
+          "name": "LLM Agents & Tool Calling",
+          "projects": [
+            "nerve",
+            "nerveseo"
+          ]
+        },
+        {
+          "name": "Retrieval-Augmented Generation (RAG)",
+          "projects": [
+            "nerve"
+          ]
+        },
+        {
+          "name": "Embeddings",
+          "projects": [
+            "nerve"
+          ]
+        },
+        {
+          "name": "Semantic Search",
+          "projects": [
+            "nerve"
+          ]
+        },
+        {
+          "name": "Vector Databases (pgvector, ChromaDB)",
+          "projects": [
+            "nerve"
+          ]
+        },
+        {
+          "name": "LLM Evaluation & Guardrails",
+          "projects": [
+            "nerveseo"
+          ]
+        },
+        {
+          "name": "Prompt Engineering",
+          "projects": [
+            "nerveseo",
+            "thrivex"
+          ]
+        }
       ]
     },
     {
-      "label": "Web and mobile",
+      "label": "Languages & Databases",
       "items": [
-        "Next.js (App Router)",
-        "Tailwind CSS",
-        "Flutter",
-        "WordPress"
+        {
+          "name": "Python",
+          "projects": [
+            "nerve"
+          ]
+        },
+        {
+          "name": "SQL (PostgreSQL, MySQL)",
+          "projects": [
+            "nerve",
+            "nerveseo",
+            "finclusion",
+            "pid"
+          ]
+        },
+        {
+          "name": "TypeScript",
+          "projects": [
+            "nerve",
+            "nerveseo",
+            "nextgoa",
+            "finclusion"
+          ]
+        },
+        {
+          "name": "JavaScript",
+          "projects": [
+            "nerve"
+          ]
+        },
+        {
+          "name": "Dart",
+          "projects": [
+            "curo"
+          ]
+        }
       ]
     },
     {
-      "label": "AI and ML",
+      "label": "Backend & Integrations",
       "items": [
-        "RAG pipelines",
-        "sentence-transformers",
-        "Azure OpenAI",
-        "Multi-LLM verification",
-        "Vertex AI",
-        "Gemini API"
+        {
+          "name": "FastAPI",
+          "projects": [
+            "nerve"
+          ]
+        },
+        {
+          "name": "Node.js",
+          "projects": [
+            "nerve"
+          ]
+        },
+        {
+          "name": "REST APIs",
+          "projects": [
+            "nerve",
+            "nerveseo"
+          ]
+        },
+        {
+          "name": "Next.js",
+          "projects": [
+            "nerveseo",
+            "nextgoa"
+          ]
+        },
+        {
+          "name": "React",
+          "projects": [
+            "nerve",
+            "nerveseo",
+            "finclusion"
+          ]
+        },
+        {
+          "name": "Flutter",
+          "projects": [
+            "curo"
+          ]
+        },
+        {
+          "name": "Google Workspace APIs",
+          "projects": [
+            "nerve",
+            "curo"
+          ]
+        },
+        {
+          "name": "Meta & LinkedIn APIs",
+          "projects": [
+            "nerveseo"
+          ]
+        }
       ]
     },
     {
-      "label": "Cloud and data",
+      "label": "Cloud & Deployment",
       "items": [
-        "Cloud Firestore",
-        "Firebase",
-        "Supabase",
-        "Azure Blob Storage",
-        "GitHub Actions",
-        "Vercel"
+        {
+          "name": "Docker",
+          "projects": [
+            "nerve",
+            "nerveseo"
+          ]
+        },
+        {
+          "name": "Google Cloud Platform (GCP)",
+          "projects": [
+            "nerveseo",
+            "curo"
+          ]
+        },
+        {
+          "name": "Firebase",
+          "projects": [
+            "curo"
+          ]
+        },
+        {
+          "name": "Cloud Functions",
+          "projects": [
+            "curo"
+          ]
+        },
+        {
+          "name": "Nginx",
+          "projects": [
+            "nerve"
+          ]
+        },
+        {
+          "name": "Linux (Ubuntu)",
+          "projects": [
+            "nerve"
+          ]
+        },
+        {
+          "name": "Git",
+          "projects": [
+            "nerve",
+            "nerveseo",
+            "curo",
+            "nextgoa",
+            "finclusion"
+          ]
+        }
       ]
     }
   ],

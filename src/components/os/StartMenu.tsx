@@ -30,7 +30,7 @@ function buildIndex(): Result[] {
   return [
     ...launchable.map((id) => ({ key: id, alias: gameNames[id as GameId], group: apps[id].type === "Game" ? "Games" : "Programs", label: apps[id].label, detail: apps[id].hint, icon: apps[id].icon, run: () => open(id) })),
     ...portfolio.projects.map((p) => ({ key: p.id, group: "Projects", label: p.name, detail: `${p.tagline} ${p.stack.join(" ")}`, icon: "project" as const, run: () => open("project", { param: p.id, title: p.name }) })),
-    ...portfolio.skills.flatMap((g) => g.items.map((s, i) => ({ key: `${g.label}-${i}`, group: "Skills", label: s, detail: g.label, icon: "computer" as const, run: () => open("skills") }))),
+    ...portfolio.skills.flatMap((g) => g.items.map((s, i) => ({ key: `${g.label}-${i}`, group: "Skills", label: s.name, detail: g.label, icon: "computer" as const, run: () => open("skills") }))),
     ...portfolio.media.folders.map((f) => ({ key: `media-${f.id}`, group: "Media", label: f.name, detail: f.blurb, icon: "pictures" as const, run: () => open("hobbies", { param: f.id, title: f.name }) })),
     ...portfolio.books.map((b) => ({ key: `book-${b.id}`, group: "Books", label: b.title, detail: b.author, icon: "pdf" as const, run: () => open("photos", { param: `book:${b.id}`, title: `${b.title} - Windows Photo Viewer` }) })),
     ...portfolio.content.map((c) => ({ key: c.id, group: "Content", label: c.title, detail: c.format, icon: "media" as const, run: () => open("content") })),

@@ -13,7 +13,7 @@ import { Icon, Ring } from "./Icons";
 import { WindowErrorBoundary } from "./WindowErrorBoundary";
 import { useContent } from "@/store/useContent";
 
-const redrawn = new Set<AppId>(["projects", "project", "journey", "skills", "personality", "content", "goals", "resume", "recycle"]);
+const redrawn = new Set<AppId>(["projects", "journey", "skills", "personality", "content", "goals", "resume", "recycle"]);
 
 /** Where a window shrinks to: its own taskbar button. */
 function towardsTaskbar(id: string, r: Rect, viewport: Size) {

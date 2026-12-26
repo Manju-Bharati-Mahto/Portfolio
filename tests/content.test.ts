@@ -116,3 +116,13 @@ test("the résumé puts Parul University work first, then other projects, and th
   assert.ok(c.resume.education.length > 0);
   assert.doesNotMatch(JSON.stringify(c), /Launchpad|Solution Challenge|Upstox|Unstop/);
 });
+
+test("every skill points at projects that exist, and every project's skills show on it", () => {
+  const c = cleanContent(site);
+  const ids = new Set(c.projects.map((p) => p.id));
+  assert.deepEqual(c.skills.map((g) => g.label), ["AI, Agents & Conversational Tech", "Languages & Databases", "Backend & Integrations", "Cloud & Deployment"]);
+  for (const g of c.skills) for (const s of g.items) {
+    assert.ok(s.projects.length > 0, `${s.name} is used somewhere`);
+    for (const id of s.projects) assert.ok(ids.has(id), `${s.name}: no project "${id}"`);
+  }
+});

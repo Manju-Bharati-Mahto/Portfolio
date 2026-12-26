@@ -87,7 +87,7 @@ export default function ResumeViewer() {
             </Block>
           )}
           <Block title="Skills">
-            {p.skills.map((g) => <p key={g.label}><strong className="font-semibold">{g.label}:</strong> {g.items.join(", ")}</p>)}
+            {p.skills.map((g) => <p key={g.label}><strong className="font-semibold">{g.label}:</strong> {g.items.map((s) => s.name).join(", ")}</p>)}
           </Block>
           <Block title="Certifications">
             {p.certifications.map((c) => <p key={c.title}><strong className="font-semibold">{c.title}</strong>, {c.detail}</p>)}
