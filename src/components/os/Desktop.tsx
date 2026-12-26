@@ -12,6 +12,7 @@ import { ContextMenu, type MenuItem } from "./ContextMenu";
 import { Icon } from "./Icons";
 import { StartMenu } from "./StartMenu";
 import { Taskbar } from "./Taskbar";
+import { Tour } from "./Tour";
 import { TrayFlyouts } from "./TrayFlyouts";
 import { Wallpaper } from "./Wallpaper";
 import { WindowFrame } from "./WindowFrame";
@@ -226,6 +227,7 @@ export function Desktop() {
       <StartMenu />
       <TrayFlyouts />
       <Taskbar />
+      <Tour />
       {menu && <ContextMenu x={menu.x} y={menu.y} items={items} onClose={closeMenu} />}
     </div>
   );

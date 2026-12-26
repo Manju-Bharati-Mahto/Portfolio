@@ -1374,3 +1374,42 @@ button:disabled {
 
 .pair-picture.pair-clover { background:url(/games/clover.svg) center / contain no-repeat; filter:drop-shadow(1px 2px 1px #38256777); }
 .pair-progress .pair-clover { filter:grayscale(1) brightness(1.7); opacity:.65; }
+
+/* ── Getting Started tour ───────────────────────────────────────────────── */
+
+/* A Windows 7 notification balloon. */
+.balloon {
+  color: #000;
+  border: 1px solid #767676;
+  border-radius: 6px;
+  background: linear-gradient(#fff, #fff 40%, #e4e5f0);
+  box-shadow: 2px 3px 8px rgb(0 0 0 / 0.35);
+}
+/* The tail points down at the clock in the tray. */
+.balloon-tail::after {
+  content: "";
+  position: absolute;
+  right: 40px;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  border: solid #767676;
+  border-width: 0 1px 1px 0;
+  background: #e4e5f0;
+}
+
+/* The tour's last step points at Shut down: a warm ring that breathes, but never fades out. */
+.tour-glow {
+  border-color: #c98a00 !important;
+  box-shadow: inset 0 0 0 1px #fcfcfc, 0 0 0 2px rgb(255 200 60 / 0.9), 0 0 12px 3px rgb(255 214 90 / 0.8);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tour-glow {
+    animation: tour-glow 1.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes tour-glow {
+  from { box-shadow: inset 0 0 0 1px #fcfcfc, 0 0 0 2px rgb(255 200 60 / 0.75), 0 0 6px 1px rgb(255 214 90 / 0.55); }
+  to { box-shadow: inset 0 0 0 1px #fcfcfc, 0 0 0 2px rgb(255 200 60 / 0.95), 0 0 14px 4px rgb(255 214 90 / 0.95); }
+}

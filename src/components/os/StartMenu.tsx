@@ -7,7 +7,9 @@ import { gameNames, type GameId } from "@/config/games";
 import { portfolio } from "@/config/portfolio.data";
 import { shutDown, visit } from "@/lib/actions";
 import { selectIsMobile, useSystemStore } from "@/store/useSystemStore";
+import { useTour } from "@/store/useTour";
 import { useWindowStore } from "@/store/useWindowStore";
+import { tourSteps } from "@/config/tour";
 import { Avatar } from "./Avatar";
 import { Icon, type IconName } from "./Icons";
 
@@ -54,6 +56,7 @@ function Menu() {
   const list = useRef<HTMLDivElement>(null);
   const { open } = useWindowStore.getState();
   const [index] = useState(buildIndex);
+  const pointAtShutDown = useTour((s) => s.step === tourSteps.length - 1);
 
   const q = query.trim().toLowerCase();
   const results = q ? search(index, q) : [];
@@ -110,6 +113,17 @@ function Menu() {
             </div>
           ) : (
             <ul>
+              {!all && (
+                <li className="mb-1 border-b border-[#d6e5f5] pb-1">
+                  <button className="item flex w-full items-center gap-2.5 px-1.5 py-[5px] text-left" onClick={() => useTour.getState().start()}>
+                    <Icon name="info" size={26} className="shrink-0" />
+                    <span className="min-w-0">
+                      <span className="block truncate">Getting Started</span>
+                      <span className="block truncate text-[11px] text-[#666]">A two-minute tour of my work</span>
+                    </span>
+                  </button>
+                </li>
+              )}
               {(all ? [...launchable].sort((a, b) => apps[a].label.localeCompare(apps[b].label)) : LEFT).map((id) => (
                 <li key={id}>
                   <button className={`item flex w-full items-center gap-2.5 px-1.5 text-left ${all ? "py-1" : "py-[5px]"}`} onClick={() => open(id)}>
@@ -171,7 +185,7 @@ function Menu() {
           )}
         </ul>
         <div className="relative m-1.5 flex">
-          <button className="btn !min-w-0 flex-1 !rounded-r-none !px-1 [text-shadow:none]" onClick={() => shutDown(false)}>Shut down</button>
+          <button className={`btn !min-w-0 flex-1 !rounded-r-none !px-1 [text-shadow:none] ${pointAtShutDown ? "tour-glow" : ""}`} onClick={() => shutDown(false)}>Shut down</button>
           <button className="btn !min-w-0 !rounded-l-none !border-l-0 !px-2 [text-shadow:none]" aria-label="More power options" aria-expanded={power} onClick={() => setPower(!power)}>
             <span className="text-[8px]" aria-hidden="true">▶</span>
           </button>

@@ -3,10 +3,10 @@ import { useSystemStore } from "@/store/useSystemStore";
 import { useWindowStore } from "@/store/useWindowStore";
 import { soundManager } from "./soundManager";
 
-/** Opens an address in the desktop's own browser. */
+/** Opens an address in the desktop's own browser, maximized so a project gets the whole screen. */
 export function browse(address: string) {
   useBrowser.getState().openTab(address);
-  useWindowStore.getState().open("browser");
+  useWindowStore.getState().open("browser", { max: true });
 }
 
 /** Opens a link in the visitor's real browser, or explains that it has not been set yet. */

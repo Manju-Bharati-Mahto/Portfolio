@@ -27,7 +27,8 @@ interface WindowStore {
   snapPreview: Snap;
   peek: boolean;
 
-  open: (app: AppId, options?: { param?: string; title?: string }) => void;
+  /** `max` opens it maximized, or maximizes it if it is already open. */
+  open: (app: AppId, options?: { param?: string; title?: string; max?: boolean }) => void;
   openDialog: (title: string, dialog: DialogSpec) => void;
   close: (id: string) => void;
   closeAll: () => void;
@@ -60,7 +61,7 @@ export const useWindowStore = create<WindowStore>()((set, get) => {
     return { windows, order: s.order.filter((x) => x !== id) };
   };
 
-  const spawn = (win: Pick<WindowState, "id" | "app" | "title" | "param" | "dialog">) => {
+  const spawn = (win: Pick<WindowState, "id" | "app" | "title" | "param" | "dialog">, max = false) => {
     const { setFlyout, viewport } = useSystemStore.getState();
     setFlyout(null);
     set((s) => {
@@ -69,7 +70,7 @@ export const useWindowStore = create<WindowStore>()((set, get) => {
       const rearmost = full ? Object.values(s.windows).reduce((a, b) => (b.z < a.z ? b : a)).id : "";
       const { windows, order } = full ? without(s, rearmost) : s;
       const step = win.dialog ? 0 : (order.filter((id) => !windows[id].dialog).length % 6) * 26;
-      const next: WindowState = { ...win, ...place(apps[win.app].size, viewport, step), z: 0, minimized: false, snap: null };
+      const next: WindowState = { ...win, ...place(apps[win.app].size, viewport, step), z: 0, minimized: false, snap: max ? "max" : null };
       const raised = bringToFront({ ...windows, [win.id]: next }, s.zIndexCounter, win.id);
       return { windows: raised.windows, zIndexCounter: raised.counter, order: [...order, win.id] };
     });
@@ -82,14 +83,15 @@ export const useWindowStore = create<WindowStore>()((set, get) => {
     snapPreview: null,
     peek: false,
 
-    open: (app, { param, title } = {}) => {
+    open: (app, { param, title, max = false } = {}) => {
       const id = param ? `${app}:${param}` : app;
       if (get().windows[id]) {
         get().focus(id);
+        if (max) get().setSnap(id, "max");
         return;
       }
       soundManager.play("open");
-      spawn({ id, app, param, title: title ?? apps[app].title });
+      spawn({ id, app, param, title: title ?? apps[app].title }, max && apps[app].resizable);
       useSystemStore.getState().showBusy();
     },
     openDialog: (title, dialog) => {

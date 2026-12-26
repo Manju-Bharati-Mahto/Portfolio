@@ -19,6 +19,7 @@ Everything personal is in `src/config/portfolio.data.ts`. Replace anything in `[
 
 - Photos and screenshots: put them in `public/` and reference them as `"/me.jpg"`.
 - Music: put a Spotify or YouTube playlist link in `playlistUrl`, and it plays in Media Player's Music tab. The sticky note on the desktop is `desktopNote`.
+- First-visit tour: the words and order are in `src/config/tour.ts`. It opens My Projects, the first project with a demo (maximized), Media, `portfolio.txt` and finally the Start menu with Shut down. It greets each visitor once; Getting Started in the Start menu replays it.
 - Resume: save it as `public/resume.pdf` and set `resume.pdfUrl` to `"/resume.pdf"`.
 - YouTube: set `youtubeId` on a content item and it plays inside Media Player.
 - Empty links open a Windows error dialog, never a dead page.
