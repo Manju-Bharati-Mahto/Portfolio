@@ -86,7 +86,7 @@ export interface Mine {
   project?: string;
   app?: AppId;
 }
-const library: (Mine & { words: string[]; first: string[] })[] = [
+const library = (): (Mine & { words: string[]; first: string[] })[] => [
   ...portfolio.projects.map((p) => ({ title: p.name, line: p.tagline, project: p.id, more: [p.description, p.role, ...p.stack, portfolio.name, "project projects"] })),
   { title: `About ${portfolio.name}`, line: `${portfolio.role}, ${portfolio.location}`, app: "about" as const, more: [portfolio.about] },
   { title: "Resume", line: portfolio.resume.summary, app: "resume" as const, more: ["cv hire experience"] },
@@ -94,15 +94,17 @@ const library: (Mine & { words: string[]; first: string[] })[] = [
   ...portfolio.skills.map((g) => ({ title: `Skills: ${g.label}`, line: g.items.join(", "), app: "skills" as const, more: [] })),
   ...portfolio.certifications.map((c) => ({ title: c.title, line: c.detail, app: "skills" as const, more: ["certification certificate"] })),
   ...portfolio.journey.map((m) => ({ title: m.title, line: m.place, app: "journey" as const, more: [m.detail] })),
-  ...portfolio.hobbies.map((h) => ({ title: h.name, line: h.blurb, app: "hobbies" as const, more: ["media hobby hobbies"] })),
+  ...portfolio.media.folders.map((f) => ({ title: f.name, line: f.blurb, app: "hobbies" as const, more: ["media photos pictures", ...f.photos.map((p) => `${p.title} ${p.story}`)] })),
+  ...portfolio.books.map((b) => ({ title: b.title, line: b.author ? `by ${b.author}` : "Books", app: "books" as const, more: ["book books reading", b.about, b.review] })),
 ].map(({ more, ...m }) => ({ ...m, first: wordsOf(m.title), words: wordsOf([m.title, m.line, ...more].join(" ")) }));
 
 /** GUARANTEE: everything returned contains every keyword. Matches in the title come first. */
 export function searchMine(q: string): Mine[] {
   const keys = keywords(q);
   if (!keys.length) return [];
-  const hits = library.filter((m) => keys.every((k) => has(m.words, k)));
-  const rank = (m: (typeof library)[number]) => keys.filter((k) => has(m.first, k)).length;
+  const all = library();
+  const hits = all.filter((m) => keys.every((k) => has(m.words, k)));
+  const rank = (m: ReturnType<typeof library>[number]) => keys.filter((k) => has(m.first, k)).length;
   return hits.sort((a, b) => rank(b) - rank(a));
 }
 

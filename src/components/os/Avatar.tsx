@@ -1,4 +1,5 @@
 import { portfolio } from "@/config/portfolio.data";
+import { mediaUrl } from "@/store/useContent";
 
 /** User tile with the glass frame. Uses your photo, or a classic silhouette. */
 export function Avatar({ size = 64 }: { size?: number }) {
@@ -11,7 +12,7 @@ export function Avatar({ size = 64 }: { size?: number }) {
         {portfolio.avatar ? (
           // Any size or format may be dropped into /public, so no build-time optimisation.
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={portfolio.avatar} alt={portfolio.name} className="h-full w-full object-cover" />
+          <img src={mediaUrl(portfolio.avatar)} alt={portfolio.name} className="h-full w-full object-cover" />
         ) : (
           <svg viewBox="0 0 48 48" className="h-full w-full" aria-hidden="true">
             <defs>

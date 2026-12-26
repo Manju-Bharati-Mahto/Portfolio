@@ -7,11 +7,13 @@ import { confirmEmptyBin } from "@/lib/actions";
 import { cn } from "@/lib/cn";
 import { TASKBAR, overlaps, snapRect, spanRect } from "@/lib/geometry";
 import { iconSizes, selectIsMobile, sortOrders, useSystemStore, type IconSize } from "@/store/useSystemStore";
+import { useContent } from "@/store/useContent";
 import { useWindowStore } from "@/store/useWindowStore";
 import { ContextMenu, type MenuItem } from "./ContextMenu";
 import { Icon } from "./Icons";
 import { StartMenu } from "./StartMenu";
 import { Taskbar } from "./Taskbar";
+import { LiveContent } from "./OwnerMode";
 import { Tour } from "./Tour";
 import { TrayFlyouts } from "./TrayFlyouts";
 import { Wallpaper } from "./Wallpaper";
@@ -159,6 +161,8 @@ export function Desktop() {
   const iconSize = useSystemStore((s) => s.iconSize);
   const sortBy = useSystemStore((s) => s.sortBy);
   const binEmpty = useSystemStore((s) => s.binEmpty);
+  // New content redraws the desktop, its note and the Start menu.
+  useContent((s) => s.rev);
   const [menu, setMenu] = useState<{ x: number; y: number; icon?: AppId } | null>(null);
   const closeMenu = useCallback(() => setMenu(null), []);
 
@@ -228,6 +232,7 @@ export function Desktop() {
       <TrayFlyouts />
       <Taskbar />
       <Tour />
+      <LiveContent />
       {menu && <ContextMenu x={menu.x} y={menu.y} items={items} onClose={closeMenu} />}
     </div>
   );

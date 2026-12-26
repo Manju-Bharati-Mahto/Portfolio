@@ -30,7 +30,7 @@ export default function SystemSpecs() {
         <dl>
           <Row label="Rating">
             <button className="inline-flex items-center gap-2" onClick={() => open("personality")}>
-              <span className="rounded-[2px] border border-[#2a5d92] bg-[linear-gradient(#6fb3ec,#1f68b0)] px-1.5 py-px font-semibold text-white">{overallScore.toFixed(1)}</span>
+              <span className="rounded-[2px] border border-[#2a5d92] bg-[linear-gradient(#6fb3ec,#1f68b0)] px-1.5 py-px font-semibold text-white">{overallScore().toFixed(1)}</span>
               <span className="link">My Experience Index</span>
             </button>
           </Row>

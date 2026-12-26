@@ -37,7 +37,7 @@ export default function ExperienceIndex() {
         </table>
         <div className="grid w-36 shrink-0 place-items-center rounded-[4px] border border-[#1b4f86] bg-[linear-gradient(#7cc0f3,#2b78bf_49%,#185a9b_50%,#2f86cf)] p-4 text-center text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.45)] max-md:w-full">
           <div>
-            <p className="text-[46px] font-light leading-none tabular-nums">{overallScore.toFixed(1)}</p>
+            <p className="text-[46px] font-light leading-none tabular-nums">{overallScore().toFixed(1)}</p>
             <p className="mt-2">Base score</p>
             <p className="text-[11px]">Set by the lowest subscore</p>
           </div>

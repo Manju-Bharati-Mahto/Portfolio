@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { portfolio } from "@/config/portfolio.data";
-import { tourSteps } from "@/config/tour";
+import { TOUR_LENGTH } from "@/config/tour";
 import { cn } from "@/lib/cn";
 import { useBrief } from "@/store/useBrief";
 import { selectIsMobile, useSystemStore } from "@/store/useSystemStore";
@@ -68,7 +68,7 @@ export function ProjectBrief({ id }: { id: string }) {
       </div>
       <div className="mt-3 flex shrink-0 justify-end gap-2">
         {step !== null ? (
-          <button className="btn btn-default" onClick={hide}>Continue the tour · {step + 1} of {tourSteps.length}</button>
+          <button className="btn btn-default" onClick={hide}>Continue the tour · {step + 1} of {TOUR_LENGTH}</button>
         ) : (
           <button className="btn btn-default" onClick={hide}>Got it</button>
         )}

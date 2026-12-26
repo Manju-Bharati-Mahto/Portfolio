@@ -9,9 +9,10 @@ import { shutDown, visit } from "@/lib/actions";
 import { selectIsMobile, useSystemStore } from "@/store/useSystemStore";
 import { useTour } from "@/store/useTour";
 import { useWindowStore } from "@/store/useWindowStore";
-import { tourSteps } from "@/config/tour";
+import { TOUR_LENGTH } from "@/config/tour";
 import { Avatar } from "./Avatar";
 import { Icon, type IconName } from "./Icons";
+import { useContent } from "@/store/useContent";
 
 interface Result {
   alias?: string;
@@ -30,7 +31,8 @@ function buildIndex(): Result[] {
     ...launchable.map((id) => ({ key: id, alias: gameNames[id as GameId], group: apps[id].type === "Game" ? "Games" : "Programs", label: apps[id].label, detail: apps[id].hint, icon: apps[id].icon, run: () => open(id) })),
     ...portfolio.projects.map((p) => ({ key: p.id, group: "Projects", label: p.name, detail: `${p.tagline} ${p.stack.join(" ")}`, icon: "project" as const, run: () => open("project", { param: p.id, title: p.name }) })),
     ...portfolio.skills.flatMap((g) => g.items.map((s, i) => ({ key: `${g.label}-${i}`, group: "Skills", label: s, detail: g.label, icon: "computer" as const, run: () => open("skills") }))),
-    ...portfolio.hobbies.map((h) => ({ key: h.id, group: "Media", label: h.name, detail: h.blurb, icon: "pictures" as const, run: () => open("hobbies") })),
+    ...portfolio.media.folders.map((f) => ({ key: `media-${f.id}`, group: "Media", label: f.name, detail: f.blurb, icon: "pictures" as const, run: () => open("hobbies", { param: f.id, title: f.name }) })),
+    ...portfolio.books.map((b) => ({ key: `book-${b.id}`, group: "Books", label: b.title, detail: b.author, icon: "pdf" as const, run: () => open("photos", { param: `book:${b.id}`, title: `${b.title} - Windows Photo Viewer` }) })),
     ...portfolio.content.map((c) => ({ key: c.id, group: "Content", label: c.title, detail: c.format, icon: "media" as const, run: () => open("content") })),
   ];
 }
@@ -52,11 +54,12 @@ function Menu() {
   const [cursor, setCursor] = useState(0);
   const [all, setAll] = useState(false);
   const [power, setPower] = useState(false);
+  const owner = useContent((s) => !!s.owner);
   const mobile = useSystemStore(selectIsMobile);
   const list = useRef<HTMLDivElement>(null);
   const { open } = useWindowStore.getState();
   const [index] = useState(buildIndex);
-  const pointAtShutDown = useTour((s) => s.step === tourSteps.length - 1);
+  const pointAtShutDown = useTour((s) => s.step === TOUR_LENGTH - 1);
 
   const q = query.trim().toLowerCase();
   const results = q ? search(index, q) : [];
@@ -191,6 +194,21 @@ function Menu() {
           </button>
           {power && (
             <div className="menu absolute bottom-full right-0 mb-1 w-32 p-[3px] text-black [text-shadow:none]">
+              {owner ? (
+                <button
+                  className="item w-full py-1 pl-9 text-left"
+                  onClick={() => {
+                    if (useContent.getState().draft && !window.confirm("Log off and lose your unsaved changes?")) return;
+                    setPower(false);
+                    void useContent.getState().signOut();
+                  }}
+                >
+                  Log off
+                </button>
+              ) : (
+                // Signing in is for the site's owner; GitHub checks who it is.
+                <a role="button" href="/api/auth/login" className="item block w-full py-1 pl-9 text-left">Switch user</a>
+              )}
               <button className="item w-full py-1 pl-9 text-left" onClick={() => shutDown(true)}>Restart</button>
             </div>
           )}

@@ -11,6 +11,9 @@ import { selectIsMobile, useSystemStore } from "@/store/useSystemStore";
 import { selectActiveId, selectIsCovered, useWindowStore } from "@/store/useWindowStore";
 import { Icon, Ring } from "./Icons";
 import { WindowErrorBoundary } from "./WindowErrorBoundary";
+import { useContent } from "@/store/useContent";
+
+const redrawn = new Set<AppId>(["projects", "project", "journey", "skills", "personality", "content", "goals", "resume", "recycle"]);
 
 /** Where a window shrinks to: its own taskbar button. */
 function towardsTaskbar(id: string, r: Rect, viewport: Size) {
@@ -48,6 +51,9 @@ export const WindowFrame = memo(function WindowFrame({ id }: { id: string }) {
   const win = useWindow(id);
   const active = useWindowStore((s) => selectActiveId(s) === id);
   const viewport = useSystemStore((s) => s.viewport);
+  // Windows that only read the content draw again when it changes. The ones that
+  // edit it, or hold state worth keeping such as a web page, follow it themselves.
+  const rev = useContent((s) => (redrawn.has(win.app) ? s.rev : 0));
   const mobile = useSystemStore(selectIsMobile);
   const hidden = useWindowStore((s) => mobile && selectIsCovered(s, id)) && win.app !== "dialog";
   const panel = useRef<HTMLElement>(null);
@@ -175,7 +181,7 @@ export const WindowFrame = memo(function WindowFrame({ id }: { id: string }) {
           </div>
         </header>
         <div className={cn("relative min-h-0 flex-1 overflow-hidden", !maximized && "mx-[6px] mb-[6px] border border-black/50 shadow-[0_0_0_1px_rgba(255,255,255,0.5)]", win.app !== "goals" && "bg-white")}>
-          <WindowContent id={id} app={win.app} title={win.title} param={win.param} dialog={win.dialog} />
+          <WindowContent key={rev} id={id} app={win.app} title={win.title} param={win.param} dialog={win.dialog} />
         </div>
       </motion.section>
     </Rnd>

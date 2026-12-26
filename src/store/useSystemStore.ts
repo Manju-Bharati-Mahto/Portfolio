@@ -11,7 +11,7 @@ export const iconSizes = ["large", "medium", "small"] as const;
 export type IconSize = (typeof iconSizes)[number];
 export const sortOrders = ["default", "name", "type"] as const;
 export type SortBy = (typeof sortOrders)[number];
-export type Flyout = "start" | "volume" | "network" | "clock" | "overflow";
+export type Flyout = "start" | "volume" | "network" | "clock" | "overflow" | "editor";
 
 /** What is remembered between visits. */
 interface Preferences {

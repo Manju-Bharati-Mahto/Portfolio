@@ -13,6 +13,7 @@ import { pretty } from "@/lib/browser";
 import { useBrief } from "@/store/useBrief";
 import { useWindowStore } from "@/store/useWindowStore";
 import { SearchBox, Wordmark } from "./SearchBox";
+import { mediaUrl } from "@/store/useContent";
 
 /** Opens the project's demo or site in this browser, or its details if it has neither, with its brief. */
 export function openProject(id: string) {
@@ -64,7 +65,7 @@ export function HomePage({ go }: { go: (address: string) => void }) {
             {portfolio.projects.map((p) => (
               <li key={p.id}>
                 <button className="flex h-full w-full items-start gap-2.5 rounded-[4px] border border-white/45 bg-[linear-gradient(rgba(20,48,80,0.72),rgba(8,26,46,0.78))] p-2.5 text-left shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16),0_2px_8px_rgba(0,0,0,0.35)] hover:border-white/80 hover:bg-[linear-gradient(rgba(44,98,155,0.85),rgba(14,50,88,0.88))]" onClick={() => openProject(p.id)}>
-                  {p.image ? <Picture src={p.image} size={32} fallback="project" /> : <Icon name="project" size={32} className="shrink-0" />}
+                  {p.image ? <Picture src={mediaUrl(p.image)} size={32} fallback="project" /> : <Icon name="project" size={32} className="shrink-0" />}
                   <span className="min-w-0"><span className="block text-[14px]">{p.name}</span><span className="block text-[12px] leading-snug text-[#dbe8f5]">{p.tagline}</span><span className="mt-1 block text-[12px] text-[#b5ecb0]">{p.demo ? "Working demo" : p.liveUrl ? pretty(p.liveUrl) : "Details"}</span></span>
                 </button>
               </li>

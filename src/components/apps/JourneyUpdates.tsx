@@ -5,7 +5,7 @@ import { portfolio } from "@/config/portfolio.data";
 import { Icon } from "@/components/os/Icons";
 import { useWindowStore } from "@/store/useWindowStore";
 
-const KINDS = ["All", ...new Set(portfolio.journey.map((m) => m.kind))];
+const kinds = () => ["All", ...new Set(portfolio.journey.map((m) => m.kind))];
 
 /** Life so far, as a Windows Update history. */
 export default function JourneyUpdates() {
@@ -30,7 +30,7 @@ export default function JourneyUpdates() {
       </div>
 
       <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Filter by type">
-        {KINDS.map((k) => <button key={k} aria-pressed={k === kind} data-selected={k === kind} className="item !border-[#d5dfeb] px-2.5 py-1 max-md:py-2" onClick={() => { setKind(k); setOpenRow(null); }}>{k}</button>)}
+        {kinds().map((k) => <button key={k} aria-pressed={k === kind} data-selected={k === kind} className="item !border-[#d5dfeb] px-2.5 py-1 max-md:py-2" onClick={() => { setKind(k); setOpenRow(null); }}>{k}</button>)}
       </div>
 
       <div className="mt-3 border border-[#cfd8e3]">

@@ -10,7 +10,7 @@ import { selectIsMobile, useSystemStore } from "@/store/useSystemStore";
 const channelOf = (id: string) => portfolio.channels.find((c) => c.id === id);
 
 const MUSIC = "music";
-const tabs = [{ id: "all", platform: "Everything" }, ...portfolio.channels, { id: MUSIC, platform: "Music" }];
+const tabs = () => [{ id: "all", platform: "Everything" }, ...portfolio.channels, { id: MUSIC, platform: "Music" }];
 
 /** My playlist, playing right here when its site allows it. */
 function Music() {
@@ -56,7 +56,7 @@ export default function MediaPlayer({ param }: { param?: string }) {
   return (
     <div className="flex h-full flex-col">
       <div className="toolbar flex shrink-0 items-center gap-1 overflow-x-auto px-2 py-[3px]">
-        {tabs.map((c) => (
+        {tabs().map((c) => (
           <button key={c.id} aria-pressed={channel === c.id} className={`shrink-0 ${channel === c.id ? "!border-[#a9bfd8] bg-white font-semibold" : ""}`} onClick={() => { setChannel(c.id); setAt(0); setPlaying(false); }}>{c.platform}</button>
         ))}
       </div>

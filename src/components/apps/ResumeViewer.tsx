@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { portfolio as p } from "@/config/portfolio.data";
+import { mediaUrl } from "@/store/useContent";
 
 const Block = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="mt-6">
@@ -16,7 +17,7 @@ export default function ResumeViewer() {
 
   const download = () => {
     const a = document.createElement("a");
-    a.href = pdfUrl;
+    a.href = mediaUrl(pdfUrl);
     a.download = "";
     a.click();
   };

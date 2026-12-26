@@ -19,6 +19,7 @@ export type AppId =
   | "photos"
   | "books"
   | "reader"
+  | "editor"
   | "goals"
   | "resume"
   | "contact"
@@ -77,6 +78,7 @@ const load = {
   photos: () => import("@/components/apps/PhotoViewer"),
   books: () => import("@/components/apps/BooksFolder"),
   reader: () => import("@/components/apps/BookReader"),
+  editor: () => import("@/components/apps/ContentEditor"),
   goals: () => import("@/components/apps/StickyGoals"),
   resume: () => import("@/components/apps/ResumeViewer"),
   contact: () => import("@/components/apps/ContactMail"),
@@ -125,8 +127,9 @@ export const apps: Record<AppId, AppDefinition> = {
   personality: { component: lazy(load.personality), title: "Experience Index", label: "My Personality", type: "Control Panel", hint: "Me, rated like a PC", icon: "index", size: { w: 800, h: 540 }, resizable: true },
   content: { component: lazy(load.content), title: "Windows Media Player", label: "My Content", type: "Application", hint: "Videos, reels and posts", icon: "media", size: { w: 900, h: 580 }, resizable: true },
   hobbies: { component: lazy(load.hobbies), title: "Media", label: "Media", type: "File folder", hint: "My team, events, certifications and books", icon: "pictures", size: { w: 800, h: 520 }, resizable: true },
-  photos: { component: lazy(load.photos), title: "Windows Photo Viewer", label: "Photos of Me", type: "Picture", hint: "Photos of me", icon: "pictures", size: { w: 860, h: 600 }, resizable: true },
+  photos: { component: lazy(load.photos), title: "Windows Photo Viewer", label: "Windows Photo Viewer", type: "Picture", hint: "Photos and their stories", icon: "pictures", size: { w: 900, h: 620 }, resizable: true },
   books: { component: lazy(load.books), title: "Books", label: "Books", type: "File folder", hint: "What I've read, what I'm reading, and what's next", icon: "folder", size: { w: 820, h: 560 }, resizable: true },
+  editor: { component: lazy(load.editor), title: "Site Content - Control Panel", label: "Site Content", type: "Control Panel", hint: "Edit everything on the site", icon: "personalize", size: { w: 900, h: 640 }, resizable: true },
   reader: { component: lazy(load.reader), title: "Reader", label: "Reader", type: "Application", hint: "", icon: "pdf", size: { w: 860, h: 640 }, resizable: true },
   goals: { component: lazy(load.goals), title: "What's Next - Sticky Notes", label: "What's Next", type: "Application", hint: "Where I'm headed", icon: "sticky", size: { w: 920, h: 500 }, resizable: true },
   resume: { component: lazy(load.resume), title: "Resume.pdf", label: "Resume.pdf", type: "PDF Document", hint: "The short version of me", icon: "pdf", size: { w: 780, h: 640 }, resizable: true },

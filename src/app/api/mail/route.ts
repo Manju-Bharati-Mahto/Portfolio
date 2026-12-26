@@ -1,8 +1,12 @@
 import { portfolio } from "@/config/portfolio.data";
 import { limiter, readMail } from "@/lib/mail";
+import { readContent } from "@/lib/server/store";
+
+/** The live address, so changing it in the editor takes effect at once. */
+const inbox = () => readContent().then((s) => s.content.email, () => portfolio.email);
 
 /**
- * Sends the Contact window's messages to the address in portfolio.data.ts, through Resend.
+ * Sends the Contact window's messages to the site's email address, through Resend.
  * It needs RESEND_API_KEY. Without it, GET says so and the window uses Gmail instead.
  * The address it writes to is fixed here, so it can never be used to mail anyone else.
  */
@@ -11,11 +15,12 @@ const perDay = limiter(80, 24 * 60 * 60_000);
 const answer = (status: number) => Response.json({ ok: status === 200 }, { status });
 
 export const dynamic = "force-dynamic";
-export const GET = () => Response.json({ ready: Boolean(process.env.RESEND_API_KEY && portfolio.email) });
+export const GET = async () => Response.json({ ready: Boolean(process.env.RESEND_API_KEY && (await inbox())) });
 
 export async function POST(request: Request) {
   const key = process.env.RESEND_API_KEY;
-  if (!key || !portfolio.email) return answer(503);
+  const to = await inbox();
+  if (!key || !to) return answer(503);
   // Only this site's own pages may send.
   const origin = request.headers.get("origin");
   if (!origin || !URL.canParse(origin) || new URL(origin).host !== request.headers.get("host")) return answer(403);
@@ -40,7 +45,7 @@ export async function POST(request: Request) {
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: "Portfolio <onboarding@resend.dev>",
-      to: portfolio.email,
+      to,
       reply_to: mail.from,
       subject: mail.subject,
       text: `${mail.body}\n\n--\nFrom ${mail.from}, sent from your portfolio's Contact window. Reply to this email to answer them.`,

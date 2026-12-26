@@ -6,6 +6,7 @@ import { useNow } from "@/lib/useNow";
 import { selectIsMobile, useSystemStore, type Flyout } from "@/store/useSystemStore";
 import { selectActiveId, useWindowStore } from "@/store/useWindowStore";
 import { Flag, Icon, SpeakerGlyph } from "./Icons";
+import { OwnerTrayButton } from "./OwnerMode";
 
 function Clock() {
   const now = useNow(1000);
@@ -93,6 +94,7 @@ export function Taskbar() {
             </button>
           </>
         )}
+        <OwnerTrayButton />
         <button {...tray("volume", muted ? "Sound is off" : `Volume: ${Math.round(volume * 100)}%`)}>
           <SpeakerGlyph muted={muted} volume={volume} />
         </button>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { tourSteps, tourWelcome } from "@/config/tour";
+import { TOUR_LENGTH, tourSteps, tourWelcome } from "@/config/tour";
 import { cn } from "@/lib/cn";
 import { useSystemStore } from "@/store/useSystemStore";
 import { useBrief } from "@/store/useBrief";
@@ -30,8 +30,8 @@ function Offer() {
       <div className="flex items-start gap-2.5">
         <Icon name="info" size={22} className="mt-px shrink-0" />
         <div className="min-w-0 flex-1">
-          <h2 className="font-bold text-heading">{tourWelcome.title}</h2>
-          <p className="mt-1 leading-snug text-[#333]">{tourWelcome.body}</p>
+          <h2 className="font-bold text-heading">{tourWelcome().title}</h2>
+          <p className="mt-1 leading-snug text-[#333]">{tourWelcome().body}</p>
         </div>
         <Close label="Close" onClick={end} />
       </div>
@@ -48,12 +48,12 @@ function Step({ index }: { index: number }) {
   const [folded, setFolded] = useState(false);
   const narrow = useSystemStore((s) => s.viewport.w < 900);
   const { go, end } = useTour.getState();
-  const step = tourSteps[index];
-  const last = index === tourSteps.length - 1;
+  const step = tourSteps()[index];
+  const last = index === TOUR_LENGTH - 1;
   // On the last step the Start menu opens at the bottom left; on a narrow screen the card moves up out of its way.
   const top = last && narrow;
   const where = top ? "top-2 right-2 origin-top-right" : "bottom-[50px] right-2 origin-bottom-right";
-  const count = `${index + 1} of ${tourSteps.length}`;
+  const count = `${index + 1} of ${TOUR_LENGTH}`;
 
   if (folded)
     return (
@@ -85,7 +85,7 @@ function Step({ index }: { index: number }) {
       )}
       <div className="mt-3 flex items-center gap-2">
         <ol className="mr-auto flex gap-1" aria-hidden="true">
-          {tourSteps.map((s, i) => <li key={s.id} className={cn("size-[7px] rounded-full", i === index ? "bg-[#3c7fb1]" : i < index ? "bg-[#9cc0de]" : "bg-[#d5dde6]")} />)}
+          {tourSteps().map((s, i) => <li key={s.id} className={cn("size-[7px] rounded-full", i === index ? "bg-[#3c7fb1]" : i < index ? "bg-[#9cc0de]" : "bg-[#d5dde6]")} />)}
         </ol>
         {index > 0 && <button className="btn !min-w-0" onClick={() => go(index - 1)}>Back</button>}
         <button className="btn btn-default" onClick={() => (last ? end() : go(index + 1))}>{last ? "Finish" : "Next"}</button>
@@ -106,6 +106,8 @@ export function Tour() {
   useEffect(() => {
     // Someone who followed a link to one window came for that window, so the tour waits.
     if (window.location.hash) return;
+    // Nor does it greet the owner, signed in to edit.
+    if (document.cookie.split("; ").includes("portfolio_editor=1") || window.location.search.includes("editor=")) return;
     const timer = setTimeout(() => useTour.getState().greet(), 1400);
     return () => {
       clearTimeout(timer);

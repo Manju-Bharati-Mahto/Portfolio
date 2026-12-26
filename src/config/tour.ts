@@ -13,18 +13,22 @@ export interface TourStep {
   body: string;
 }
 
-const first = portfolio.name.split(" ")[0];
-const lead = portfolio.projects.find((p) => p.demo) ?? portfolio.projects[0];
-const others = portfolio.projects.filter((p) => p.demo && p.id !== lead.id).map((p) => p.name);
+// Read when needed rather than once, since the content can change while the page is open.
+const lead = () => portfolio.projects.find((p) => p.demo) ?? portfolio.projects[0];
 const list = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 
 /** The balloon that offers the tour. */
-export const tourWelcome = {
-  title: `Welcome! I'm ${first}.`,
+export const tourWelcome = () => ({
+  title: `Welcome! I'm ${portfolio.name.split(" ")[0]}.`,
   body: `${portfolio.role}. I build software that real teams use every day. Have two minutes? I'll show you around.`,
-};
+});
 
-export const tourSteps: TourStep[] = [
+export const TOUR_LENGTH = 5;
+
+export function tourSteps(): TourStep[] {
+  const demo = lead();
+  const others = portfolio.projects.filter((p) => p.demo && p.id !== demo?.id).map((p) => p.name);
+  return [
   {
     id: "projects",
     title: "What I've built",
@@ -32,8 +36,8 @@ export const tourSteps: TourStep[] = [
   },
   {
     id: "demo",
-    title: `Try ${lead.name}, live`,
-    body: `This is ${lead.name} running right here, with invented data. Pick a demo login, sign in and look around.${others.length ? ` ${list(others)} work the same way.` : ""}`,
+    title: `Try ${demo?.name ?? "my work"}, live`,
+    body: `This is ${demo?.name ?? "my work"} running right here, with invented data. Pick a demo login, sign in and look around.${others.length ? ` ${list(others)} work the same way.` : ""}`,
   },
   {
     id: "media",
@@ -50,10 +54,11 @@ export const tourSteps: TourStep[] = [
     title: "That's me in two minutes",
     body: "My résumé and a way to reach me are just below. When you're done, Shut down is at the bottom of the Start menu.",
   },
-];
+  ];
+}
 
 /** Set once the tour has been offered, so it greets each visitor only once. */
 export const TOUR_KEY = "win7-portfolio-tour";
 
 /** The project whose live demo the tour opens. */
-export const tourDemo = lead.demo;
+export const tourDemo = () => lead()?.demo;

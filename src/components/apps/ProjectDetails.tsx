@@ -6,6 +6,7 @@ import { demoUrl } from "@/config/demos";
 import { browse, visit } from "@/lib/actions";
 import { useBrief } from "@/store/useBrief";
 import { useWindowStore } from "@/store/useWindowStore";
+import { mediaUrl } from "@/store/useContent";
 
 export default function ProjectDetails({ windowId, param }: AppProps) {
   const p = portfolio.projects.find((x) => x.id === param);
@@ -29,7 +30,7 @@ export default function ProjectDetails({ windowId, param }: AppProps) {
         </div>
         <hr className="my-3.5 border-hair" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {p.image && <img src={p.image} alt={`Screenshot of ${p.name}`} className="mb-3.5 w-full border border-[#a9b4c0]" />}
+        {p.image && <img src={mediaUrl(p.image)} alt={`Screenshot of ${p.name}`} className="mb-3.5 w-full border border-[#a9b4c0]" />}
         <dl className="grid grid-cols-[84px_1fr] gap-y-1.5">
           {rows.map(([k, v]) => <div key={k} className="contents"><dt className="text-[#555]">{k}:</dt><dd>{v}</dd></div>)}
         </dl>

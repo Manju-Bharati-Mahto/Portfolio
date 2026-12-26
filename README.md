@@ -15,29 +15,55 @@ npm run build    # production build
 
 ## Make it yours
 
-Everything personal is in `src/config/portfolio.data.ts`. Replace anything in `[brackets]`.
+Everything personal is in `content/site.json`. The easiest way to change it is on the site itself (see "Edit the site live" below), but editing the file by hand works too.
 
-- Photos and screenshots: put them in `public/` and reference them as `"/me.jpg"`.
+- Media: albums of photos, each photo with its story (what happened, what you built, what you learned), shown in a panel in the corner of Windows Photo Viewer. Folders can hold more folders and text files.
 - Music: put a Spotify or YouTube playlist link in `playlistUrl`, and it plays in Media Player's Music tab. The sticky note on the desktop is `desktopNote`.
 - First-visit tour: the words and order are in `src/config/tour.ts`. It opens My Projects, the first project with a demo (maximized), Media, `portfolio.txt` and finally the Start menu with Shut down. It greets each visitor once; Getting Started in the Start menu replays it.
 - Project briefs: each project's `brief` (what you did, highlights and tech tags) pops up above the tray whenever someone clicks or opens that project.
-- Photos of me: put them in `public/photos/` and list them in `photosOfMe`. "Me" in the Media folder opens them in Windows Photo Viewer.
-- Books: edit `public/books/books.json` on GitHub (the pencil icon on the file, or the GitHub app on your phone). Each shelf (`read`, `reading`, `queued`) is a list of books with a `title` and, optionally, `author`, `note`, `cover`, `file` and `link`. The Books folder reads this file straight from GitHub, so every visitor sees your change within about five minutes, with no rebuild. Covers and PDFs go in `public/books/` and are written as `"books/name.pdf"`. Only add a PDF you have the right to share, such as a public-domain book or your own notes.
-- Resume: save it as `public/resume.pdf` and set `resume.pdfUrl` to `"/resume.pdf"`.
+- Books: three shelves (Read, Currently reading, Queued). Each book opens with what it's about and your take on it. Only attach a PDF you have the right to share, such as a public-domain book or your own notes.
+- Resume: save it as `public/resume.pdf` and set `resume.pdfUrl` to `"/resume.pdf"`, or upload it in Site Content.
 - YouTube: set `youtubeId` on a content item and it plays inside Media Player.
 - Empty links open a Windows error dialog, never a dead page.
 
 Link straight to a window with a hash: `/#resume`, `/#projects`, `/#contact`.
 
+## Edit the site live
+
+Once it's set up, you sign in on the live site and change anything: Media albums, photos and their stories, books and your reviews, the text files, projects, your journey, skills and the rest. Each Save is one commit to `content/site.json` (and `content/media/` for photos) in this repository, and everyone sees it within about ten seconds. No rebuild or redeploy happens: `vercel.json` tells Vercel to skip builds for commits that only change `content/`.
+
+To sign in: Start menu → the arrow next to Shut down → Switch user. A pencil appears by the clock, with Save, Discard, Site Content (every other part of the site) and Sign out. Ctrl+S saves from anywhere.
+
+While developing (`npm run dev`) with none of the settings below, Switch user signs you straight in and saves go to the files on your computer, so you can try it all locally and commit the result.
+
+Setting it up for the live site (once):
+
+1. **A token that can change this repository.** On GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Repository access: "Only select repositories" → this one. Permissions: Contents → Read and write. Copy it into `GITHUB_CONTENT_TOKEN`. These tokens expire (you choose when, up to a year); when it does, saving stops with an error until you make a new one and update it on Vercel.
+2. **A sign-in app.** On GitHub: Settings → Developer settings → OAuth Apps → New OAuth App. Homepage URL: your site, e.g. `https://yourname.com`. Authorization callback URL: `https://yourname.com/api/auth/callback`. Copy the Client ID into `GITHUB_CLIENT_ID`, then generate a client secret and copy it into `GITHUB_CLIENT_SECRET`.
+3. **The rest.** `GITHUB_REPO` is `your-github-name/Portfolio`, `GITHUB_BRANCH` is `main`, `OWNER_GITHUB_LOGIN` is your GitHub username (only that account can sign in), and `SESSION_SECRET` is at least 32 random characters (`openssl rand -hex 32`).
+4. Add all seven on Vercel: Project → Settings → Environment Variables, then redeploy once.
+
+The site never stores the sign-in app's token: it checks who you are and throws it away. Your session is a signed cookie that lasts seven days. Uploads are checked for type and limited to 4 MB; photos are shrunk in your browser before they're sent.
+
 ## Deploy on Vercel
 
-Import the repository and accept the defaults. No environment variables are needed. With a custom domain, set `siteUrl` in `portfolio.data.ts` so link previews point to it.
+Import the repository and accept the defaults. Without the settings above, the site works and shows `content/site.json`, but can't be edited online.
+
+**A custom domain (for example from GoDaddy).** Buy only the domain; the site stays on Vercel, because a GoDaddy shared-hosting plan can't run the server parts this site needs (sending mail, signing in, saving). Then:
+
+1. Vercel: Project → Settings → Domains → add `yourname.com` and `www.yourname.com`. Vercel shows the DNS records it wants.
+2. GoDaddy: My Products → your domain → DNS → Manage DNS. Change the `A` record for `@` to the address Vercel shows (at the time of writing `76.76.21.21`), and set a `CNAME` for `www` to the value Vercel shows (such as `cname.vercel-dns.com`). Delete any other `A` record for `@`, including GoDaddy's parked page.
+3. Wait for Vercel to show both as valid; it adds HTTPS by itself. This usually takes minutes, sometimes a few hours.
+4. Set `siteUrl` in Site Content (Profile) to `https://yourname.com`, and use that address in the GitHub OAuth app's two URLs.
 
 ## How it is organised
 
 | Path | What it does |
 |---|---|
-| `src/config/portfolio.data.ts` | All words and links |
+| `content/site.json` | All words, links, albums and books (`content/media/` holds uploads) |
+| `src/lib/content.ts` | The shape and limits of that content; every save is cleaned with it |
+| `src/store/useContent.ts` | Live content in the browser, and the owner's unsaved edits |
+| `src/lib/server/` and `src/app/api/` | Reading and saving content (GitHub or local files), signing in |
 | `src/config/apps.registry.ts` | Each app's component, icon, title and size |
 | `src/store/useWindowStore.ts` | Open windows, focus, stacking, position |
 | `src/store/useSystemStore.ts` | Boot phase, theme, sound, screen size |
@@ -81,11 +107,11 @@ The demos copy the real apps' screens, menus, tabs and wording, but have no link
 
 The logins are in `src/config/demos.ts`, which visitors can read, so never put a real password there.
 
-To add a demo: put its starting data and rules in `src/lib/demos/`, its screens in a folder under `src/components/apps/browser/demos/`, its address and logins in `src/config/demos.ts`, and its loader in `browser/demos/index.ts`. Then set `demo` on the project in `portfolio.data.ts`.
+To add a demo: put its starting data and rules in `src/lib/demos/`, its screens in a folder under `src/components/apps/browser/demos/`, its address and logins in `src/config/demos.ts`, and its loader in `browser/demos/index.ts`. Then set `demo` on the project in `content/site.json`.
 
 ## Contact messages
 
-The Contact window writes to the `email` in `portfolio.data.ts`. With a `RESEND_API_KEY` the message goes straight to that inbox, and replying answers the visitor. Without one, Gmail opens in a new tab with the message filled in, under the account the visitor is signed in to. `.env.example` has the steps for the key. The code is in `src/app/api/mail/route.ts` and `src/lib/mail.ts`.
+The Contact window writes to the `email` in `content/site.json` (Site Content → Profile). With a `RESEND_API_KEY` the message goes straight to that inbox, and replying answers the visitor. Without one, Gmail opens in a new tab with the message filled in, under the account the visitor is signed in to. `.env.example` has the steps for the key. The code is in `src/app/api/mail/route.ts` and `src/lib/mail.ts`.
 
 ## Games
 

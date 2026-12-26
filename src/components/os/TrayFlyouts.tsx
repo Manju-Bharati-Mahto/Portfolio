@@ -10,8 +10,9 @@ import { useNow } from "@/lib/useNow";
 import { useSystemStore } from "@/store/useSystemStore";
 import { useWindowStore } from "@/store/useWindowStore";
 import { Icon, SpeakerGlyph } from "./Icons";
+import { EditorPanel } from "./OwnerMode";
 
-const Panel = ({ label, className, children }: { label: string; className: string; children: ReactNode }) => (
+export const Panel = ({ label, className, children }: { label: string; className: string; children: ReactNode }) => (
   <motion.div
     role="dialog"
     aria-label={label}
@@ -140,6 +141,7 @@ export function TrayFlyouts() {
       {flyout === "network" && <Network key="network" />}
       {flyout === "overflow" && <Overflow key="overflow" />}
       {flyout === "clock" && <Calendar key="clock" />}
+      {flyout === "editor" && <EditorPanel key="editor" />}
     </AnimatePresence>
   );
 }

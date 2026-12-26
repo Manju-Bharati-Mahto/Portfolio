@@ -21,7 +21,7 @@ interface TourStore {
 /** What each step puts on screen. */
 const show: Record<TourStepId, () => void> = {
   projects: () => useWindowStore.getState().open("projects"),
-  demo: () => (tourDemo ? browse(demoUrl(tourDemo)) : useWindowStore.getState().open("projects")),
+  demo: () => (tourDemo() ? browse(demoUrl(tourDemo()!)) : useWindowStore.getState().open("projects")),
   media: () => useWindowStore.getState().open("hobbies"),
   why: () => useWindowStore.getState().open("portfolio"),
   finish: () => useSystemStore.getState().setFlyout("start"),
@@ -55,7 +55,7 @@ export const useTour = create<TourStore>()((set, get) => ({
     get().go(0);
   },
   go: (step) => {
-    const at = tourSteps[step];
+    const at = tourSteps()[step];
     if (!at) return get().end();
     set({ step });
     useBrief.getState().hide();
