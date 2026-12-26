@@ -817,12 +817,12 @@
       },
       {
         "name": "EcoPulse",
-        "context": "Hackathon · Odoo x Parul University · GitHub: Mood-Wing",
-        "date": "Dec 2025",
+        "context": "Hackathon · Odoo x Parul University · GitHub: Eco-Pulse",
+        "date": "Jan 2026",
         "points": [
-          "Built a journaling app that reads the writer's mood while they type and reshapes the interface to match, classifying 36 emotions in real time by scoring a keyword lexicon together with typing speed (rolling-average WPM), punctuation, capitals and emoji, shipped in a one-day hackathon build with React, TypeScript and Vite.",
-          "Made each mood felt rather than labelled, by grouping the 36 emotions into 9 visual families that drive animated effects in Framer Motion (rain, cherry blossoms, falling letters, starfield), a Web Audio API binaural tone that plays to calm anger, emotion-matched affirmations and a guided 4-4-6 breathing exercise.",
-          "Kept every journal private, by storing entries in Supabase Postgres behind Supabase Auth with per-user row-level security, a sign-up trigger that creates each profile, and database CHECK constraints on entry length and emotion values."
+          "Cut the carbon and cost of running cloud workloads with team DEbuggers, by building a Kubernetes scheduler extender in Go that places each pod in the region with the best Net Benefit score (price and carbon savings minus latency penalty and data-egress cost), in a two-day hackathon.",
+          "Kept scheduling fast and safe, by caching Electricity Maps grid data in memory from a background worker with rate-limit back-off and 15-minute staleness checks, deciding within a 190 ms budget, failing open to the default scheduler when data is missing, and serving over mutual TLS.",
+          "Made the savings measurable, by exporting Prometheus metrics (CO2 avoided, cost saved, decision latency, fail-opens) to a Grafana Green Ledger dashboard with custom React panels, and a one-command demo that starts a 4-node KinD cluster simulating 3 regions from Kustomize manifests."
         ]
       },
       {
