@@ -231,16 +231,16 @@
       "id": "finclusion",
       "demo": "finclusion",
       "name": "Finclusion",
-      "tagline": "A financial inclusion web app",
-      "description": "A financial inclusion web application backed by a Supabase database and deployed on GitHub Pages. The code is open.",
+      "tagline": "A personal finance web app, a beginner project from 2024",
+      "description": "One of my beginner projects, built in 2024 while I was learning full-stack development: a financial inclusion web application backed by a Supabase database and deployed on GitHub Pages. The code is open.",
       "stack": [
         "Supabase",
         "GitHub Pages"
       ],
-      "year": "",
+      "year": "2024",
       "role": "Developer",
       "brief": {
-        "did": "I built a personal finance web app and published its code openly.",
+        "did": "I built this personal finance web app in 2024 as a beginner project, and published its code openly.",
         "highlights": [
           "Income and expense tracking, budgets, categories, bill reminders and spending charts",
           "Supabase Postgres with row-level security, sign-in and real-time updates",
@@ -561,6 +561,13 @@
       "detail": "Took part in the hackathon. Also active in the GDG Baroda and GDG Cloud Kolkata developer communities."
     },
     {
+      "date": "2024",
+      "title": "Finclusion",
+      "place": "Personal project",
+      "kind": "Project",
+      "detail": "One of my beginner projects: a personal finance web app with income and expense tracking, budgets, bill reminders and spending charts, built on Supabase and deployed to GitHub Pages. It's where I learned how a full-stack app fits together, from the database to deployment."
+    },
+    {
       "date": "",
       "title": "B.Tech in Computer Science & Engineering (AI and Machine Learning)",
       "place": "Parul University",
@@ -809,14 +816,6 @@
         ]
       },
       {
-        "name": "Finclusion",
-        "context": "Personal project · open source",
-        "date": "",
-        "points": [
-          "Built a personal finance web app with income and expense tracking, budgets, bill reminders and spending charts, on Supabase Postgres with row-level security, deployed to GitHub Pages automatically by GitHub Actions."
-        ]
-      },
-      {
         "name": "EcoPulse",
         "context": "Hackathon · Odoo x Parul University · GitHub: Mood-Wing",
         "date": "Dec 2025",
@@ -840,6 +839,14 @@
         "date": "2025",
         "points": [
           "Competed in the national design competition at IIIT Delhi."
+        ]
+      },
+      {
+        "name": "Finclusion",
+        "context": "Early personal project · open source",
+        "date": "2024",
+        "points": [
+          "Built a personal finance web app with income and expense tracking, budgets, bill reminders and spending charts, on Supabase Postgres with row-level security, deployed to GitHub Pages automatically by GitHub Actions."
         ]
       }
     ],
