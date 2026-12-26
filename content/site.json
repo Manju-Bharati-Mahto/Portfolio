@@ -614,9 +614,22 @@
           {
             "id": "1pixel-national-designathon",
             "name": "1Pixel National Designathon",
-            "blurb": "IIIT Delhi",
+            "blurb": "The national design competition at IIIT Delhi, 2025.",
             "folders": [],
-            "photos": [],
+            "photos": [
+              {
+                "id": "at-iiit-delhi",
+                "src": "/hackathons/1pixel-national-designathon/at-iiit-delhi.jpg",
+                "title": "At IIIT Delhi for the 1Pixel National Designathon",
+                "story": "At the IIIT Delhi campus for 1Pixel, a national design competition, in 2025.\n\nTaking part meant designing under a deadline alongside student designers and developers from across the country."
+              },
+              {
+                "id": "designathon-hall",
+                "src": "/hackathons/1pixel-national-designathon/designathon-hall.jpg",
+                "title": "Inside the designathon hall",
+                "story": "The main hall during the 1Pixel Designathon at IIIT Delhi, with teams at work and the event's theme on the big screen.\n\nOn my laptop in the front: The Moirai."
+              }
+            ],
             "notes": []
           },
           {
