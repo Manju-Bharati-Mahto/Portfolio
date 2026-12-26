@@ -119,7 +119,7 @@ function PhotoPanel({ photo, folder, owner, change }: { photo: MediaPhoto; folde
   return (
     <>
       <Label text="Title">
-        <input className={fieldClass} value={photo.title} maxLength={160} placeholder="e.g. Demo day at the GDG Solution Challenge" onChange={(e) => change((p) => void (p.title = e.target.value))} />
+        <input className={fieldClass} value={photo.title} maxLength={160} placeholder="e.g. Demo day at the Odoo x Parul University Hackathon" onChange={(e) => change((p) => void (p.title = e.target.value))} />
       </Label>
       <Label text="The story (what happened, what we built, what I learned)">
         <textarea className={`${fieldClass} min-h-32 resize-y leading-snug`} value={photo.story} maxLength={3000} onChange={(e) => change((p) => void (p.story = e.target.value))} />

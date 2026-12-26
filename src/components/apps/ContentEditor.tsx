@@ -25,7 +25,7 @@ const sections: { id: string; label: string; hint: string; keys: Key[] }[] = [
   { id: "journey", label: "Journey", hint: "My Journey (Windows Update). Add your latest career news here.", keys: ["journey"] },
   { id: "next", label: "What's next", hint: "The sticky notes in What's Next, and the one on the desktop.", keys: ["goals", "desktopNote"] },
   { id: "media-player", label: "Videos and music", hint: "Windows Media Player.", keys: ["contentIntro", "channels", "content", "playlistUrl"] },
-  { id: "resume", label: "Résumé", hint: "Resume.pdf.", keys: ["resume"] },
+  { id: "resume", label: "Résumé", hint: "Resume.pdf: experience (with the projects done there), other projects and education. Skills and certifications come from their own section.", keys: ["resume"] },
   { id: "recycle", label: "Recycle Bin", hint: "Just for fun.", keys: ["recycleBin"] },
 ];
 
@@ -50,6 +50,9 @@ const names: Record<string, string> = {
   playlistUrl: "Playlist link",
   recycleBin: "Items",
   demo: "Demo",
+  points: "Bullet points",
+  org: "Organisation",
+  context: "What it was",
 };
 
 const human = (key: string) => names[key] ?? key.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
@@ -70,7 +73,7 @@ function setIn(root: SiteContent, path: Path, value: unknown) {
 function titleOf(item: unknown, index: number): string {
   if (typeof item === "string") return item || `Item ${index + 1}`;
   const record = (item ?? {}) as Record<string, unknown>;
-  for (const key of ["name", "title", "label", "heading", "platform", "date"]) if (typeof record[key] === "string" && record[key]) return record[key] as string;
+  for (const key of ["name", "title", "role", "degree", "label", "heading", "platform", "date"]) if (typeof record[key] === "string" && record[key]) return record[key] as string;
   return `Item ${index + 1}`;
 }
 

@@ -388,17 +388,10 @@
     },
     {
       "date": "",
-      "title": "Launchpad SaaS Hackathon",
-      "place": "Upstox x Unstop, Mumbai",
-      "kind": "Award",
-      "detail": "Took part in the SaaS hackathon run by Upstox and Unstop in Mumbai."
-    },
-    {
-      "date": "",
-      "title": "GDG Solution Challenge and Odoo x Parul University Hackathon",
+      "title": "Odoo x Parul University Hackathon",
       "place": "Vadodara",
       "kind": "Award",
-      "detail": "Took part in both, and in the GDG Baroda and GDG Cloud Kolkata communities."
+      "detail": "Took part in the hackathon. Also active in the GDG Baroda and GDG Cloud Kolkata developer communities."
     },
     {
       "date": "",
@@ -432,22 +425,6 @@
             "id": "google-india-girl-hackathon-2025",
             "name": "Google India Girl Hackathon 2025",
             "blurb": "",
-            "folders": [],
-            "photos": [],
-            "notes": []
-          },
-          {
-            "id": "gdg-solution-challenge",
-            "name": "GDG Solution Challenge",
-            "blurb": "",
-            "folders": [],
-            "photos": [],
-            "notes": []
-          },
-          {
-            "id": "launchpad-saas-hackathon",
-            "name": "Launchpad SaaS Hackathon",
-            "blurb": "Mumbai",
             "folders": [],
             "photos": [],
             "notes": []
@@ -603,7 +580,108 @@
   ],
   "resume": {
     "pdfUrl": "/resume.pdf",
-    "summary": "Computer Science student and Forward Deployed Engineer Intern at Parul University. I build AI, web and mobile tools and help teams adopt them."
+    "summary": "Computer Science student in the 6th semester and Forward Deployed Engineer Intern at Parul University. I build AI, web and mobile platforms that university departments use every day, and lead their rollout.",
+    "experience": [
+      {
+        "role": "Forward Deployed Engineer Intern",
+        "org": "Parul University",
+        "place": "Vadodara, Gujarat",
+        "date": "Present",
+        "points": [
+          "Led the rollout of Nerve Signal across the university by coordinating with Locobuzz on 16 main social media accounts and the department pages, and mentored a journalism intern."
+        ],
+        "projects": [
+          {
+            "name": "Nerve",
+            "tagline": "Operations platform and AI assistant for the university's departments",
+            "points": [
+              "Cut manual reporting time to 20% of what it was and raised productivity by 50% for 150+ active users, by building Nerve end to end: role-based workspaces for each department with peer-rated monthly KRA reports.",
+              "Answered staff questions from the university's own documents in 1.5 to 3 seconds at 80 to 95% keyword-matching accuracy, by building a Python RAG pipeline on sentence-transformers, hosted on an in-house hybrid server with sign-in through the university's mail system."
+            ]
+          },
+          {
+            "name": "Nerve Signal",
+            "tagline": "SEO management and customer-experience (CXM) automation",
+            "points": [
+              "Helped bring the first reply on social media under 3 hours, with 200 to 250 relevant responses handled a month including admission enquiries, by developing a platform that brings 23 channels into one inbox with sentiment and intent scoring and CXM automations.",
+              "Made AI-generated insights safer to trust by developing a four-role multi-agent LLM pipeline that cross-checks every claim, with failover across five AI providers, alongside about 40 SEO tools."
+            ]
+          },
+          {
+            "name": "Curo",
+            "tagline": "Carpooling app for students and staff, on Google Play and the App Store",
+            "points": [
+              "Gave the 10,000 to 12,000 people who travel to campus every day a way to share rides, by developing ride matching on route overlap, time window and pickup distance, with live GPS trip tracking, in Flutter and Firebase.",
+              "Kept the app usable on a weak campus signal by caching OpenStreetMap tiles on the phone with flutter_map, and limited sign-in to the university's Google domain."
+            ]
+          },
+          {
+            "name": "Parul University Goa campus website",
+            "tagline": "The campus's official website",
+            "points": [
+              "Shipped the official frontend in a two-week sprint, scoring 100 for SEO and 93 for accessibility in mobile Lighthouse, by building it in Next.js App Router, TypeScript and Tailwind CSS with a Vercel preview deployment for every change."
+            ]
+          },
+          {
+            "name": "Parul Institute of Design website",
+            "tagline": "30-page institute website",
+            "points": [
+              "Made the institute's 30-page website installable in one step, by building it as a single custom WordPress plugin with content editable through Secure Custom Fields, and wrote up its architecture and installation guide."
+            ]
+          }
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "ThriveX",
+        "context": "Startup · Technical Developer",
+        "date": "",
+        "points": [
+          "Turned startups' raw documents into structured profiles investors can read, by building pipelines that take files in through Azure Blob Storage and use Azure OpenAI to pull out their traction numbers."
+        ]
+      },
+      {
+        "name": "Finclusion",
+        "context": "Personal project · open source",
+        "date": "",
+        "points": [
+          "Built a personal finance web app with income and expense tracking, budgets, bill reminders and spending charts, on Supabase Postgres with row-level security, deployed to GitHub Pages automatically by GitHub Actions."
+        ]
+      },
+      {
+        "name": "Google India Girl Hackathon",
+        "context": "Hackathon · Software engineering track",
+        "date": "2025",
+        "points": [
+          "Took part in the software engineering track of the 2025 edition."
+        ]
+      },
+      {
+        "name": "1Pixel National Designathon",
+        "context": "Hackathon · IIIT Delhi",
+        "date": "2025",
+        "points": [
+          "Competed in the national design competition at IIIT Delhi."
+        ]
+      },
+      {
+        "name": "Odoo x Parul University Hackathon",
+        "context": "Hackathon · Vadodara",
+        "date": "",
+        "points": [
+          "Took part in the hackathon."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.Tech in Computer Science & Engineering",
+        "school": "Parul University, Vadodara",
+        "date": "6th semester",
+        "detail": "Coursework: Data Structures, Operating Systems, Design & Analysis of Algorithms, Artificial Intelligence, Probability, Statistics & Numerical Methods, and Enterprise Programming with Java."
+      }
+    ]
   },
   "recycleBin": [
     {

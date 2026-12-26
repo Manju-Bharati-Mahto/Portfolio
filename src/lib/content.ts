@@ -152,6 +152,16 @@ export interface Book {
   link?: string;
 }
 
+/** The résumé: work first (with the projects done there), then other projects, then education. */
+export interface Resume {
+  pdfUrl: string;
+  summary: string;
+  experience: { role: string; org: string; place: string; date: string; points: string[]; projects: { name: string; tagline: string; points: string[] }[] }[];
+  /** Startups, hackathons and personal projects */
+  projects: { name: string; context: string; date: string; points: string[] }[];
+  education: { degree: string; school: string; date: string; detail: string }[];
+}
+
 export interface SiteContent {
   name: string;
   role: string;
@@ -176,7 +186,7 @@ export interface SiteContent {
   playlistUrl: string;
   desktopNote: { title: string; lines: string[] };
   goals: GoalNote[];
-  resume: { pdfUrl: string; summary: string };
+  resume: Resume;
   recycleBin: { id: string; name: string; note: string }[];
 }
 
@@ -199,6 +209,9 @@ const id = (opt = false): Field => ({ t: "id", opt });
 const url = (opt = false, hint?: string): Field => ({ t: "url", opt, hint });
 const list = (of: Field, max = 100, hint?: string): Field => ({ t: "list", of, max, hint });
 const obj = (fields: Record<string, Field>, opt = false): Field => ({ t: "obj", fields, opt });
+
+/** How each résumé bullet is written */
+const XYZ = "Write each as: achieved X, by doing Y, in Z time.";
 
 const photo = obj({ id: id(), src: { t: "media", accept: "image" }, title: str(160), story: text(3000) });
 const note = obj({ id: id(), name: str(80), body: text(20000) });
@@ -270,7 +283,23 @@ export const schema = obj({
   playlistUrl: url(false, "A YouTube or Spotify playlist for the Music tab"),
   desktopNote: obj({ title: str(80), lines: list(str(200), 12) }),
   goals: list(obj({ heading: str(80), color: { t: "enum", of: noteColors }, lines: list(str(300), 20) }), 12),
-  resume: obj({ pdfUrl: { t: "media", accept: "pdf" }, summary: text(600) }),
+  resume: obj({
+    pdfUrl: { t: "media", accept: "pdf" },
+    summary: text(600),
+    experience: list(
+      obj({
+        role: str(120),
+        org: str(120),
+        place: str(120),
+        date: str(60),
+        points: list(text(400), 8, XYZ),
+        projects: list(obj({ name: str(80), tagline: str(200), points: list(text(400), 6, XYZ) }), 12),
+      }),
+      12,
+    ),
+    projects: list(obj({ name: str(80), context: str(160), date: str(60), points: list(text(400), 6, XYZ) }), 20),
+    education: list(obj({ degree: str(160), school: str(160), date: str(60), detail: text(600) }), 6),
+  }),
   recycleBin: list(obj({ id: id(), name: str(120), note: str(200) }), 30),
 });
 

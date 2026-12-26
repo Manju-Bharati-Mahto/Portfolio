@@ -11,6 +11,20 @@ const Block = ({ title, children }: { title: string; children: ReactNode }) => (
   </section>
 );
 
+const Heading = ({ left, right }: { left: ReactNode; right?: string }) => (
+  <p className="flex justify-between gap-4 break-inside-avoid">
+    <span>{left}</span>
+    {right && <span className="shrink-0 text-[#555]">{right}</span>}
+  </p>
+);
+
+const Points = ({ points }: { points: string[] }) =>
+  points.length ? (
+    <ul className="mt-0.5 list-disc space-y-0.5 pl-5 marker:text-[#1c4d7c]">
+      {points.map((t, i) => <li key={i} className="break-inside-avoid">{t}</li>)}
+    </ul>
+  ) : null;
+
 export default function ResumeViewer() {
   const [zoom, setZoom] = useState(100);
   const { pdfUrl } = p.resume;
@@ -38,17 +52,40 @@ export default function ResumeViewer() {
           <p className="text-[15px] text-[#444]">{p.role}</p>
           <p className="mt-1 text-[#555]">{[p.location, p.email, ...p.socials.slice(0, 2).map((s) => `${s.label}: ${s.handle}`)].filter(Boolean).join("  |  ")}</p>
           <p className="mt-4">{p.resume.summary}</p>
-          <Block title="Experience and education">
-            {p.journey.map((m, i) => (
-              <div key={i} className="mb-3">
-                <p className="flex justify-between gap-4"><span><strong className="font-semibold">{m.title}</strong>, {m.place}</span><span className="shrink-0 text-[#555]">{m.date}</span></p>
-                <p>{m.detail}</p>
+          <Block title="Experience">
+            {p.resume.experience.map((job, i) => (
+              <div key={i} className="mb-4">
+                <Heading left={<><strong className="font-semibold">{job.role}</strong>{job.org && `, ${job.org}`}{job.place && <span className="text-[#555]">, {job.place}</span>}</>} right={job.date} />
+                <Points points={job.points} />
+                {job.projects.map((x, j) => (
+                  <div key={j} className="mt-2 break-inside-avoid">
+                    <p><strong className="font-semibold text-[#1c4d7c]">{x.name}</strong>{x.tagline && <span className="text-[#555]">: {x.tagline}</span>}</p>
+                    <Points points={x.points} />
+                  </div>
+                ))}
               </div>
             ))}
           </Block>
-          <Block title="Projects">
-            {p.projects.map((x) => <p key={x.id} className="mb-2"><strong className="font-semibold">{x.name}</strong>. {x.tagline}. <span className="text-[#555]">({x.stack.join(", ")})</span></p>)}
-          </Block>
+          {p.resume.projects.length > 0 && (
+            <Block title="Projects">
+              {p.resume.projects.map((x, i) => (
+                <div key={i} className="mb-2.5 break-inside-avoid">
+                  <Heading left={<><strong className="font-semibold">{x.name}</strong>{x.context && <span className="text-[#555]">, {x.context}</span>}</>} right={x.date} />
+                  <Points points={x.points} />
+                </div>
+              ))}
+            </Block>
+          )}
+          {p.resume.education.length > 0 && (
+            <Block title="Education">
+              {p.resume.education.map((e, i) => (
+                <div key={i} className="mb-2 break-inside-avoid">
+                  <Heading left={<><strong className="font-semibold">{e.degree}</strong>{e.school && `, ${e.school}`}</>} right={e.date} />
+                  {e.detail && <p>{e.detail}</p>}
+                </div>
+              ))}
+            </Block>
+          )}
           <Block title="Skills">
             {p.skills.map((g) => <p key={g.label}><strong className="font-semibold">{g.label}:</strong> {g.items.join(", ")}</p>)}
           </Block>

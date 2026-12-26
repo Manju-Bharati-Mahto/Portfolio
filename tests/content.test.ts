@@ -18,7 +18,7 @@ test("content/site.json is already clean, so saving it unchanged changes nothing
 test("the Media library starts with the folders the site promises", () => {
   const c = cleanContent(site);
   assert.deepEqual(c.media.folders.map((f) => f.id), ["hackathons", "communities", "me", "university-team", "certifications"]);
-  assert.ok(folderAt(c.media, ["hackathons"])!.folders.length >= 5);
+  assert.ok(folderAt(c.media, ["hackathons"])!.folders.length >= 3);
   assert.equal(folderAt(c.media, ["nowhere"]), undefined);
   // Every certification has a card saying what it taught.
   assert.equal(folderAt(c.media, ["certifications"])!.photos.length, c.certifications.length);
@@ -106,4 +106,13 @@ test("a sign-in cookie only works unchanged, with the right key, before it expir
 
 test("the tour has as many steps as it says", () => {
   assert.equal(tourSteps().length, TOUR_LENGTH);
+});
+
+test("the résumé puts Parul University work first, then other projects, and the removed hackathons are gone", () => {
+  const c = cleanContent(site);
+  assert.equal(c.resume.experience[0].org, "Parul University");
+  assert.ok(["Nerve", "Nerve Signal", "Curo"].every((n) => c.resume.experience[0].projects.some((p) => p.name === n)));
+  assert.ok(c.resume.projects.some((p) => p.context.startsWith("Hackathon")));
+  assert.ok(c.resume.education.length > 0);
+  assert.doesNotMatch(JSON.stringify(c), /Launchpad|Solution Challenge|Upstox|Unstop/);
 });
