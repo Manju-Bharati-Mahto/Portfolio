@@ -14,6 +14,8 @@ export interface FileItem {
   meta?: string;
   thumb: (size: number) => ReactNode;
   onOpen: () => void;
+  /** Runs when the item is selected, before any open. */
+  onPick?: () => void;
 }
 
 interface Props {
@@ -82,6 +84,7 @@ export function ExplorerLayout({ app, crumbs, items, startView = "content", open
                   className={`item w-full ${view === "icons" ? "flex h-full flex-col items-center gap-2 p-2 text-center" : "flex items-center gap-3 p-2 text-left"}`}
                   onClick={(e) => {
                     setPicked(item.id);
+                    item.onPick?.();
                     if (mobile || e.detail === 0) item.onOpen();
                   }}
                   onDoubleClick={() => !mobile && item.onOpen()}

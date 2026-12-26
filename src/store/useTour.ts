@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { demoUrl } from "@/config/demos";
 import { TOUR_KEY, tourDemo, tourSteps, type TourStepId } from "@/config/tour";
 import { browse } from "@/lib/actions";
+import { useBrief } from "./useBrief";
 import { useSystemStore } from "./useSystemStore";
 import { useWindowStore } from "./useWindowStore";
 
@@ -57,6 +58,7 @@ export const useTour = create<TourStore>()((set, get) => ({
     const at = tourSteps[step];
     if (!at) return get().end();
     set({ step });
+    useBrief.getState().hide();
     show[at.id]();
   },
   end: () => {

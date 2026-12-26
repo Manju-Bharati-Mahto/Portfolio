@@ -1,12 +1,18 @@
+import { useEffect } from "react";
 import { portfolio } from "@/config/portfolio.data";
 import { Icon } from "@/components/os/Icons";
 import type { AppProps } from "@/config/apps.registry";
 import { demoUrl } from "@/config/demos";
 import { browse, visit } from "@/lib/actions";
+import { useBrief } from "@/store/useBrief";
 import { useWindowStore } from "@/store/useWindowStore";
 
 export default function ProjectDetails({ windowId, param }: AppProps) {
   const p = portfolio.projects.find((x) => x.id === param);
+  // However the window was opened (folder, Start menu search, a link), the brief comes with it.
+  useEffect(() => {
+    if (param) useBrief.getState().show(param);
+  }, [param]);
   if (!p) return <p className="p-6">This project was moved or deleted.</p>;
   const rows = [["Year", p.year], ["My role", p.role], ["Built with", p.stack.join(", ")]].filter(([, v]) => v);
   const links = [p.demo ? { label: "Try the demo", url: demoUrl(p.demo) } : { label: "Open live site", url: p.liveUrl }, ...(p.links ?? []), { label: "View code", url: p.codeUrl }].filter((l) => l.url);

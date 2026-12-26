@@ -10,13 +10,15 @@ import { photoWallpapers } from "@/config/themes";
 import { browse } from "@/lib/actions";
 import { another } from "@/lib/another";
 import { pretty } from "@/lib/browser";
+import { useBrief } from "@/store/useBrief";
 import { useWindowStore } from "@/store/useWindowStore";
 import { SearchBox, Wordmark } from "./SearchBox";
 
-/** Opens the project's demo or site in this browser, or its details if it has neither. */
+/** Opens the project's demo or site in this browser, or its details if it has neither, with its brief. */
 export function openProject(id: string) {
   const p = portfolio.projects.find((x) => x.id === id);
   if (!p) return;
+  useBrief.getState().show(p.id);
   const url = p.demo ? demoUrl(p.demo) : p.liveUrl;
   if (url) browse(url);
   else useWindowStore.getState().open("project", { param: p.id, title: p.name });

@@ -35,6 +35,17 @@ export interface Project {
   demo?: DemoId;
   /** Optional screenshot in /public */
   image?: string;
+  /** The short version, shown in a notification whenever the project is clicked or opened. */
+  brief: ProjectBrief;
+}
+
+export interface ProjectBrief {
+  /** One sentence: what I did on it */
+  did: string;
+  /** Two to four results or features worth knowing */
+  highlights: string[];
+  /** The technical vocabulary, shown as tags */
+  tech: string[];
 }
 
 export interface Credential {
@@ -153,6 +164,15 @@ And if you ask me what I’d call myself, I’d say “Thethar.” With pride.`,
       stack: ["Python", "RAG", "sentence-transformers", "SMTP sign-in"],
       year: "",
       role: "Built the platform and the assistant, and led the rollout",
+      brief: {
+        did: "I built the platform and its AI assistant end to end, and led the rollout across departments.",
+        highlights: [
+          "Role-based workspaces for branding, design, media, content and outreach, with peer-rated monthly KRA reports",
+          "An AI assistant over the university's own documents: a Python RAG pipeline that answers in 1.5 to 3 seconds",
+          "150+ active users; manual reporting time cut to 20% and productivity up 50%",
+        ],
+        tech: ["React", "TypeScript", "Vite", "Node.js", "Express", "PostgreSQL", "RBAC", "OTP sign-in over SMTP", "Python", "RAG", "sentence-transformers", "LLM tool calling", "MCP + OAuth", "Docker Compose", "Nginx", "Playwright", "Vitest"],
+      },
       liveUrl: "https://nerve.paruluniversity.ac.in",
       codeUrl: "",
     },
@@ -166,6 +186,16 @@ And if you ask me what I’d call myself, I’d say “Thethar.” With pride.`,
       stack: ["SEO", "CXM automation", "Multi-LLM verification", "Sentiment tracking"],
       year: "",
       role: "Developer",
+      brief: {
+        did: "I'm a developer on a two-in-one platform: an SEO suite and a customer-experience (CXM) workspace sharing one codebase and database.",
+        highlights: [
+          "About 40 SEO tools: keyword research, backlinks, site audits with a live crawler, rank tracking and visibility in AI answer engines",
+          "One inbox for 23 channels, with sentiment and intent scoring and CXM automations",
+          "A four-role multi-agent LLM pipeline that cross-checks every claim, with failover across five AI providers",
+          "First social reply now under 3 hours; 200 to 250 relevant responses handled a month",
+        ],
+        tech: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Multi-agent LLMs", "Claude, GPT and Gemini APIs", "Sarvam AI", "Web crawling", "Sentiment analysis", "IMAP mail ingest", "Zod", "Playwright", "Docker", "Caddy", "Google Compute Engine"],
+      },
       liveUrl: "",
       codeUrl: "",
     },
@@ -179,6 +209,16 @@ And if you ask me what I’d call myself, I’d say “Thethar.” With pride.`,
       stack: ["Flutter", "flutter_map", "Google Cloud Firestore", "Firebase"],
       year: "",
       role: "Developer",
+      brief: {
+        did: "I'm a developer on the university's carpooling app, which is on Google Play and the App Store.",
+        highlights: [
+          "Ride matching by route overlap, time window and pickup distance, suggesting a common pickup point when a rider is just off route",
+          "Live trip tracking from the driver's GPS, on cached OpenStreetMap tiles that stay light on a weak campus signal",
+          "Push notifications sent by a Firestore-triggered Cloud Function, and sign-in restricted to the university's Google domain",
+          "Built for the 10,000 to 12,000 people who travel to campus every day",
+        ],
+        tech: ["Flutter", "Dart", "Riverpod", "go_router", "Firebase Auth", "Cloud Firestore", "Cloud Functions", "Firebase Cloud Messaging", "flutter_map", "OpenStreetMap", "OSRM routing", "Offline-first", "Android", "iOS"],
+      },
       liveUrl: "",
       codeUrl: "",
       links: [{ label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.parul.commute.pu_commute" }],
@@ -191,6 +231,14 @@ And if you ask me what I’d call myself, I’d say “Thethar.” With pride.`,
       stack: ["Next.js App Router", "TypeScript", "Tailwind CSS", "Vercel"],
       year: "",
       role: "Frontend developer",
+      brief: {
+        did: "I built the frontend of the Goa campus's official website.",
+        highlights: [
+          "Shipped in a two-week sprint, with an automatic preview deployment for every change",
+          "Lighthouse on mobile: 100 for SEO and 93 for accessibility",
+        ],
+        tech: ["Next.js App Router", "TypeScript", "Tailwind CSS", "Vercel", "Preview deployments", "Technical SEO", "Web accessibility", "Lighthouse"],
+      },
       liveUrl: "https://goa.paruluniversity.ac.in",
       codeUrl: "",
     },
@@ -202,6 +250,14 @@ And if you ask me what I’d call myself, I’d say “Thethar.” With pride.`,
       stack: ["Azure Blob Storage", "Azure OpenAI"],
       year: "",
       role: "Technical Developer",
+      brief: {
+        did: "I built the document pipelines that turn a startup's files into a profile investors can read.",
+        highlights: [
+          "Startups' files come in through Azure Blob Storage",
+          "Azure OpenAI pulls out the traction numbers and arranges them into a structured investor profile",
+        ],
+        tech: ["Azure Blob Storage", "Azure OpenAI", "LLM data extraction", "Document pipelines", "Structured data"],
+      },
       liveUrl: "https://thrivex.live",
       codeUrl: "",
     },
@@ -214,6 +270,15 @@ And if you ask me what I’d call myself, I’d say “Thethar.” With pride.`,
       stack: ["Supabase", "GitHub Pages"],
       year: "",
       role: "Developer",
+      brief: {
+        did: "I built a personal finance web app and published its code openly.",
+        highlights: [
+          "Income and expense tracking, budgets, categories, bill reminders and spending charts",
+          "Supabase Postgres with row-level security, sign-in and real-time updates",
+          "Deployed to GitHub Pages by a GitHub Actions workflow",
+        ],
+        tech: ["React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Row Level Security", "Recharts", "Chart.js", "Framer Motion", "GitHub Actions", "GitHub Pages"],
+      },
       liveUrl: "https://manju-bharati-mahto.github.io/FINCLUSION/",
       codeUrl: "https://github.com/Manju-Bharati-Mahto/FINCLUSION",
     },
@@ -225,6 +290,15 @@ And if you ask me what I’d call myself, I’d say “Thethar.” With pride.`,
       stack: ["WordPress", "Secure Custom Fields"],
       year: "",
       role: "Developer",
+      brief: {
+        did: "I built the institute's whole 30-page website as one custom WordPress plugin.",
+        highlights: [
+          "All 30 pages install in a single step, as one plugin",
+          "Content stays editable through Secure Custom Fields",
+          "Delivered with the site architecture and installation guide written up",
+        ],
+        tech: ["WordPress", "PHP", "Custom plugin development", "Secure Custom Fields", "Site architecture"],
+      },
       liveUrl: "",
       codeUrl: "",
     },

@@ -5,9 +5,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { tourSteps, tourWelcome } from "@/config/tour";
 import { cn } from "@/lib/cn";
 import { useSystemStore } from "@/store/useSystemStore";
+import { useBrief } from "@/store/useBrief";
 import { useTour } from "@/store/useTour";
 import { useWindowStore } from "@/store/useWindowStore";
 import { Icon } from "./Icons";
+import { ProjectBrief } from "./ProjectBrief";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 const enter = { initial: { opacity: 0, y: 8, scale: 0.97 }, animate: { opacity: 1, y: 0, scale: 1 }, exit: { opacity: 0, y: 4, transition: { duration: 0.12 } }, transition: { duration: 0.22, ease } };
@@ -93,12 +95,13 @@ function Step({ index }: { index: number }) {
 }
 
 /**
- * Getting Started: offered once, on a visitor's first arrival at the desktop.
- * It can be taken again from the Start menu.
+ * The notifications above the tray. Getting Started is offered once, on a visitor's
+ * first arrival at the desktop, and can be taken again from the Start menu.
  */
 export function Tour() {
   const offered = useTour((s) => s.offered);
   const step = useTour((s) => s.step);
+  const brief = useBrief((s) => s.project);
 
   useEffect(() => {
     // Someone who followed a link to one window came for that window, so the tour waits.
@@ -108,13 +111,14 @@ export function Tour() {
       clearTimeout(timer);
       // Shutting down leaves the desktop; the tour does not survive that.
       useTour.setState({ offered: false, step: null });
+      useBrief.getState().hide();
     };
   }, []);
 
   return (
+    // One notification at a time: a project's brief takes the place of the tour, which comes back when it closes.
     <AnimatePresence>
-      {offered && <Offer key="offer" />}
-      {step !== null && <Step key={`step-${step}`} index={step} />}
+      {brief ? <ProjectBrief key={`brief-${brief}`} id={brief} /> : offered ? <Offer key="offer" /> : step !== null && <Step key={`step-${step}`} index={step} />}
     </AnimatePresence>
   );
 }
