@@ -19,9 +19,10 @@ export default function HobbiesPictures() {
         name: h.name,
         type: h.blurb,
         line: h.blurb,
-        thumb: (size) => <Picture src={h.image} size={size} fallback="pictures" />,
+        thumb: (size) => <Picture src={h.image ?? (h.id === "me" ? portfolio.photosOfMe[0]?.src : undefined)} size={size} fallback="pictures" />,
         onOpen: () => {
-          if (h.id === "media-about") return useWindowStore.getState().open("about");
+          if (h.id === "me") return useWindowStore.getState().open("photos", { title: "Me - Windows Photo Viewer" });
+          if (h.id === "books") return useWindowStore.getState().open("books");
           const message = h.id === "certifications"
             ? portfolio.certifications.map(c => `${c.title} — ${c.detail}`).join("\n\n")
             : h.blurb;

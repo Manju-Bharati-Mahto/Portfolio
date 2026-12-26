@@ -21,6 +21,8 @@ Everything personal is in `src/config/portfolio.data.ts`. Replace anything in `[
 - Music: put a Spotify or YouTube playlist link in `playlistUrl`, and it plays in Media Player's Music tab. The sticky note on the desktop is `desktopNote`.
 - First-visit tour: the words and order are in `src/config/tour.ts`. It opens My Projects, the first project with a demo (maximized), Media, `portfolio.txt` and finally the Start menu with Shut down. It greets each visitor once; Getting Started in the Start menu replays it.
 - Project briefs: each project's `brief` (what you did, highlights and tech tags) pops up above the tray whenever someone clicks or opens that project.
+- Photos of me: put them in `public/photos/` and list them in `photosOfMe`. "Me" in the Media folder opens them in Windows Photo Viewer.
+- Books: edit `public/books/books.json` on GitHub (the pencil icon on the file, or the GitHub app on your phone). Each shelf (`read`, `reading`, `queued`) is a list of books with a `title` and, optionally, `author`, `note`, `cover`, `file` and `link`. The Books folder reads this file straight from GitHub, so every visitor sees your change within about five minutes, with no rebuild. Covers and PDFs go in `public/books/` and are written as `"books/name.pdf"`. Only add a PDF you have the right to share, such as a public-domain book or your own notes.
 - Resume: save it as `public/resume.pdf` and set `resume.pdfUrl` to `"/resume.pdf"`.
 - YouTube: set `youtubeId` on a content item and it plays inside Media Player.
 - Empty links open a Windows error dialog, never a dead page.

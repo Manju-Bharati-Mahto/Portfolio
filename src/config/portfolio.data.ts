@@ -82,6 +82,13 @@ export interface Hobby {
   image?: string;
 }
 
+export interface Photo {
+  /** A file in /public, e.g. "/photos/me-1.jpg" */
+  src: string;
+  /** Shown under the photo, and read out to screen readers */
+  caption: string;
+}
+
 export interface Channel {
   id: string;
   platform: string;
@@ -340,13 +347,24 @@ And if you ask me what I’d call myself, I’d say “Thethar.” With pride.`,
   ] as Credential[],
 
   /* ── Media (Pictures library) ──────────────────────────────────────── */
+  /** Photos of me, opened from "Me" in the Media folder. Put the files in public/photos/. */
+  photosOfMe: [
+    // { src: "/photos/me-1.jpg", caption: "At the Google India Girl Hackathon, 2025" },
+  ] as Photo[],
+
+  /**
+   * The Books folder's live list: public/books/books.json read straight from GitHub, so an
+   * edit there reaches every visitor within about five minutes. Empty uses the site's own copy.
+   */
+  booksSource: "https://raw.githubusercontent.com/Manju-Bharati-Mahto/Portfolio/main/public/",
+
   hobbies: [
     { id: "hackathons", name: "Hackathons", blurb: "Google India Girl Hackathon 2025, GDG Solution Challenge, Launchpad SaaS Hackathon in Mumbai, 1Pixel National Designathon at IIIT Delhi, and Odoo x Parul University." },
     { id: "communities", name: "Developer Communities", blurb: "GDG Baroda and GDG Cloud Kolkata." },
-    { id: "media-about", name: "About Me", blurb: "My story, from Jharkhand and Kolkata to studying computer science." },
+    { id: "me", name: "Me", blurb: "Photos of me." },
     { id: "university-team", name: "Parul University Team", blurb: "As a Forward Deployed Engineer Intern at Parul University, I work with the team on tools for students and staff, including Nerve and Curo." },
     { id: "certifications", name: "Certifications", blurb: "My certifications and Google Cloud badges." },
-    { id: "books", name: "Books", blurb: "Three of my favorites are A Thousand Splendid Suns by Khaled Hosseini, The Silent Patient by Alex Michaelides, and Verity by Colleen Hoover." },
+    { id: "books", name: "Books", blurb: "What I've read, what I'm reading and what's next." },
   ] as Hobby[],
 
   /* ── My Content (Media Player) ───────────────────────────────────────── */

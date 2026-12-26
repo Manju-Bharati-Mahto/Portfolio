@@ -16,6 +16,8 @@ export interface FileItem {
   onOpen: () => void;
   /** Runs when the item is selected, before any open. */
   onPick?: () => void;
+  /** Which of the folder's groups it sits in */
+  group?: string;
 }
 
 interface Props {
@@ -26,12 +28,14 @@ interface Props {
   openLabel: string;
   empty: string;
   actions?: { label: string; run: () => void; disabled?: boolean }[];
+  /** Shows the items in these groups, in this order, each under its own header */
+  groups?: { id: string; label: string; empty: string }[];
 }
 
-const PLACES: AppId[] = ["projects", "content", "hobbies", "journey", "resume", "games", "recycle"];
+const PLACES: AppId[] = ["projects", "content", "hobbies", "books", "journey", "resume", "games", "recycle"];
 
 /** Windows Explorer: shared by Projects, Hobbies, Games and the Recycle Bin. */
-export function ExplorerLayout({ app, crumbs, items, startView = "content", openLabel, empty, actions = [] }: Props) {
+export function ExplorerLayout({ app, crumbs, items, startView = "content", openLabel, empty, actions = [], groups }: Props) {
   const [query, setQuery] = useState("");
   const [view, setView] = useState(startView);
   const [picked, setPicked] = useState<string | null>(null);
@@ -75,35 +79,48 @@ export function ExplorerLayout({ app, crumbs, items, startView = "content", open
           </div>
         )}
         <div className="scroll min-w-0 flex-1 p-2" onPointerDown={(e) => e.target === e.currentTarget && setPicked(null)}>
-          <ul className={view === "icons" ? "grid grid-cols-[repeat(auto-fill,minmax(124px,1fr))] gap-2" : "divide-y divide-[#eef1f5]"}>
-            {shown.map((item) => (
-              <li key={item.id}>
-                <button
-                  data-item={item.id}
-                  data-selected={item.id === picked}
-                  className={`item w-full ${view === "icons" ? "flex h-full flex-col items-center gap-2 p-2 text-center" : "flex items-center gap-3 p-2 text-left"}`}
-                  onClick={(e) => {
-                    setPicked(item.id);
-                    item.onPick?.();
-                    if (mobile || e.detail === 0) item.onOpen();
-                  }}
-                  onDoubleClick={() => !mobile && item.onOpen()}
-                >
-                  <span className="shrink-0">{item.thumb(view === "icons" ? 96 : 48)}</span>
-                  <span className="min-w-0 flex-1">
-                    <span className={`block ${view === "icons" ? "break-words" : "truncate text-[13px] max-md:text-[15px]"}`}>{item.name}</span>
-                    {view === "content" && (
-                      <>
-                        <span className="line-clamp-2 block text-[#555]">{item.line}</span>
-                        {item.meta && <span className="block truncate text-[#1f6b34]">{item.meta}</span>}
-                      </>
-                    )}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          {!shown.length && <p className="pt-10 text-center text-[#555]">{q ? "No items match your search." : empty}</p>}
+          {(groups ?? [{ id: "", label: "", empty: "" }]).map((g) => {
+            const list = groups ? shown.filter((i) => i.group === g.id) : shown;
+            return (
+              <section key={g.id} aria-label={g.label || undefined} className={groups ? "mb-3" : ""}>
+                {groups && (
+                  <h3 className="mb-1 flex items-center gap-2 px-1 pt-1 text-[13px] text-heading after:h-px after:flex-1 after:bg-[#c9d8ea]">
+                    {g.label} <span className="text-[#6d7f95]">({list.length})</span>
+                  </h3>
+                )}
+                {groups && !list.length && !q && <p className="px-2 pb-1 text-[#6d7f95]">{g.empty}</p>}
+                <ul className={view === "icons" ? "grid grid-cols-[repeat(auto-fill,minmax(124px,1fr))] gap-2" : "divide-y divide-[#eef1f5]"}>
+                  {list.map((item) => (
+                    <li key={item.id}>
+                      <button
+                        data-item={item.id}
+                        data-selected={item.id === picked}
+                        className={`item w-full ${view === "icons" ? "flex h-full flex-col items-center gap-2 p-2 text-center" : "flex items-center gap-3 p-2 text-left"}`}
+                        onClick={(e) => {
+                          setPicked(item.id);
+                          item.onPick?.();
+                          if (mobile || e.detail === 0) item.onOpen();
+                        }}
+                        onDoubleClick={() => !mobile && item.onOpen()}
+                      >
+                        <span className="shrink-0">{item.thumb(view === "icons" ? 96 : 48)}</span>
+                        <span className="min-w-0 flex-1">
+                          <span className={`block ${view === "icons" ? "break-words" : "truncate text-[13px] max-md:text-[15px]"}`}>{item.name}</span>
+                          {view === "content" && (
+                            <>
+                              <span className="line-clamp-2 block text-[#555]">{item.line}</span>
+                              {item.meta && <span className="block truncate text-[#1f6b34]">{item.meta}</span>}
+                            </>
+                          )}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+          {!shown.length && (q || !groups) && <p className="pt-10 text-center text-[#555]">{q ? "No items match your search." : empty}</p>}
         </div>
       </div>
 

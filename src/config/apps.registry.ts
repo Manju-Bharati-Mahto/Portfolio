@@ -16,6 +16,9 @@ export type AppId =
   | "personality"
   | "content"
   | "hobbies"
+  | "photos"
+  | "books"
+  | "reader"
   | "goals"
   | "resume"
   | "contact"
@@ -71,6 +74,9 @@ const load = {
   personality: () => import("@/components/apps/ExperienceIndex"),
   content: () => import("@/components/apps/MediaPlayer"),
   hobbies: () => import("@/components/apps/HobbiesPictures"),
+  photos: () => import("@/components/apps/PhotoViewer"),
+  books: () => import("@/components/apps/BooksFolder"),
+  reader: () => import("@/components/apps/BookReader"),
   goals: () => import("@/components/apps/StickyGoals"),
   resume: () => import("@/components/apps/ResumeViewer"),
   contact: () => import("@/components/apps/ContactMail"),
@@ -119,6 +125,9 @@ export const apps: Record<AppId, AppDefinition> = {
   personality: { component: lazy(load.personality), title: "Experience Index", label: "My Personality", type: "Control Panel", hint: "Me, rated like a PC", icon: "index", size: { w: 800, h: 540 }, resizable: true },
   content: { component: lazy(load.content), title: "Windows Media Player", label: "My Content", type: "Application", hint: "Videos, reels and posts", icon: "media", size: { w: 900, h: 580 }, resizable: true },
   hobbies: { component: lazy(load.hobbies), title: "Media", label: "Media", type: "File folder", hint: "My team, events, certifications and books", icon: "pictures", size: { w: 800, h: 520 }, resizable: true },
+  photos: { component: lazy(load.photos), title: "Windows Photo Viewer", label: "Photos of Me", type: "Picture", hint: "Photos of me", icon: "pictures", size: { w: 860, h: 600 }, resizable: true },
+  books: { component: lazy(load.books), title: "Books", label: "Books", type: "File folder", hint: "What I've read, what I'm reading, and what's next", icon: "folder", size: { w: 820, h: 560 }, resizable: true },
+  reader: { component: lazy(load.reader), title: "Reader", label: "Reader", type: "Application", hint: "", icon: "pdf", size: { w: 860, h: 640 }, resizable: true },
   goals: { component: lazy(load.goals), title: "What's Next - Sticky Notes", label: "What's Next", type: "Application", hint: "Where I'm headed", icon: "sticky", size: { w: 920, h: 500 }, resizable: true },
   resume: { component: lazy(load.resume), title: "Resume.pdf", label: "Resume.pdf", type: "PDF Document", hint: "The short version of me", icon: "pdf", size: { w: 780, h: 640 }, resizable: true },
   contact: { component: lazy(load.contact), title: "New Message - Windows Live Mail", label: "Contact", type: "Application", hint: "Write to me", icon: "mail", size: { w: 760, h: 520 }, resizable: true },
@@ -146,4 +155,4 @@ export const desktopApps: AppId[] = ["skills", "recycle", "browser", "about", "p
 export const pinnedApps: AppId[] = ["browser", "projects", "content", "contact"];
 
 /** Every app a visitor can launch, in Start Menu order. */
-export const launchable: AppId[] = ["calculator", "notes", "snipping", "paint", "about", "portfolio", "projects", "browser", "content", "journey", "goals", "hobbies", "personality", "skills", "resume", "contact", "personalize", "recycle", "games", ...gameIds];
+export const launchable: AppId[] = ["calculator", "notes", "snipping", "paint", "about", "portfolio", "projects", "browser", "content", "journey", "goals", "hobbies", "books", "personality", "skills", "resume", "contact", "personalize", "recycle", "games", ...gameIds];
