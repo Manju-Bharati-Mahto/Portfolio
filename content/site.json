@@ -817,6 +817,16 @@
         ]
       },
       {
+        "name": "EcoPulse",
+        "context": "Hackathon · Odoo x Parul University · GitHub: Mood-Wing",
+        "date": "Dec 2025",
+        "points": [
+          "Built a journaling app that reads the writer's mood while they type and reshapes the interface to match, classifying 36 emotions in real time by scoring a keyword lexicon together with typing speed (rolling-average WPM), punctuation, capitals and emoji, shipped in a one-day hackathon build with React, TypeScript and Vite.",
+          "Made each mood felt rather than labelled, by grouping the 36 emotions into 9 visual families that drive animated effects in Framer Motion (rain, cherry blossoms, falling letters, starfield), a Web Audio API binaural tone that plays to calm anger, emotion-matched affirmations and a guided 4-4-6 breathing exercise.",
+          "Kept every journal private, by storing entries in Supabase Postgres behind Supabase Auth with per-user row-level security, a sign-up trigger that creates each profile, and database CHECK constraints on entry length and emotion values."
+        ]
+      },
+      {
         "name": "Google India Girl Hackathon",
         "context": "Hackathon · Software engineering track",
         "date": "2025",
@@ -830,14 +840,6 @@
         "date": "2025",
         "points": [
           "Competed in the national design competition at IIIT Delhi."
-        ]
-      },
-      {
-        "name": "Odoo x Parul University Hackathon",
-        "context": "Hackathon · Vadodara",
-        "date": "",
-        "points": [
-          "Took part in the hackathon."
         ]
       }
     ],
