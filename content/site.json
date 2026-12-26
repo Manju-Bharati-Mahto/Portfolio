@@ -540,6 +540,13 @@
       "detail": "Built document pipelines with Azure Blob Storage and Azure OpenAI that turn a startup's traction numbers into structured investor profiles."
     },
     {
+      "date": "Jan 2026",
+      "title": "PU Code Hackathon 3.0",
+      "place": "Parul University, Vadodara",
+      "kind": "Award",
+      "detail": "Built EcoPulse with team DEbuggers: a carbon-aware Kubernetes scheduler in Go that places workloads where power is cleaner and cheaper, with a Grafana dashboard tracking the carbon and money saved. Also active in the GDG Baroda and GDG Cloud Kolkata developer communities."
+    },
+    {
       "date": "2025",
       "title": "Google India Girl Hackathon",
       "place": "Software engineering track",
@@ -552,13 +559,6 @@
       "place": "IIIT Delhi",
       "kind": "Award",
       "detail": "Took part in the national design competition at IIIT Delhi."
-    },
-    {
-      "date": "",
-      "title": "Odoo x Parul University Hackathon",
-      "place": "Vadodara",
-      "kind": "Award",
-      "detail": "Took part in the hackathon. Also active in the GDG Baroda and GDG Cloud Kolkata developer communities."
     },
     {
       "date": "2024",
@@ -620,11 +620,24 @@
             "notes": []
           },
           {
-            "id": "odoo-x-parul-university",
-            "name": "Odoo x Parul University",
-            "blurb": "",
+            "id": "pu-code-hackathon-3",
+            "name": "PU Code Hackathon 3.0",
+            "blurb": "January 2026 at Parul University, Vadodara, where team DEbuggers built EcoPulse.",
             "folders": [],
-            "photos": [],
+            "photos": [
+              {
+                "id": "team-debuggers",
+                "src": "/hackathons/pu-code-hackathon-3/team-debuggers.jpg",
+                "title": "Team DEbuggers at PU Code Hackathon 3.0",
+                "story": "Our team at PU Code Hackathon 3.0, Parul University, Vadodara, in January 2026.\n\nWhat we built: EcoPulse, a carbon-aware scheduler for Kubernetes. It plugs into the cluster's scheduler as an extender written in Go and places each new workload in the region where electricity is cleaner and cheaper. Each region gets a Net Benefit score: price and carbon savings minus the latency and data-egress cost of moving there. Grid data is fetched in the background and cached, so decisions stay under 190 ms, and if data is missing it falls back to Kubernetes' normal scheduler.\n\nCode: https://github.com/Manju-Bharati-Mahto/Eco-Pulse"
+              },
+              {
+                "id": "ecopulse-dashboard",
+                "src": "/hackathons/pu-code-hackathon-3/ecopulse-dashboard.jpg",
+                "title": "EcoPulse's Green Ledger dashboard",
+                "story": "EcoPulse's Grafana dashboard during a demo run on 27 January 2026.\n\nWhat it shows: 39 pods deployed, 239.75 g of carbon and $2.43 saved over that run, where pods landed by region, live grid carbon intensity for Germany, France and Britain, and the scheduler's request throughput. The numbers come from Prometheus metrics the scheduler exports on every decision.\n\nThese are figures from our demo cluster, not a production system."
+              }
+            ],
             "notes": []
           }
         ],
@@ -849,7 +862,7 @@
       },
       {
         "name": "EcoPulse",
-        "context": "Hackathon · Odoo x Parul University · GitHub: Eco-Pulse",
+        "context": "PU Code Hackathon 3.0 · Parul University · GitHub: Eco-Pulse",
         "date": "Jan 2026",
         "points": [
           "Steered cloud workloads toward cleaner, cheaper power with team DEbuggers, by building a Kubernetes scheduler extender in Go that scores regions by Net Benefit (price and carbon savings minus latency and egress cost) in two days.",
