@@ -544,7 +544,7 @@
       "title": "PU Code Hackathon 3.0",
       "place": "Parul University, Vadodara",
       "kind": "Award",
-      "detail": "Built EcoPulse with team DEbuggers: a carbon-aware Kubernetes scheduler in Go that places workloads where power is cleaner and cheaper, with a Grafana dashboard tracking the carbon and money saved. Also active in the GDG Baroda developer community, where I spoke at its International Women's Day 2025 event."
+      "detail": "Built EcoPulse with team DEbuggers: a carbon-aware Kubernetes scheduler in Go that places workloads where power is cleaner and cheaper, with a Grafana dashboard tracking the carbon and money saved. Also active in the GDG Baroda developer community, where the host of its International Women's Day 2025 event invited me up to share my journey as a computer science student."
     },
     {
       "date": "2025",
@@ -671,20 +671,20 @@
               {
                 "id": "iwd-2025-talk",
                 "src": "/communities/gdg-baroda/iwd-2025-talk.jpg",
-                "title": "Speaking at International Women's Day 2025",
-                "story": "Speaking at GDG Baroda's International Women's Day 2025 event, run with Women Techmakers under the theme \"Redefine Possible\".\n\nGetting up in front of a room of developers taught me to explain technical work simply and with confidence, which is most of what a forward deployed engineer does with clients."
+                "title": "Invited up at International Women's Day 2025",
+                "story": "I went to GDG Baroda's International Women's Day 2025 event, \"Redefine Possible\" with Women Techmakers, as an attendee. Partway through, the host noticed I seemed confident and asked me to come up, give my feedback on the event, and share a little of my journey as a computer science student.\n\nI hadn't planned to speak, so it was a lesson in thinking on my feet and talking about my own path honestly in front of a room of developers."
               },
               {
                 "id": "iwd-2025-audience",
                 "src": "/communities/gdg-baroda/iwd-2025-audience.jpg",
                 "title": "The room at Redefine Possible",
-                "story": "The audience at GDG Baroda's International Women's Day 2025 meetup. Community events like this are where I meet other developers, hear how they work, and find people to build with."
+                "story": "The audience at GDG Baroda's International Women's Day 2025 meetup, where I was one of the attendees. Community events like this are where I meet other developers, hear how they work, and find people to build with."
               },
               {
                 "id": "iwd-2025-group",
                 "src": "/communities/gdg-baroda/iwd-2025-group.jpg",
-                "title": "Speakers and organisers at IWD 2025",
-                "story": "The speakers and organisers of GDG Baroda's International Women's Day 2025 event, \"Redefine Possible\", with Women Techmakers."
+                "title": "With the speakers and organisers at IWD 2025",
+                "story": "With the speakers and organisers at the end of GDG Baroda's International Women's Day 2025 event, \"Redefine Possible\", with Women Techmakers."
               }
             ],
             "notes": []
